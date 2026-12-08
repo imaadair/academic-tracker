@@ -1402,6 +1402,16 @@
   .scouted-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); }
   .scouted-why{ font-size:12.5px; line-height:1.5; color:var(--ink-dim); margin-top:2px; }
   .scouted .posting-more{ margin-top:16px; }
+  /* ---- Applied box (pipeline) ---- */
+  .applied-panel{ border-color:var(--green); }
+  .applied-panel .scouted-kicker{ color:var(--green); }
+  .applied-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px 26px; }
+  .applied-item{ display:flex; flex-direction:column; gap:4px; padding-bottom:14px; border-bottom:1px solid var(--hairline-soft); }
+  .applied-item.is-due{ border-bottom-color:var(--yellow); }
+  .applied-role{ font-size:14.5px; line-height:1.35; color:var(--ink); }
+  .applied-when{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; line-height:1.5; color:var(--ink-dim); }
+  .applied-item.is-due .applied-when b{ color:var(--yellow); }
+  .applied-act{ margin-top:6px; }
   .filter-btn.loc-toggle{ border-color:var(--yellow-dim); color:var(--yellow); }
   .filter-btn.loc-toggle:hover{ border-color:var(--yellow); }
   .filter-btn.loc-toggle.active{ background:var(--yellow); color:#14161A; border-color:var(--yellow); }
@@ -1644,6 +1654,32 @@
     .today-stats b{ font-size:26px; }
     .slate-sub{ gap:10px; flex-direction:column; }
   }
+  /* ---- Applications & follow-ups ---- */
+  .appl-wrap{max-width:var(--maxw);margin:20px auto 0;padding:0 var(--gutter);display:flex;flex-direction:column;gap:14px;}
+  .appl-card{border:1px solid var(--hairline);border-left:3px solid var(--ink-dim);border-radius:6px;padding:14px 16px;background:var(--slate-card);}
+  .appl-card.due{border-left-color:var(--yellow);}
+  .appl-card.overdue{border-left-color:var(--red);}
+  .appl-card.draft{border-left-color:var(--ink-dim);opacity:.92;}
+  .appl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:space-between;}
+  .appl-role{font-weight:600;font-size:14.5px;color:var(--ink);}
+  .appl-co{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
+  .appl-meta{font-size:12.5px;color:var(--ink-dim);margin-top:6px;line-height:1.55;}
+  .appl-meta b{color:var(--ink);font-weight:600;}
+  .appl-timeline{font-size:12.5px;color:var(--ink-dim);margin-top:8px;line-height:1.55;}
+  .appl-note{font-size:12px;color:var(--ink-dim);margin-top:6px;line-height:1.5;font-style:italic;}
+  .appl-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}
+  .appl-actions input[type="date"],.appl-actions input[type="email"]{background:var(--slate);border:1px solid var(--hairline);color:var(--ink);border-radius:4px;padding:5px 8px;font:inherit;font-size:12.5px;}
+  .appl-actions input[type="email"]{min-width:230px;}
+  .appl-btn{background:none;border:1px solid var(--hairline);color:var(--ink-dim);border-radius:4px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-block;}
+  .appl-btn:hover{border-color:var(--ink-dim);color:var(--ink);}
+  .appl-btn.primary{border-color:var(--yellow);color:var(--yellow);font-weight:600;}
+  .appl-btn.primary:hover{background:var(--yellow);color:var(--slate);}
+  .appl-noemail{font-size:12px;color:var(--ink-dim);}
+  .appl-pill{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--hairline);border-radius:999px;padding:2px 9px;color:var(--ink-dim);white-space:nowrap;}
+  .appl-pill.p-submitted{border-color:var(--blue);color:var(--blue);}
+  .appl-pill.p-draft{border-color:var(--ink-dim);}
+  .appl-pill.p-followed{border-color:var(--yellow);color:var(--yellow);}
+  .appl-pill.p-interviewing,.appl-pill.p-offer{border-color:var(--green);color:var(--green);}
 </style>
 </head>
 <body>
@@ -1659,7 +1695,7 @@
   </div>
 </div>
 
-<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="deadlines" type="button">School</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="career" type="button">Tasks</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
+<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="applied" type="button">Applied</button><button class="view-tab" data-view="deadlines" type="button">School</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="career" type="button">Tasks</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
 
 <!-- ======================================================================
      TODAY panel + view tabs. The page used to be one 25,000px scroll with
@@ -1707,6 +1743,7 @@
 <div class="docs-panel">
   <div class="docs-title">Quick documents</div>
   <div class="docs-links">
+    <a href="files/Ima_Kennerly_Resume_Manley_2026.pdf"><b>Resume — current (Manley 2026)</b></a>
     <a href="files/Ima_Kennerly_Resume_ProductionDevelopment.docx">Resume — Production/Dev</a>
     <a href="files/Ima_Kennerly_Resume_Agency.docx">Resume — Agency</a>
     <a href="files/Ima_Kennerly_Resume_Strategy.docx">Resume — Strategy</a>
@@ -1721,9 +1758,24 @@
   <h2>Internship Pipeline</h2>
   <div class="section-sub">Auto-checked career pages — see the action bar above for anything time-sensitive</div>
 </div>
+<div id="appliedPanel"></div>
 <div id="discoveredPanel"></div>
 <div class="grid" id="grid"></div>
 
+</section>
+<section class="view is-hidden" id="view-applied" data-view="applied">
+<div class="section-divider" id="applied">
+  <div class="scene-tag">Scene 2</div>
+  <h2>Applications &amp; Follow-ups</h2>
+  <div class="section-sub">What you have actually sent, what is still half-finished, and who is overdue a nudge</div>
+</div>
+<div class="action-bar">
+  <div class="action-panel" id="followUpPanel">
+    <span class="label">Follow up now</span>
+    <ul id="followUpList"></ul>
+  </div>
+</div>
+<div class="appl-wrap" id="applicationList"></div>
 </section>
 <section class="view is-hidden" id="view-deadlines" data-view="deadlines">
 <div class="section-divider" id="deadlines">
@@ -1867,6 +1919,94 @@ const COMPANIES = [
   {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
 ];
 /* ==================== END AUTOMATED-CHECK DATA BLOCK ==================== */
+
+/* ======================================================================
+   APPLICATIONS DATA BLOCK  —  what Ima has actually SUBMITTED (or has
+   sitting half-finished), with each one's timeline and follow-up clock.
+
+   The COMPANIES array above answers "is anything open?". This array answers
+   "what did I send, when, and when should I chase it?" — a different
+   question, which is why it is a separate list and not more fields bolted
+   onto the company cards. One company can hold several applications (NBCU
+   holds six), and an application outlives the posting that created it.
+
+   Fields:
+     id            stable slug, never reused
+     company/role  as the employer names them
+     reqId         the employer's own requisition number, when it shows one
+     portal        Workday / Greenhouse / SmartRecruiters / Phenom / other
+     url           the application or posting link
+     appliedDate   "YYYY-MM-DD", or null when the application is not sent yet
+                   (or when the date genuinely is not known — the page will
+                   ask for it rather than inventing one)
+     deadline      posting close date if known, else null
+     timeline      free text: what happens next and roughly when
+     status        "draft"      filled in but NOT submitted
+                   "submitted"  sent, waiting
+                   "followed-up" chased at least once
+                   "interviewing" / "offer" / "rejected"
+     followUpDays  calendar days after appliedDate before a nudge is due.
+                   14 is the default; use more for programs that state a
+                   long review window.
+     email         the address a follow-up should go to. LEFT BLANK where
+                   no real address is known. Never guess one: a bounced or
+                   wrong-inbox follow-up is worse than none, and a made-up
+                   recruiting address can land on a stranger. Blank rows
+                   show an input on the page so Ima can paste the real
+                   address off a confirmation email the moment she has it.
+     note          anything that matters when writing the follow-up
+   ====================================================================== */
+const APPLICATIONS = [
+  {id:"nbcu-summer2027", company:"NBCUniversal", role:"Summer 2027 Internship Program (6 applications)", reqId:"", portal:"SmartRecruiters",
+   url:"https://www.nbcunicareers.com", appliedDate:"2026-11-16", deadline:null,
+   timeline:"Applied to 4 program roles plus Tonight Show and Advertising & Program Standards. NBCU runs rolling reviews into the spring.",
+   status:"submitted", followUpDays:21, resumeFile:"files/Ima_Kennerly_Resume_NBCUniversal.docx", coverFile:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Production.docx", email:"", contactName:"",
+   followUpUrl:"https://jobs.smartrecruiters.com/my-applications/NBCUniversal3/input-email?dcr_ci=NBCUniversal3", followUpHow:"Check status in Candidate Zone",
+   note:"NBCU publishes no address for application follow-ups. Checked their careers FAQ on 2026-12-08: the only two addresses there are AccessibilitySupport@nbcuni.com (disability accommodations) and NBCUTalentAcquisition@nbcuni.com (reporting recruiter fraud). Emailing either about status would be misusing them. NBCU's own answer to \"I submitted my application, now what?\" is to log into the candidate profile, so that is the follow-up route here. Sign in with [redacted], the address the six confirmations went to."},
+
+  {id:"amc-networks", company:"AMC Networks", role:"Summer 2027 Internship", reqId:"", portal:"Workday",
+   url:"https://amcn.wd5.myworkdayjobs.com", appliedDate:null, deadline:null,
+   timeline:"Submitted — exact date not recorded here. Set it below and the follow-up clock starts.",
+   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", email:"",
+   /* coveredPostings: scouted listings this application already answers, matched on the
+      scan's exact title so the Scouted box stops offering a role she has already sent.
+      Only the Programming & Production posting is listed: the Marketing intern role at
+      the same company is a different application she has NOT sent, and hiding it would
+      quietly lose a live lead. */
+   coveredPostings:["Summer Intern - Programming & Production"], contactName:"",
+   note:"Workday shows View / Withdraw only, so there is no way to edit the submission. Follow-up has to go by email or through a recruiter on LinkedIn."},
+
+  {id:"disney-finance", company:"Disney", role:"Finance Intern, Summer 2027", reqId:"", portal:"Phenom",
+   url:"https://join.disneycareers.com/global/en/hvhapply", appliedDate:null, deadline:null,
+   timeline:"Draft is complete and sitting on the Submit screen. Disney reqs have come down inside a week before, so this one is time-sensitive.",
+   status:"draft", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"", email:"", contactName:"",
+   note:"Resume attached, work history rebuilt around the finance-relevant roles. Nothing is sent until Submit is pressed."},
+
+  {id:"fox-redseat", company:"FOX Corporation", role:"Red Seat Ventures Internship", reqId:"R50034270", portal:"Workday",
+   url:"https://fox.wd1.myworkdayjobs.com", appliedDate:null, deadline:"2027-01-11",
+   timeline:"Filled through step 4, parked at the terms and e-signature checkbox. Posting closes Jan 11 2027.",
+   status:"draft", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", email:"", contactName:"",
+   note:"Documents still need swapping: the new Manley resume and a Red Seat specific cover letter."},
+
+  {id:"msg-productions-talent", company:"MSG Entertainment", role:"Productions Talent Management, Summer 2027 Student Associate", coveredPostings:["Productions Talent Management \u2013 Summer 2027 Student Associate"], reqId:"28114", portal:"Greenhouse",
+   url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5307325007", appliedDate:"2026-12-08", deadline:null,
+   timeline:"Submitted 2026-12-08 with the Manley resume and a role-specific cover letter. MSG student associate hiring runs through the winter for a summer start.",
+   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_ProductionsTalentManagement.pdf", email:"", contactName:"",
+   note:"Greenhouse state lives in the open browser tab only — closing it loses the form."},
+
+  {id:"msg-strategy-partnerships", company:"MSG Entertainment", role:"Strategy and Partnerships Operations, Summer 2027 Student Associate", reqId:"28169", portal:"Greenhouse",
+   url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5308884007", appliedDate:"2026-12-08", deadline:null,
+   timeline:"Submitted 2026-12-08 with the Manley resume and a role-specific cover letter. MSG student associate hiring runs through the winter for a summer start.",
+   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_StrategyPartnershipsOperations.pdf", email:"", contactName:"",
+   note:"Strongest of the three MSG fits: the Business Solutions brief is quantitative research, which is what Incentive Radar is."},
+
+  {id:"msg-creative-ops", company:"MSG Entertainment", role:"Creative Operations, Summer 2027 Student Associate", reqId:"28122", portal:"Greenhouse",
+   url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5312461007", appliedDate:"2026-12-08", deadline:null,
+   timeline:"Submitted 2026-12-08 with the Manley resume and a role-specific cover letter. MSG student associate hiring runs through the winter for a summer start.",
+   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_CreativeOperations.pdf", email:"", contactName:"",
+   note:"This is the Creative Studio photography track and asks for Photoshop, Bridge and Lightroom. Weakest fit of the three on stated requirements."},
+];
+/* ====================== END APPLICATIONS DATA BLOCK ====================== */
 
 /* ======================================================================
    SCHOOL DEADLINES DATA BLOCK — seeded from Syracuse University's official
@@ -2719,7 +2859,13 @@ function mergeAbsenceValues(aStr, bStr){
   }
   return JSON.stringify({slots});
 }
-let ghSyncSha = localStorage.getItem(GH_SHA_KEY) || null;
+/* Guarded: a bare localStorage read at top level throws SecurityError in any
+   sandboxed context (a data: URL, a preview pane, a strict-privacy browser),
+   and because this sits at the top level that one throw aborted the ENTIRE
+   script — every section below it silently stopped rendering. Everything else
+   here already wraps its localStorage access; this line did not. */
+let ghSyncSha = null;
+try{ ghSyncSha = localStorage.getItem(GH_SHA_KEY) || null; }catch(_){}
 let ghSyncStatus = "idle";         // idle | syncing | error
 
 // The embedded token deliberately takes priority over a per-device one:
@@ -2901,6 +3047,7 @@ function ghScheduleSync(key){
 
 function rerenderAll(){
   render();
+  renderApplications();
   renderDeadlines();
   renderSchedule();
   renderStudy();
@@ -2912,6 +3059,7 @@ function rerenderAll(){
   renderThesisStrategy();
   renderThesisRequirements();
   renderThesisReference();
+  renderAppliedPanel();
   renderDiscovered();
   renderTodayPanel();
 }
@@ -3310,6 +3458,26 @@ async function render(){
 
     grid.appendChild(card);
   }
+
+  /* Overdue follow-ups belong in the same "Action needed" banner as open
+     postings. Chasing an application you already sent is usually a better
+     use of ten minutes than starting a new one, and keeping it on the
+     Applied tab alone meant never seeing it. */
+  try{
+    const applStored = await applState();
+    for(const raw of APPLICATIONS){
+      const a = applMerge(raw, applStored[raw.id]);
+      const d = followUpDue(a);
+      if(!d) continue;
+      const n = daysUntil(d);
+      if(n === null || n > 0) continue;
+      const mailto = followUpMailto(a);
+      actionItems.push(`<b>${escHtml(a.company)}</b> — follow-up ${n === 0 ? "due today" : Math.abs(n) + " day" + (Math.abs(n)===1?"":"s") + " overdue"} on ${escHtml(a.role)}. ` +
+        (mailto ? `<a href="${mailto}">Draft the email</a>`
+                : a.followUpUrl ? `<a href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>`
+                : `Add an address on the Applied tab.`));
+    }
+  }catch(_){ /* never let the follow-up clock break the pipeline render */ }
 
   const panel = document.getElementById("actionPanel");
   const list = document.getElementById("actionList");
@@ -4726,6 +4894,204 @@ document.getElementById("bbCheckLabel").textContent = "Blackboard due dates last
    itself, and a hidden element measures as zero.
    ====================================================================== */
 const VIEW_KEY = "internship-tracker:activeView";
+/* ======================================================================
+   APPLICATIONS & FOLLOW-UPS
+
+   Two things live here that the pipeline cards cannot express:
+
+   1. A follow-up clock. An application is not finished when it is sent —
+      it is finished when someone answers. appliedDate + followUpDays gives
+      a due date, and anything at or past it shows up in "Follow up now".
+      Drafts have no clock: you cannot chase something you never sent.
+
+   2. A ready-to-send draft. When a row has a real address, the page builds
+      a mailto: with the to-field, subject and body already written, so the
+      follow-up is one click rather than a blank compose window at 11pm.
+
+   Everything Ima edits here (the address, the applied date, the status,
+   the date she last chased it) is stored per-application under
+   STORAGE_PREFIX and therefore rides the same GitHub sync as the rest of
+   the page. The APPLICATIONS array stays the seed/default.
+   ====================================================================== */
+const APPL_KEY = "applications";
+const FOLLOWUP_DEFAULT_DAYS = 14;
+
+async function applState(){ return await getJSON(APPL_KEY, {}); }
+
+/* File defaults merged with Ima's own edits. Her value always wins for the
+   fields only she can know (did I send it, to whom, when did I chase it).
+   The file wins for descriptive text, so an updated timeline note in the
+   data block is not frozen out by a stale stored copy. */
+function applMerge(a, stored){
+  const o = stored || {};
+  return {
+    ...a,
+    appliedDate: (o.appliedDate !== undefined && o.appliedDate !== null) ? o.appliedDate : a.appliedDate,
+    status: o.status || a.status,
+    email: (o.email !== undefined && o.email !== "") ? o.email : a.email,
+    followUpDays: (typeof o.followUpDays === "number") ? o.followUpDays : (a.followUpDays || FOLLOWUP_DEFAULT_DAYS),
+    lastFollowUp: o.lastFollowUp || null
+  };
+}
+
+/* The date a nudge becomes due. Counts from the last follow-up if there has
+   been one, otherwise from the application date — so chasing something
+   pushes the next reminder out instead of leaving it stuck on red. */
+function followUpDue(a){
+  if(a.status === "draft" || a.status === "rejected" || a.status === "offer") return null;
+  const from = a.lastFollowUp || a.appliedDate;
+  if(!from) return null;
+  const d = parseLocalDate(from);
+  d.setDate(d.getDate() + (a.followUpDays || FOLLOWUP_DEFAULT_DAYS));
+  return isoDate(d);
+}
+
+function applPillClass(status){
+  return {submitted:"p-submitted", draft:"p-draft", "followed-up":"p-followed",
+          interviewing:"p-interviewing", offer:"p-offer", rejected:"p-draft"}[status] || "p-draft";
+}
+function applStatusLabel(status){
+  return {submitted:"Submitted", draft:"Not sent", "followed-up":"Followed up",
+          interviewing:"Interviewing", offer:"Offer", rejected:"Rejected"}[status] || status;
+}
+
+/* The drafted follow-up. Deliberately short: a nudge that reads like a form
+   letter invites a form rejection. No em dashes, per Ima's house style. */
+function followUpMailto(a){
+  if(!a.email) return null;
+  const who = a.contactName ? a.contactName.split(" ")[0] : "there";
+  const when = a.appliedDate ? fmtDate(a.appliedDate) : "recently";
+  const reqBit = a.reqId ? " (Req " + a.reqId + ")" : "";
+  const subject = "Following up on my application: " + a.role + reqBit;
+  const body =
+    "Hello " + who + ",\n\n" +
+    "I applied for the " + a.role + " position at " + a.company + " on " + when + reqBit +
+    ", and I wanted to follow up on where that application stands.\n\n" +
+    "I am still very interested in the role, and I am happy to send anything else that would be useful, " +
+    "whether that is a transcript, writing samples, or references.\n\n" +
+    "Thank you for your time.\n\n" +
+    "Best,\n" +
+    "Ima Kennerly\n" +
+    "[redacted]\n" +
+    "503-933-1006";
+  return "mailto:" + encodeURIComponent(a.email) +
+         "?subject=" + encodeURIComponent(subject) +
+         "&body=" + encodeURIComponent(body);
+}
+
+async function renderApplications(){
+  const stored = await applState();
+  const rows = APPLICATIONS.map(a => applMerge(a, stored[a.id]));
+  const wrap = document.getElementById("applicationList");
+  if(!wrap) return;
+
+  const due = [];
+  wrap.innerHTML = rows.map(a => {
+    const dueDate = followUpDue(a);
+    const days = dueDate ? daysUntil(dueDate) : null;
+    const isDue = days !== null && days <= 0;
+    if(isDue) due.push({a, days});
+
+    let cls = "appl-card";
+    if(a.status === "draft") cls += " draft";
+    else if(days !== null && days <= -7) cls += " overdue";
+    else if(isDue) cls += " due";
+
+    const mailto = followUpMailto(a);
+    const deadlineBit = a.deadline
+      ? ` &middot; <b>Closes</b> ${fmtDate(a.deadline)}${daysUntil(a.deadline) >= 0 ? ` (${daysUntil(a.deadline)} days)` : " (passed)"}`
+      : "";
+
+    let clockLine;
+    if(a.status === "draft"){
+      clockLine = `<b>Not submitted yet</b> &middot; no follow-up clock until it is sent`;
+    } else if(!a.appliedDate){
+      clockLine = `<b>Applied date not set</b> &middot; set it to start the follow-up clock`;
+    } else if(dueDate){
+      clockLine = `<b>Applied</b> ${fmtDate(a.appliedDate)} &middot; <b>Follow up</b> ${fmtDate(dueDate)} ` +
+        (days > 0 ? `(in ${days} day${days===1?"":"s"})` : days === 0 ? `(today)` : `(${Math.abs(days)} day${Math.abs(days)===1?"":"s"} overdue)`) +
+        (a.lastFollowUp ? ` &middot; last chased ${fmtDate(a.lastFollowUp)}` : "");
+    } else {
+      clockLine = `<b>Applied</b> ${fmtDate(a.appliedDate)}`;
+    }
+
+    return `<div class="${cls}" data-id="${a.id}">
+      <div class="appl-head">
+        <div>
+          <div class="appl-co">${escHtml(a.company)}${a.reqId ? " &middot; Req " + escHtml(a.reqId) : ""}${a.portal ? " &middot; " + escHtml(a.portal) : ""}</div>
+          <div class="appl-role">${escHtml(a.role)}</div>
+        </div>
+        <span class="appl-pill ${applPillClass(a.status)}">${applStatusLabel(a.status)}</span>
+      </div>
+      <div class="appl-meta">${clockLine}${deadlineBit}</div>
+      ${a.timeline ? `<div class="appl-timeline">${escHtml(a.timeline)}</div>` : ""}
+      ${a.note ? `<div class="appl-note">${escHtml(a.note)}</div>` : ""}
+      <div class="appl-actions">
+        <select class="appl-status" data-id="${a.id}">
+          ${["draft","submitted","followed-up","interviewing","offer","rejected"].map(v =>
+            `<option value="${v}"${v===a.status?" selected":""}>${applStatusLabel(v)}</option>`).join("")}
+        </select>
+        <input type="date" class="appl-date" data-id="${a.id}" value="${a.appliedDate || ""}" title="Date applied">
+        ${mailto
+          ? `<a class="appl-btn primary" href="${mailto}">Draft follow-up email</a>
+             <span class="appl-noemail">to ${escHtml(a.email)}</span>`
+          : a.followUpUrl
+            ? `<a class="appl-btn primary" href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>
+               <input type="email" class="appl-email" data-id="${a.id}" placeholder="Or paste a recruiter address">`
+            : `<input type="email" class="appl-email" data-id="${a.id}" placeholder="Paste the recruiter / careers address">
+               <span class="appl-noemail">No address on file, so no draft can be built yet.</span>`}
+        ${a.status !== "draft" ? `<button class="appl-btn" data-act="chased" data-id="${a.id}">Mark followed up today</button>` : ""}
+        ${a.url ? `<a class="appl-btn" href="${a.url}" target="_blank" rel="noopener">Open application</a>` : ""}
+        ${a.resumeFile ? `<a class="appl-btn" href="${a.resumeFile}">Resume sent</a>` : ""}
+        ${a.coverFile ? `<a class="appl-btn" href="${a.coverFile}">Cover letter sent</a>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+
+  const list = document.getElementById("followUpList");
+  const panel = document.getElementById("followUpPanel");
+  if(list && panel){
+    if(due.length){
+      panel.style.display = "";
+      due.sort((x,y) => x.days - y.days);
+      list.innerHTML = due.map(({a, days}) => {
+        const mailto = followUpMailto(a);
+        const when = days === 0 ? "due today" : `${Math.abs(days)} day${Math.abs(days)===1?"":"s"} overdue`;
+        return `<li><b>${escHtml(a.company)}</b> — ${escHtml(a.role)} (${when}). ` +
+          (mailto ? `<a href="${mailto}">Draft the follow-up email</a>`
+                  : a.followUpUrl ? `<a href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a> — this employer publishes no follow-up address.`
+                  : `Add an address on the Applied tab to get a one-click draft.`) + `</li>`;
+      }).join("");
+    } else {
+      panel.style.display = "";
+      list.innerHTML = `<li>Nothing is due a nudge. Drafts waiting to be submitted do not start a clock.</li>`;
+    }
+  }
+}
+
+async function applSave(id, patch){
+  const all = await applState();
+  all[id] = Object.assign({}, all[id] || {}, patch);
+  await setJSON(APPL_KEY, all);
+  renderApplications();
+  render();
+}
+
+document.getElementById("applicationList").addEventListener("change", (e)=>{
+  const t = e.target;
+  if(t.classList.contains("appl-status")) applSave(t.dataset.id, {status: t.value});
+  else if(t.classList.contains("appl-date")) applSave(t.dataset.id, {appliedDate: t.value || null});
+  else if(t.classList.contains("appl-email")){
+    const v = t.value.trim();
+    if(v) applSave(t.dataset.id, {email: v});
+  }
+});
+document.getElementById("applicationList").addEventListener("click", (e)=>{
+  const b = e.target.closest("button[data-act='chased']");
+  if(!b) return;
+  applSave(b.dataset.id, {lastFollowUp: isoDate(new Date()), status: "followed-up"});
+});
+
 function setView(view, remember){
   const views = document.querySelectorAll(".view");
   let matched = false;
@@ -4759,6 +5125,7 @@ document.getElementById("discoveredPanel").addEventListener("click", (e)=>{
   const b = e.target.closest(".posting-more");
   if(!b) return;
   postingExpanded.__scouted = !postingExpanded.__scouted;
+  renderAppliedPanel();
   renderDiscovered();
 });
 document.getElementById("nycToggleBtn").addEventListener("click", ()=>{
@@ -4767,6 +5134,7 @@ document.getElementById("nycToggleBtn").addEventListener("click", ()=>{
   postingExpanded = {};
   renderNycToggle();
   render();
+  renderAppliedPanel();
   renderDiscovered();
   renderTodayPanel();
 });
@@ -4784,12 +5152,82 @@ document.getElementById("viewTabs").addEventListener("click", (e)=>{
    them. Shows the next seven days of school deadlines and coursework,
    anything in the exam period, and how the pipeline currently stands.
    ====================================================================== */
+/* ----------------------------------------------------------------------
+   APPLIED PANEL (Pipeline view)
+   Everything already sent, lifted out of the Scouted list and given its own
+   box at the top of the pipeline, with the dates that matter: when it went
+   out, when a reply is reasonable to expect, and the one live action (an
+   email draft, or the employer's own status portal where no address exists).
+   The Applied tab holds the fuller record; this is the at-a-glance copy, so
+   both are built from the same APPLICATIONS data and cannot drift apart.
+   Hidden when nothing has been sent.
+   ---------------------------------------------------------------------- */
+async function renderAppliedPanel(){
+  const el = document.getElementById("appliedPanel");
+  if(!el) return;
+  let stored = {};
+  try{ stored = await applState(); }catch(_){ stored = {}; }
+  const rows = (APPLICATIONS || []).map(a => applMerge(a, stored[a.id]))
+    .filter(a => a.status !== "draft");
+  if(!rows.length){ el.innerHTML = ""; return; }
+  rows.sort((x,y) => String(y.appliedDate||"").localeCompare(String(x.appliedDate||"")));
+  const today = isoDate(new Date());
+  el.innerHTML = `
+    <div class="scouted applied-panel">
+      <div class="scouted-head">
+        <span class="scouted-kicker">Applied</span>
+        <span class="scouted-sub">${rows.length} application${rows.length===1?"":"s"} sent \u00b7 everything below is still to go after</span>
+      </div>
+      <div class="applied-grid">
+        ${rows.map(a => {
+          const due = followUpDue(a);
+          const n = due ? daysUntil(due) : null;
+          const mailto = followUpMailto(a);
+          let when;
+          if(!a.appliedDate){
+            when = `<b>No sent date yet.</b> Set it on the Applied tab to start the clock.`;
+          }else if(due === null){
+            when = `Sent ${escHtml(fmtDate(a.appliedDate))}. No follow-up needed.`;
+          }else if(n > 0){
+            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 give them until ${escHtml(fmtDate(due))} (${n} day${n===1?"":"s"})`;
+          }else if(n === 0){
+            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 <b>follow up today</b>`;
+          }else{
+            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 <b>follow-up ${Math.abs(n)} day${Math.abs(n)===1?"":"s"} overdue</b>`;
+          }
+          const action = mailto
+            ? `<a class="appl-btn primary" href="${mailto}">Draft follow-up email</a>`
+            : a.followUpUrl
+              ? `<a class="appl-btn primary" href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>`
+              : `<span class="appl-noemail">No follow-up address yet \u2014 add one on the Applied tab.</span>`;
+          return `<div class="applied-item${(n !== null && n <= 0) ? " is-due" : ""}">
+            <span class="scouted-co">${escHtml(a.company)}</span>
+            <span class="applied-role">${escHtml(a.role)}</span>
+            <span class="applied-when">${when}</span>
+            ${a.timeline ? `<span class="scouted-why">${escHtml(a.timeline)}</span>` : ``}
+            <span class="applied-act">${action}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  void today;
+}
+
 /* Scouted roles panel. Hidden entirely when the scan has found nothing, so
    an empty shell never sits on the page pretending to be a feature. */
 function renderDiscovered(){
   const el = document.getElementById("discoveredPanel");
   if(!el) return;
+  /* Anything already sent belongs in the Applied box above, not in a list of
+     things to go find. Matched on exact scan title via coveredPostings, never on
+     company name alone: one employer can have a role she sent and a role she did not. */
+  const sent = new Set();
+  (APPLICATIONS || []).forEach(a => {
+    if(a.status === "draft") return;
+    (a.coveredPostings || []).forEach(t => sent.add(String(t).trim()));
+  });
   const items = (DISCOVERED || []).filter(postingMatchesLocation)
+    .filter(d => !sent.has(String(d.title || "").trim()))
     .slice().sort((a,b) => (b.found || "").localeCompare(a.found || ""));
   if(!items.length){ el.innerHTML = ""; return; }
   const expanded = !!postingExpanded.__scouted;
@@ -4800,7 +5238,7 @@ function renderDiscovered(){
     <div class="scouted">
       <div class="scouted-head">
         <span class="scouted-kicker">Scouted</span>
-        <span class="scouted-sub">${items.length} role${items.length===1?"":"s"} found outside your tracked companies</span>
+        <span class="scouted-sub">${items.length} role${items.length===1?"":"s"} still open to you, outside your tracked companies${sent.size ? ` \u00b7 ${sent.size} already applied, shown above` : ``}</span>
       </div>
       <ul class="scouted-list">
         ${shown.map(d => `
@@ -5041,6 +5479,7 @@ function renderTodayPanel(){
 }
 
 render();
+renderApplications();
 renderDeadlines();
 renderSchedule();
 renderStudy();
@@ -5052,6 +5491,7 @@ renderThesis();
 renderThesisStrategy();
 renderThesisRequirements();
 renderThesisReference();
+renderAppliedPanel();
 renderDiscovered();
 renderTodayPanel();
 
