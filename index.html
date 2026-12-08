@@ -1865,6 +1865,16 @@ const COMPANIES = [
   {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
   {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
   {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
+  /* FOX verified 2026-12-08 directly from her Workday Candidate Home (5 applications,
+     Active). Status per req, straight off that page:
+       R50034005  FOX Corporation, New York          Application Received  Oct 7 2026
+       R50033967  FOX Entertainment, Los Angeles     Application Received  Oct 7 2026
+       R50033974  FOX Entertainment, New York        Application Received  Oct 7 2026
+       R50033975  Sports Production, New York        NOT SUBMITTED, started Nov 22 2026
+       R50034270  Red Seat Ventures, New York        NOT SUBMITTED, started Dec 7 2026
+     The Oct 7 confirmations from FOX_Workday_Notification@fox.com do not name the role,
+     so Workday is the only source that distinguishes them. Everything closes Jan 11 2027. */
+  {id:"fox", company:"FOX Corporation", position:"Summer 2027 Internship Program \u2014 all FOX companies", expected:"2026-11-18", note:"APPLIED 2026-10-07 to three roles (FOX Corporation NY R50034005, FOX Entertainment LA R50033967, FOX Entertainment NY R50033974), all showing Application Received. TWO ARE STILL UNSENT: Sports Production NY (R50033975, started Nov 22) and Red Seat Ventures NY (R50034270, started Dec 7, filled through step 4 and parked at the terms and e-signature checkbox). Both close Jan 11 2027. The three sent applications carry the OCTOBER documents, not the Manley resume. Confirmations are no-reply; follow up through Workday Candidate Home.", url:"https://fox.wd1.myworkdayjobs.com/en-US/Domestic/userHome", status:"applied", appliedDate:"2026-10-07", deadline:"2027-01-11", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", postings:[{title:"FOX Corporation Internship Program - New York, NY (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Corporation-Internship-Program---New-York--NY_R50034005", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"FOX Entertainment Internship Program - New York (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Entertainment-Internship-Program---New-York_R50033974-1", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"FOX Entertainment Internship Program - Los Angeles, CA (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Entertainment-Internship-Program---Los-Angeles--CA_R50033967", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}, {title:"Red Seat Ventures - New York (STARTED, NOT SUBMITTED \u2014 closes Jan 11)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Red-Seat-Ventures---New-York_R50034270", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Sports Production, New York (STARTED, NOT SUBMITTED \u2014 closes Jan 11)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Sports-Production--New-York_R50033975", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"FOX Corporation Internship Program - Studio ID - Los Angeles, CA (not applied)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Corporation-Internship-Program---Studio-ID---Los-Angeles--CA_R50033972", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}]},
   /* MSG and AMC were promoted out of the Scouted list on 2026-12-08: once she has
      applied somewhere, it is a company she is tracking, not a lead to go find, so it
      earns a full card like Netflix or Disney. Their scouted entries were moved into
@@ -1933,9 +1943,16 @@ const APPLICATIONS = [
 
   {id:"fox-redseat", company:"FOX Corporation", role:"Red Seat Ventures Internship", reqId:"R50034270", portal:"Workday",
    url:"https://fox.wd1.myworkdayjobs.com", appliedDate:null, deadline:"2027-01-11",
-   timeline:"Filled through step 4, parked at the terms and e-signature checkbox. Posting closes Jan 11 2027.",
+   timeline:"Verified in Workday 2026-12-08: still NOT SUBMITTED, created Dec 7 2026. Filled through step 4, parked at the terms and e-signature checkbox. Closes Jan 11 2027.",
    status:"draft", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", email:"", contactName:"",
-   note:"Documents still need swapping: the new Manley resume and a Red Seat specific cover letter."},
+   note:"Documents still need swapping: the new Manley resume and a Red Seat specific cover letter. A second FOX draft is also unsent: Sports Production NY (R50033975), started Nov 22 2026, same Jan 11 deadline."},
+
+  {id:"fox-summer-program", company:"FOX Corporation", role:"Summer 2027 Internship Program (3 applications)", reqId:"R50034005 / R50033967 / R50033974", portal:"Workday",
+   url:"https://fox.wd1.myworkdayjobs.com/en-US/Domestic/userHome", appliedDate:"2026-10-07", deadline:"2027-01-11",
+   timeline:"Three applications submitted 2026-10-07, all showing Application Received in Workday as of 2026-12-08: FOX Corporation NY, FOX Entertainment LA, FOX Entertainment NY. Reviews run until the Jan 11 2027 close.",
+   status:"submitted", followUpDays:21, resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", email:"", contactName:"",
+   followUpUrl:"https://fox.wd1.myworkdayjobs.com/en-US/Domestic/userHome", followUpHow:"Check status in Workday",
+   note:"Confirmations come from FOX_Workday_Notification@fox.com and state that replies are undeliverable, so there is no address to write to. Candidate Home is the only status surface. These three carry the OCTOBER resume and cover letter, not the Manley resume."},
 
   {id:"msg-productions-talent", company:"MSG Entertainment", role:"Productions Talent Management, Summer 2027 Student Associate", reqId:"28114", portal:"Greenhouse",
    url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5307325007", appliedDate:"2026-12-08", deadline:null,
@@ -2332,24 +2349,6 @@ const THESIS_REFERENCE = [
    posting closes. Keep this list focused: quality over volume.
    ====================================================================== */
 const DISCOVERED = [
-  {id:"d-fox-ent-ny", company:"FOX Entertainment", title:"Summer 2027 FOX Entertainment Internship Program - New York", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Entertainment-Internship-Program---New-York_R50033974-1",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-18",
-   why:"Network entertainment division (scripted/unscripted programming, development) in NYC; closest match to her dev/production goal."},
-  {id:"d-fox-ent-la", company:"FOX Entertainment", title:"Summer 2027 FOX Entertainment Internship Program - Los Angeles, CA", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Entertainment-Internship-Program---Los-Angeles--CA_R50033967",
-   location:{"label":"Los Angeles, CA","nyc":false,"remote":false}, found:"2026-11-18",
-   why:"LA side of the same entertainment program, where most FOX development and current programming sits."},
-  {id:"d-fox-sports-prod-ny", company:"FOX Sports", title:"Summer 2027 FOX Internship Program - Sports Production, New York", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Sports-Production--New-York_R50033975",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-18",
-   why:"Hands-on live TV production in NYC; builds production-management skills from her TRF 444 coursework."},
-  {id:"d-fox-corp-ny", company:"FOX Corporation", title:"Summer 2027 FOX Corporation Internship Program - New York, NY", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Corporation-Internship-Program---New-York--NY_R50034005",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-18",
-   why:"Corporate strategy/business track at a major network group in NYC; fits her finance minor plus media angle."},
-  {id:"d-fox-redseat-ny", company:"Red Seat Ventures (FOX)", title:"Summer 2027 FOX Internship Program - Red Seat Ventures - New York", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Red-Seat-Ventures---New-York_R50034270",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-18",
-   why:"Talent-driven content and podcast studio in NYC; development of shows around on-air talent."},
-  {id:"d-fox-studioid-la", company:"FOX Corporation", title:"Summer 2027 FOX Corporation Internship Program - Studio ID - Los Angeles, CA", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Corporation-Internship-Program---Studio-ID---Los-Angeles--CA_R50033972",
-   location:{"label":"Los Angeles, CA","nyc":false,"remote":false}, found:"2026-11-18",
-   why:"FOX's in-house branded-content studio; creative development and production for brand/marketing content."},
   {id:"d-tvacad-2027", company:"Television Academy Foundation", title:"2027 Summer Internship Program", url:"https://www.televisionacademy.com/Internships",
    location:{"label":"Los Angeles, CA","nyc":false,"remote":false}, found:"2026-11-24",
    why:"40+ paid 8-week placements at Hollywood studios and production companies, with development and production tracks; applications close Jan 13, 2027."},
