@@ -1402,16 +1402,6 @@
   .scouted-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); }
   .scouted-why{ font-size:12.5px; line-height:1.5; color:var(--ink-dim); margin-top:2px; }
   .scouted .posting-more{ margin-top:16px; }
-  /* ---- Applied box (pipeline) ---- */
-  .applied-panel{ border-color:var(--green); }
-  .applied-panel .scouted-kicker{ color:var(--green); }
-  .applied-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px 26px; }
-  .applied-item{ display:flex; flex-direction:column; gap:4px; padding-bottom:14px; border-bottom:1px solid var(--hairline-soft); }
-  .applied-item.is-due{ border-bottom-color:var(--yellow); }
-  .applied-role{ font-size:14.5px; line-height:1.35; color:var(--ink); }
-  .applied-when{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; line-height:1.5; color:var(--ink-dim); }
-  .applied-item.is-due .applied-when b{ color:var(--yellow); }
-  .applied-act{ margin-top:6px; }
   .filter-btn.loc-toggle{ border-color:var(--yellow-dim); color:var(--yellow); }
   .filter-btn.loc-toggle:hover{ border-color:var(--yellow); }
   .filter-btn.loc-toggle.active{ background:var(--yellow); color:#14161A; border-color:var(--yellow); }
@@ -1758,7 +1748,6 @@
   <h2>Internship Pipeline</h2>
   <div class="section-sub">Auto-checked career pages — see the action bar above for anything time-sensitive</div>
 </div>
-<div id="appliedPanel"></div>
 <div id="discoveredPanel"></div>
 <div class="grid" id="grid"></div>
 
@@ -1916,6 +1905,12 @@ const COMPANIES = [
   {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
   {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
   {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
+  /* MSG and AMC were promoted out of the Scouted list on 2026-12-08: once she has
+     applied somewhere, it is a company she is tracking, not a lead to go find, so it
+     earns a full card like Netflix or Disney. Their scouted entries were moved into
+     postings[] below rather than copied, so no role is listed in two places. */
+  {id:"msg", company:"MSG Entertainment", position:"Summer 2027 Student Associate Program", expected:"2026-12-01", note:"APPLIED 2026-12-08 to three Student Associate roles through Greenhouse: Productions Talent Management (req 28114), Strategy and Partnerships Operations (req 28169), and Creative Operations (req 28122). Each got the Manley resume and its own cover letter. Confirmations came from no-reply@msg.com, so there is no human address to follow up with. MSG student associate hiring runs through the winter for a summer start.", url:"https://www.msgentertainment.com/jobs/?department=Student+Opportunities+%28Internships%29&location=", status:"applied", appliedDate:"2026-12-08", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_ProductionsTalentManagement.pdf", altDocs:[{label:"Strategy & Partnerships Ops", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_StrategyPartnershipsOperations.pdf"}, {label:"Creative Operations", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_CreativeOperations.pdf"}], postings:[{title:"Productions Talent Management \u2013 Summer 2027 Student Associate (applied)", url:"https://www.msgentertainment.com/jobs/productions-talent-management-summer-2027-student-associate-new-york-city-ny/", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Strategy and Partnerships Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5308884007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Creative Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5312461007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}]},
+  {id:"amc", company:"AMC Networks", position:"Summer Intern Program \u2014 Programming & Production", expected:"2026-11-19", note:"APPLIED 2026-12-07 to Summer Intern, Programming & Production (req R-5059) through Workday; confirmation from amcn@myworkday.com at 9:52 PM, so no human address to follow up with. 10-week paid program, Jun 7 to Aug 13 2027, NYC with a Santa Monica option. The Marketing intern role below is still open and NOT applied to.", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks", status:"applied", appliedDate:"2026-12-07", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", postings:[{title:"Summer Intern - Programming & Production (applied)", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Programming---Production_R-5059", found:"2026-11-19", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Summer Intern - Marketing", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Marketing_R-5053", found:"2026-11-19", loc:{"label":"New York, NY","nyc":true,"remote":false}}]},
   {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
 ];
 /* ==================== END AUTOMATED-CHECK DATA BLOCK ==================== */
@@ -1965,15 +1960,9 @@ const APPLICATIONS = [
    note:"NBCU publishes no address for application follow-ups. Checked their careers FAQ on 2026-12-08: the only two addresses there are AccessibilitySupport@nbcuni.com (disability accommodations) and NBCUTalentAcquisition@nbcuni.com (reporting recruiter fraud). Emailing either about status would be misusing them. NBCU's own answer to \"I submitted my application, now what?\" is to log into the candidate profile, so that is the follow-up route here. Sign in with [redacted], the address the six confirmations went to."},
 
   {id:"amc-networks", company:"AMC Networks", role:"Summer 2027 Internship", reqId:"", portal:"Workday",
-   url:"https://amcn.wd5.myworkdayjobs.com", appliedDate:null, deadline:null,
-   timeline:"Submitted — exact date not recorded here. Set it below and the follow-up clock starts.",
-   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", email:"",
-   /* coveredPostings: scouted listings this application already answers, matched on the
-      scan's exact title so the Scouted box stops offering a role she has already sent.
-      Only the Programming & Production posting is listed: the Marketing intern role at
-      the same company is a different application she has NOT sent, and hiding it would
-      quietly lose a live lead. */
-   coveredPostings:["Summer Intern - Programming & Production"], contactName:"",
+   url:"https://amcn.wd5.myworkdayjobs.com", appliedDate:"2026-12-07", deadline:null,
+   timeline:"Submitted 2026-12-07 via Workday; confirmation received that evening from amcn@myworkday.com. 10-week paid program, Jun 7 to Aug 13 2027.",
+   status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", email:"", contactName:"",
    note:"Workday shows View / Withdraw only, so there is no way to edit the submission. Follow-up has to go by email or through a recruiter on LinkedIn."},
 
   {id:"disney-finance", company:"Disney", role:"Finance Intern, Summer 2027", reqId:"", portal:"Phenom",
@@ -1988,7 +1977,7 @@ const APPLICATIONS = [
    status:"draft", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", email:"", contactName:"",
    note:"Documents still need swapping: the new Manley resume and a Red Seat specific cover letter."},
 
-  {id:"msg-productions-talent", company:"MSG Entertainment", role:"Productions Talent Management, Summer 2027 Student Associate", coveredPostings:["Productions Talent Management \u2013 Summer 2027 Student Associate"], reqId:"28114", portal:"Greenhouse",
+  {id:"msg-productions-talent", company:"MSG Entertainment", role:"Productions Talent Management, Summer 2027 Student Associate", reqId:"28114", portal:"Greenhouse",
    url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5307325007", appliedDate:"2026-12-08", deadline:null,
    timeline:"Submitted 2026-12-08 with the Manley resume and a role-specific cover letter. MSG student associate hiring runs through the winter for a summer start.",
    status:"submitted", followUpDays:14, resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_ProductionsTalentManagement.pdf", email:"", contactName:"",
@@ -2401,24 +2390,15 @@ const DISCOVERED = [
   {id:"d-fox-studioid-la", company:"FOX Corporation", title:"Summer 2027 FOX Corporation Internship Program - Studio ID - Los Angeles, CA", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Corporation-Internship-Program---Studio-ID---Los-Angeles--CA_R50033972",
    location:{"label":"Los Angeles, CA","nyc":false,"remote":false}, found:"2026-11-18",
    why:"FOX's in-house branded-content studio; creative development and production for brand/marketing content."},
-  {id:"d-amc-progprod", company:"AMC Networks", title:"Summer Intern - Programming & Production", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Programming---Production_R-5059",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-19",
-   why:"Programming & Production team (development through production of AMC/IFC/Sundance originals); 10-week paid program Jun 7 to Aug 13, 2027, NYC with a Santa Monica option. Direct dev/production fit."},
-  {id:"d-amc-marketing", company:"AMC Networks", title:"Summer Intern - Marketing", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Marketing_R-5053",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-11-19",
-   why:"Content marketing for AMC's networks and streamers, same Jun 7 to Aug 13, 2027 program in NYC; good backup to the Programming & Production role."},
   {id:"d-tvacad-2027", company:"Television Academy Foundation", title:"2027 Summer Internship Program", url:"https://www.televisionacademy.com/Internships",
    location:{"label":"Los Angeles, CA","nyc":false,"remote":false}, found:"2026-11-24",
    why:"40+ paid 8-week placements at Hollywood studios and production companies, with development and production tracks; applications close Jan 13, 2027."},
-  {id:"d-msg-prod-talent", company:"MSG Entertainment", title:"Productions Talent Management – Summer 2027 Student Associate", url:"https://www.msgentertainment.com/jobs/productions-talent-management-summer-2027-student-associate-new-york-city-ny/",
-   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-12-08",
-   why:"Live-show production office work in NYC (Christmas Spectacular, Rockettes talent management); paid, open to rising juniors. Real production-management reps."},
   {id:"d-littleschmidt-socialvideo", company:"Little Schmidt Productions", title:"Intern, Social Video - Summer 2027", url:"https://littleschmidtproductions.com/intern-social-video-summer-2027/",
    location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-12-08",
    why:"Small NYC production company; short-form content development (trend research, decks, moodboards). Paid $17 to $19.50/hr, part-time; applications close Jan 25, 2027."},
   {id:"d-amazon-creative-mktg", company:"Amazon", title:"Creative Marketing Intern – Summer 2027", url:"https://www.amazon.jobs/en/jobs/10584130/creative-marketing-intern-summer-2027",
    location:{"label":"Seattle, WA","nyc":false,"remote":false}, found:"2026-12-08",
-   why:"Creative marketing tracks including video production; 12 weeks for students graduating Dec 2027 to Jun 2028. Not NYC and not Prime Video specific."},
+   why:"Creative marketing tracks including video production; 12 weeks for students graduating Dec 2027 to Jun 2028. Not NYC and not Prime Video specific."}
 ];
 
 const CLASS_SCHEDULE = [
@@ -3059,7 +3039,6 @@ function rerenderAll(){
   renderThesisStrategy();
   renderThesisRequirements();
   renderThesisReference();
-  renderAppliedPanel();
   renderDiscovered();
   renderTodayPanel();
 }
@@ -5125,7 +5104,6 @@ document.getElementById("discoveredPanel").addEventListener("click", (e)=>{
   const b = e.target.closest(".posting-more");
   if(!b) return;
   postingExpanded.__scouted = !postingExpanded.__scouted;
-  renderAppliedPanel();
   renderDiscovered();
 });
 document.getElementById("nycToggleBtn").addEventListener("click", ()=>{
@@ -5134,7 +5112,6 @@ document.getElementById("nycToggleBtn").addEventListener("click", ()=>{
   postingExpanded = {};
   renderNycToggle();
   render();
-  renderAppliedPanel();
   renderDiscovered();
   renderTodayPanel();
 });
@@ -5152,82 +5129,12 @@ document.getElementById("viewTabs").addEventListener("click", (e)=>{
    them. Shows the next seven days of school deadlines and coursework,
    anything in the exam period, and how the pipeline currently stands.
    ====================================================================== */
-/* ----------------------------------------------------------------------
-   APPLIED PANEL (Pipeline view)
-   Everything already sent, lifted out of the Scouted list and given its own
-   box at the top of the pipeline, with the dates that matter: when it went
-   out, when a reply is reasonable to expect, and the one live action (an
-   email draft, or the employer's own status portal where no address exists).
-   The Applied tab holds the fuller record; this is the at-a-glance copy, so
-   both are built from the same APPLICATIONS data and cannot drift apart.
-   Hidden when nothing has been sent.
-   ---------------------------------------------------------------------- */
-async function renderAppliedPanel(){
-  const el = document.getElementById("appliedPanel");
-  if(!el) return;
-  let stored = {};
-  try{ stored = await applState(); }catch(_){ stored = {}; }
-  const rows = (APPLICATIONS || []).map(a => applMerge(a, stored[a.id]))
-    .filter(a => a.status !== "draft");
-  if(!rows.length){ el.innerHTML = ""; return; }
-  rows.sort((x,y) => String(y.appliedDate||"").localeCompare(String(x.appliedDate||"")));
-  const today = isoDate(new Date());
-  el.innerHTML = `
-    <div class="scouted applied-panel">
-      <div class="scouted-head">
-        <span class="scouted-kicker">Applied</span>
-        <span class="scouted-sub">${rows.length} application${rows.length===1?"":"s"} sent \u00b7 everything below is still to go after</span>
-      </div>
-      <div class="applied-grid">
-        ${rows.map(a => {
-          const due = followUpDue(a);
-          const n = due ? daysUntil(due) : null;
-          const mailto = followUpMailto(a);
-          let when;
-          if(!a.appliedDate){
-            when = `<b>No sent date yet.</b> Set it on the Applied tab to start the clock.`;
-          }else if(due === null){
-            when = `Sent ${escHtml(fmtDate(a.appliedDate))}. No follow-up needed.`;
-          }else if(n > 0){
-            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 give them until ${escHtml(fmtDate(due))} (${n} day${n===1?"":"s"})`;
-          }else if(n === 0){
-            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 <b>follow up today</b>`;
-          }else{
-            when = `Sent ${escHtml(fmtDate(a.appliedDate))} \u00b7 <b>follow-up ${Math.abs(n)} day${Math.abs(n)===1?"":"s"} overdue</b>`;
-          }
-          const action = mailto
-            ? `<a class="appl-btn primary" href="${mailto}">Draft follow-up email</a>`
-            : a.followUpUrl
-              ? `<a class="appl-btn primary" href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>`
-              : `<span class="appl-noemail">No follow-up address yet \u2014 add one on the Applied tab.</span>`;
-          return `<div class="applied-item${(n !== null && n <= 0) ? " is-due" : ""}">
-            <span class="scouted-co">${escHtml(a.company)}</span>
-            <span class="applied-role">${escHtml(a.role)}</span>
-            <span class="applied-when">${when}</span>
-            ${a.timeline ? `<span class="scouted-why">${escHtml(a.timeline)}</span>` : ``}
-            <span class="applied-act">${action}</span>
-          </div>`;
-        }).join("")}
-      </div>
-    </div>`;
-  void today;
-}
-
 /* Scouted roles panel. Hidden entirely when the scan has found nothing, so
    an empty shell never sits on the page pretending to be a feature. */
 function renderDiscovered(){
   const el = document.getElementById("discoveredPanel");
   if(!el) return;
-  /* Anything already sent belongs in the Applied box above, not in a list of
-     things to go find. Matched on exact scan title via coveredPostings, never on
-     company name alone: one employer can have a role she sent and a role she did not. */
-  const sent = new Set();
-  (APPLICATIONS || []).forEach(a => {
-    if(a.status === "draft") return;
-    (a.coveredPostings || []).forEach(t => sent.add(String(t).trim()));
-  });
   const items = (DISCOVERED || []).filter(postingMatchesLocation)
-    .filter(d => !sent.has(String(d.title || "").trim()))
     .slice().sort((a,b) => (b.found || "").localeCompare(a.found || ""));
   if(!items.length){ el.innerHTML = ""; return; }
   const expanded = !!postingExpanded.__scouted;
@@ -5238,7 +5145,7 @@ function renderDiscovered(){
     <div class="scouted">
       <div class="scouted-head">
         <span class="scouted-kicker">Scouted</span>
-        <span class="scouted-sub">${items.length} role${items.length===1?"":"s"} still open to you, outside your tracked companies${sent.size ? ` \u00b7 ${sent.size} already applied, shown above` : ``}</span>
+        <span class="scouted-sub">${items.length} role${items.length===1?"":"s"} found outside your tracked companies</span>
       </div>
       <ul class="scouted-list">
         ${shown.map(d => `
@@ -5491,7 +5398,6 @@ renderThesis();
 renderThesisStrategy();
 renderThesisRequirements();
 renderThesisReference();
-renderAppliedPanel();
 renderDiscovered();
 renderTodayPanel();
 
