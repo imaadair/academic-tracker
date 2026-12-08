@@ -1644,32 +1644,6 @@
     .today-stats b{ font-size:26px; }
     .slate-sub{ gap:10px; flex-direction:column; }
   }
-  /* ---- Applications & follow-ups ---- */
-  .appl-wrap{max-width:var(--maxw);margin:20px auto 0;padding:0 var(--gutter);display:flex;flex-direction:column;gap:14px;}
-  .appl-card{border:1px solid var(--hairline);border-left:3px solid var(--ink-dim);border-radius:6px;padding:14px 16px;background:var(--slate-card);}
-  .appl-card.due{border-left-color:var(--yellow);}
-  .appl-card.overdue{border-left-color:var(--red);}
-  .appl-card.draft{border-left-color:var(--ink-dim);opacity:.92;}
-  .appl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:space-between;}
-  .appl-role{font-weight:600;font-size:14.5px;color:var(--ink);}
-  .appl-co{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
-  .appl-meta{font-size:12.5px;color:var(--ink-dim);margin-top:6px;line-height:1.55;}
-  .appl-meta b{color:var(--ink);font-weight:600;}
-  .appl-timeline{font-size:12.5px;color:var(--ink-dim);margin-top:8px;line-height:1.55;}
-  .appl-note{font-size:12px;color:var(--ink-dim);margin-top:6px;line-height:1.5;font-style:italic;}
-  .appl-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}
-  .appl-actions input[type="date"],.appl-actions input[type="email"]{background:var(--slate);border:1px solid var(--hairline);color:var(--ink);border-radius:4px;padding:5px 8px;font:inherit;font-size:12.5px;}
-  .appl-actions input[type="email"]{min-width:230px;}
-  .appl-btn{background:none;border:1px solid var(--hairline);color:var(--ink-dim);border-radius:4px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;display:inline-block;}
-  .appl-btn:hover{border-color:var(--ink-dim);color:var(--ink);}
-  .appl-btn.primary{border-color:var(--yellow);color:var(--yellow);font-weight:600;}
-  .appl-btn.primary:hover{background:var(--yellow);color:var(--slate);}
-  .appl-noemail{font-size:12px;color:var(--ink-dim);}
-  .appl-pill{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--hairline);border-radius:999px;padding:2px 9px;color:var(--ink-dim);white-space:nowrap;}
-  .appl-pill.p-submitted{border-color:var(--blue);color:var(--blue);}
-  .appl-pill.p-draft{border-color:var(--ink-dim);}
-  .appl-pill.p-followed{border-color:var(--yellow);color:var(--yellow);}
-  .appl-pill.p-interviewing,.appl-pill.p-offer{border-color:var(--green);color:var(--green);}
 </style>
 </head>
 <body>
@@ -1685,7 +1659,7 @@
   </div>
 </div>
 
-<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="applied" type="button">Applied</button><button class="view-tab" data-view="deadlines" type="button">School</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="career" type="button">Tasks</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
+<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="deadlines" type="button">School</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="career" type="button">Tasks</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
 
 <!-- ======================================================================
      TODAY panel + view tabs. The page used to be one 25,000px scroll with
@@ -1751,20 +1725,6 @@
 <div id="discoveredPanel"></div>
 <div class="grid" id="grid"></div>
 
-</section>
-<section class="view is-hidden" id="view-applied" data-view="applied">
-<div class="section-divider" id="applied">
-  <div class="scene-tag">Scene 2</div>
-  <h2>Applications &amp; Follow-ups</h2>
-  <div class="section-sub">What you have actually sent, what is still half-finished, and who is overdue a nudge</div>
-</div>
-<div class="action-bar">
-  <div class="action-panel" id="followUpPanel">
-    <span class="label">Follow up now</span>
-    <ul id="followUpList"></ul>
-  </div>
-</div>
-<div class="appl-wrap" id="applicationList"></div>
 </section>
 <section class="view is-hidden" id="view-deadlines" data-view="deadlines">
 <div class="section-divider" id="deadlines">
@@ -3027,7 +2987,6 @@ function ghScheduleSync(key){
 
 function rerenderAll(){
   render();
-  renderApplications();
   renderDeadlines();
   renderSchedule();
   renderStudy();
@@ -3441,7 +3400,9 @@ async function render(){
   /* Overdue follow-ups belong in the same "Action needed" banner as open
      postings. Chasing an application you already sent is usually a better
      use of ten minutes than starting a new one, and keeping it on the
-     Applied tab alone meant never seeing it. */
+     Applied tab alone meant never seeing it. That tab was removed on
+     2026-12-08 at Ima's request, so this banner is now the ONLY surface that
+     shows a due follow-up. Do not delete it without replacing it. */
   try{
     const applStored = await applState();
     for(const raw of APPLICATIONS){
@@ -3454,7 +3415,7 @@ async function render(){
       actionItems.push(`<b>${escHtml(a.company)}</b> — follow-up ${n === 0 ? "due today" : Math.abs(n) + " day" + (Math.abs(n)===1?"":"s") + " overdue"} on ${escHtml(a.role)}. ` +
         (mailto ? `<a href="${mailto}">Draft the email</a>`
                 : a.followUpUrl ? `<a href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>`
-                : `Add an address on the Applied tab.`));
+                : `No follow-up address published by this employer \u2014 check your application in their portal.`));
     }
   }catch(_){ /* never let the follow-up clock break the pipeline render */ }
 
@@ -4958,119 +4919,6 @@ function followUpMailto(a){
          "&body=" + encodeURIComponent(body);
 }
 
-async function renderApplications(){
-  const stored = await applState();
-  const rows = APPLICATIONS.map(a => applMerge(a, stored[a.id]));
-  const wrap = document.getElementById("applicationList");
-  if(!wrap) return;
-
-  const due = [];
-  wrap.innerHTML = rows.map(a => {
-    const dueDate = followUpDue(a);
-    const days = dueDate ? daysUntil(dueDate) : null;
-    const isDue = days !== null && days <= 0;
-    if(isDue) due.push({a, days});
-
-    let cls = "appl-card";
-    if(a.status === "draft") cls += " draft";
-    else if(days !== null && days <= -7) cls += " overdue";
-    else if(isDue) cls += " due";
-
-    const mailto = followUpMailto(a);
-    const deadlineBit = a.deadline
-      ? ` &middot; <b>Closes</b> ${fmtDate(a.deadline)}${daysUntil(a.deadline) >= 0 ? ` (${daysUntil(a.deadline)} days)` : " (passed)"}`
-      : "";
-
-    let clockLine;
-    if(a.status === "draft"){
-      clockLine = `<b>Not submitted yet</b> &middot; no follow-up clock until it is sent`;
-    } else if(!a.appliedDate){
-      clockLine = `<b>Applied date not set</b> &middot; set it to start the follow-up clock`;
-    } else if(dueDate){
-      clockLine = `<b>Applied</b> ${fmtDate(a.appliedDate)} &middot; <b>Follow up</b> ${fmtDate(dueDate)} ` +
-        (days > 0 ? `(in ${days} day${days===1?"":"s"})` : days === 0 ? `(today)` : `(${Math.abs(days)} day${Math.abs(days)===1?"":"s"} overdue)`) +
-        (a.lastFollowUp ? ` &middot; last chased ${fmtDate(a.lastFollowUp)}` : "");
-    } else {
-      clockLine = `<b>Applied</b> ${fmtDate(a.appliedDate)}`;
-    }
-
-    return `<div class="${cls}" data-id="${a.id}">
-      <div class="appl-head">
-        <div>
-          <div class="appl-co">${escHtml(a.company)}${a.reqId ? " &middot; Req " + escHtml(a.reqId) : ""}${a.portal ? " &middot; " + escHtml(a.portal) : ""}</div>
-          <div class="appl-role">${escHtml(a.role)}</div>
-        </div>
-        <span class="appl-pill ${applPillClass(a.status)}">${applStatusLabel(a.status)}</span>
-      </div>
-      <div class="appl-meta">${clockLine}${deadlineBit}</div>
-      ${a.timeline ? `<div class="appl-timeline">${escHtml(a.timeline)}</div>` : ""}
-      ${a.note ? `<div class="appl-note">${escHtml(a.note)}</div>` : ""}
-      <div class="appl-actions">
-        <select class="appl-status" data-id="${a.id}">
-          ${["draft","submitted","followed-up","interviewing","offer","rejected"].map(v =>
-            `<option value="${v}"${v===a.status?" selected":""}>${applStatusLabel(v)}</option>`).join("")}
-        </select>
-        <input type="date" class="appl-date" data-id="${a.id}" value="${a.appliedDate || ""}" title="Date applied">
-        ${mailto
-          ? `<a class="appl-btn primary" href="${mailto}">Draft follow-up email</a>
-             <span class="appl-noemail">to ${escHtml(a.email)}</span>`
-          : a.followUpUrl
-            ? `<a class="appl-btn primary" href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a>
-               <input type="email" class="appl-email" data-id="${a.id}" placeholder="Or paste a recruiter address">`
-            : `<input type="email" class="appl-email" data-id="${a.id}" placeholder="Paste the recruiter / careers address">
-               <span class="appl-noemail">No address on file, so no draft can be built yet.</span>`}
-        ${a.status !== "draft" ? `<button class="appl-btn" data-act="chased" data-id="${a.id}">Mark followed up today</button>` : ""}
-        ${a.url ? `<a class="appl-btn" href="${a.url}" target="_blank" rel="noopener">Open application</a>` : ""}
-        ${a.resumeFile ? `<a class="appl-btn" href="${a.resumeFile}">Resume sent</a>` : ""}
-        ${a.coverFile ? `<a class="appl-btn" href="${a.coverFile}">Cover letter sent</a>` : ""}
-      </div>
-    </div>`;
-  }).join("");
-
-  const list = document.getElementById("followUpList");
-  const panel = document.getElementById("followUpPanel");
-  if(list && panel){
-    if(due.length){
-      panel.style.display = "";
-      due.sort((x,y) => x.days - y.days);
-      list.innerHTML = due.map(({a, days}) => {
-        const mailto = followUpMailto(a);
-        const when = days === 0 ? "due today" : `${Math.abs(days)} day${Math.abs(days)===1?"":"s"} overdue`;
-        return `<li><b>${escHtml(a.company)}</b> — ${escHtml(a.role)} (${when}). ` +
-          (mailto ? `<a href="${mailto}">Draft the follow-up email</a>`
-                  : a.followUpUrl ? `<a href="${a.followUpUrl}" target="_blank" rel="noopener">${escHtml(a.followUpHow || "Follow up in the portal")}</a> — this employer publishes no follow-up address.`
-                  : `Add an address on the Applied tab to get a one-click draft.`) + `</li>`;
-      }).join("");
-    } else {
-      panel.style.display = "";
-      list.innerHTML = `<li>Nothing is due a nudge. Drafts waiting to be submitted do not start a clock.</li>`;
-    }
-  }
-}
-
-async function applSave(id, patch){
-  const all = await applState();
-  all[id] = Object.assign({}, all[id] || {}, patch);
-  await setJSON(APPL_KEY, all);
-  renderApplications();
-  render();
-}
-
-document.getElementById("applicationList").addEventListener("change", (e)=>{
-  const t = e.target;
-  if(t.classList.contains("appl-status")) applSave(t.dataset.id, {status: t.value});
-  else if(t.classList.contains("appl-date")) applSave(t.dataset.id, {appliedDate: t.value || null});
-  else if(t.classList.contains("appl-email")){
-    const v = t.value.trim();
-    if(v) applSave(t.dataset.id, {email: v});
-  }
-});
-document.getElementById("applicationList").addEventListener("click", (e)=>{
-  const b = e.target.closest("button[data-act='chased']");
-  if(!b) return;
-  applSave(b.dataset.id, {lastFollowUp: isoDate(new Date()), status: "followed-up"});
-});
-
 function setView(view, remember){
   const views = document.querySelectorAll(".view");
   let matched = false;
@@ -5386,7 +5234,6 @@ function renderTodayPanel(){
 }
 
 render();
-renderApplications();
 renderDeadlines();
 renderSchedule();
 renderStudy();
