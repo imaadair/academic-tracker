@@ -817,6 +817,93 @@
   .course-contact-link:hover{text-decoration:underline;}
   .course-contact-empty{color:var(--ink-dim);font-style:italic;}
 
+  /* ---- Course study guide: link on the card + full-screen reader ----
+     The guide lives inside STUDY_GUIDES (below) rather than in a separate
+     file on disk, for one reason: the tracker is also published to GitHub
+     Pages, and a file:// link to a local .html would be dead there and on
+     her phone. Embedding keeps one source of truth that works in all three
+     places, and prints cleanly from the overlay. */
+  .course-guide-link{
+    color:var(--slate);background:var(--yellow);border:none;cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;
+    text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:var(--radius);
+  }
+  .course-guide-link:hover{background:#FFC65A;}
+  .sg-overlay{
+    position:fixed;inset:0;z-index:4000;background:rgba(5,6,7,0.88);
+    display:none;overflow-y:auto;padding:0;
+  }
+  .sg-overlay.open{display:block;}
+  .sg-panel{
+    max-width:900px;margin:0 auto;background:var(--slate-card);
+    border-left:1px solid var(--hairline);border-right:1px solid var(--hairline);
+    min-height:100%;padding:0 0 60px;
+  }
+  .sg-head{
+    position:sticky;top:0;background:var(--slate-card);z-index:2;
+    border-bottom:1px solid var(--hairline);
+    padding:16px 26px;display:flex;align-items:center;gap:14px;
+  }
+  .sg-head h2{margin:0;font-size:17px;line-height:1.3;flex:1;}
+  .sg-head .sg-sub{display:block;font-size:11px;color:var(--ink-dim);font-weight:400;font-family:'IBM Plex Mono',monospace;margin-top:3px;}
+  .sg-btn{
+    background:none;border:1px solid var(--hairline);color:var(--ink-dim);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;
+    border-radius:var(--radius);cursor:pointer;white-space:nowrap;
+  }
+  .sg-btn:hover{color:var(--ink);border-color:var(--ink-faint);}
+  .sg-body{padding:22px 26px 0;font-size:13.5px;line-height:1.65;}
+  .sg-body h4{
+    font-size:14px;margin:30px 0 10px;padding-bottom:6px;color:var(--yellow);
+    border-bottom:1px solid var(--hairline);
+  }
+  .sg-body h4:first-child{margin-top:4px;}
+  .sg-body h5{font-size:12.5px;margin:20px 0 8px;color:var(--ink);text-transform:uppercase;letter-spacing:0.05em;font-family:'IBM Plex Mono',monospace;}
+  .sg-body p{margin:9px 0;}
+  .sg-body ul,.sg-body ol{margin:9px 0;padding-left:22px;}
+  .sg-body li{margin-bottom:6px;}
+  .sg-body table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;}
+  .sg-body th,.sg-body td{border:1px solid var(--hairline);padding:6px 9px;text-align:left;vertical-align:top;}
+  .sg-body th{color:var(--ink-dim);font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.04em;}
+  .sg-meta{font-size:11.5px;color:var(--ink-dim);font-style:italic;}
+  .sg-alert{
+    border:1px solid var(--yellow);border-left-width:3px;background:rgba(242,177,52,0.07);
+    padding:12px 14px;margin:14px 0 4px;font-size:13px;line-height:1.6;border-radius:var(--radius);
+  }
+  .sg-box{
+    border:1px solid var(--hairline);border-left:3px solid var(--blue);
+    background:rgba(91,146,196,0.06);padding:11px 14px;margin:12px 0;
+    font-size:12.8px;line-height:1.65;border-radius:var(--radius);
+  }
+  .sg-box.sg-fix{border-left-color:var(--red-bright);background:rgba(232,96,63,0.07);}
+  .sg-formula{
+    border:1px dashed var(--hairline);background:rgba(255,255,255,0.025);
+    padding:11px 14px;margin:12px 0;border-radius:var(--radius);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.85;
+  }
+  .sg-formula.sg-sheet{font-size:12.5px;line-height:2;}
+  .sg-warn{color:var(--yellow);}
+  .sg-note{font-size:12.5px;color:var(--ink-dim);}
+  .sg-body tr.sg-miss td{background:rgba(196,67,42,0.14);}
+  .sg-body tr.sg-miss td:first-child{font-weight:700;color:var(--red-bright);}
+  @media (max-width:640px){
+    .sg-head{padding:13px 16px;}
+    .sg-body{padding:18px 16px 0;font-size:13px;}
+    .sg-body table{font-size:11.5px;}
+    .sg-body th,.sg-body td{padding:5px 6px;}
+  }
+  @media print{
+    body > *:not(.sg-overlay){display:none !important;}
+    .sg-overlay{position:static;display:block;background:#fff;overflow:visible;}
+    .sg-panel{background:#fff;border:none;max-width:none;}
+    .sg-head{position:static;background:#fff;border-bottom:1px solid #999;}
+    .sg-body,.sg-head h2,.sg-body h4,.sg-body h5,.sg-body td,.sg-body th{color:#000;}
+    .sg-btn{display:none;}
+    .sg-body h4{color:#000;border-bottom:1px solid #999;}
+    .sg-box,.sg-formula,.sg-alert{border-color:#999;background:#f4f4f4;}
+    .sg-body tr.sg-miss td{background:#eee;}
+  }
+
   /* ---- Weekly schedule nav + due-date badges ---- */
   .schedule-week-nav{
     display:flex;
@@ -1848,23 +1935,23 @@
    Do not remove or rename any fields — the page reads them directly.
    "position" is now just a focus label; it no longer limits what counts.
    ====================================================================== */
-const LAST_AUTO_CHECK = "2026-12-08";
+const LAST_AUTO_CHECK = "2026-12-09";
 
 const COMPANIES = [
-  {id:"netflix", company:"Netflix", position:"Summer Internship", expected:"2026-08-25", note:"Rolling, posts from late Aug", url:"https://explore.jobs.netflix.net/careers?query=intern", status:"open", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Netflix_ContentStrategy.docx", postings:[{title:"Software Engineer Intern - Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790318904468", found:"2026-10-20", loc:{"label":"Los Gatos, CA","nyc":false,"remote":false}}, {title:"Machine Learning/AI Scientist Intern (PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819645", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}, {title:"Machine Learning/AI Engineer Intern (Master's or PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819644", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}]},
-  {id:"nbcu", company:"NBCUniversal", position:"Summer Internship Program", expected:"2026-09-15", note:"APPLIED 2026-11-16 to all 4 roles via SmartRecruiters guest Easy Apply: Film Production & Development, Program Management & Operations, Universal TV Marketing/Comms/Brand Strategy, and Finance. Each got the universal resume, its own cover letter, and the Syracuse advising transcript. Confirmation emails go to [redacted]. ALSO already applied independently (confirmations seen 2026-11-16): The Tonight Show Starring Jimmy Fallon Internships, and Advertising & Program Standards Internships. Running total at NBCU: 6 applications. Do not re-apply to these.", url:"https://www.nbcunicareers.com", status:"applied", appliedDate:"2026-11-16", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_NBCUniversal.docx", coverFile:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Production.docx", altDocs:[{label:"Finance", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Finance.docx"}, {label:"Program Mgmt & Ops", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_ProgramManagementOps.docx"}, {label:"UTV Marketing & Brand Strategy", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_UTV_MarketingBrandStrategy.docx"}], postings:[{title:"Universal Studios Hollywood, Universal Creative, Placemaking Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165859829", found:"2026-12-07", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165802669", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Reporter Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165801504", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Audio & Video Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163605409", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Production Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604904", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Operations, Environmental Health & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604659", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Global Brand and Commercial, Owned Channels & Commerce Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604049", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163603019", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy, Business Analytics & Industrial Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163602429", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Quality & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163601600", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Distribution Center Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163600599", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Technical Services, Mechanical Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163583264", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut, CT LIVE! Lifestyle Program Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162317315", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162315360", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo CT Multiplatform Creative Services Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162316389", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312217", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Weather/Meteorology Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162314763", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312681", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBCU Chicago Digital Editorial Intern – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000160930370", found:"2026-11-11", loc:{"label":"Chicago, IL","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Sales & Digital Media Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159988539", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159950181", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Programming Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947792", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Production Assistant Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947900", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}]},
-  {id:"wbd_media", company:"Warner Bros. Discovery", position:"Development/Production Internship", expected:"2027-01-15", note:"Media/dev track opens later than tech track", url:"https://careers.wbd.com/global/en/internship-opportunities", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WBD_Development.docx", postings:[]},
-  {id:"paramount", company:"Paramount", position:"TV/Film Development Internship", expected:"2026-10-15", note:"Deadline typically late Dec/early Jan", url:"https://www.paramount.com/careers", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Paramount_TVFilmDevelopment.docx", postings:[]},
-  {id:"a24", company:"A24", position:"Development Internship", expected:"2027-02-15", note:"500–1,500 applicants per seat", url:"https://a24films.com", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_A24_Development.docx", postings:[]},
-  {id:"disney", company:"Disney", position:"Entertainment + Corp. Strategy focus — all departments scanned", expected:"2026-09-15", note:"Merged Entertainment & CSBDT rows. Summer 2027 reqs have started appearing — postings here sometimes come down inside a week.", url:"https://www.disneycareers.com/en/search-jobs/Summer%202027/", status:"open", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Disney_Entertainment.docx", altDocs:[{label:"Strategy / CSBDT", resume:"files/Ima_Kennerly_Resume_Strategy.docx", cover:"files/Ima_Kennerly_CoverLetter_Disney_CSBDT_Strategy.docx"}], postings:[{title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/new-york/finance-intern-summer-2027/391/104148139728", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/burbank/finance-intern-summer-2027/391/104148139776", found:"2026-12-04", loc:{"label":"Burbank, CA","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/bristol/finance-intern-summer-2027/391/104148136096", found:"2026-12-04", loc:{"label":"Bristol, CT","nyc":false,"remote":false}}, {title:"Software Engineering Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/orlando/software-engineering-intern-summer-2027/391/104046887328", found:"2026-12-02", loc:{"label":"Orlando, FL / Glendale, CA","nyc":false,"remote":false}}]},
-  {id:"sony", company:"Sony Pictures", position:"Emerging Talent — Content Strategy & Acquisition", expected:"2026-10-01", note:"Fall, following NBCU/Netflix", url:"https://www.sonypicturesjobs.com/internships", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Strategy.docx", coverFile:"files/Ima_Kennerly_CoverLetter_SonyPictures_ContentStrategy.docx", postings:[]},
-  {id:"uta", company:"UTA", position:"Summer Internship Program", expected:"2026-10-01", note:"Built for college juniors", url:"https://www.unitedtalent.com/careers", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_UTA_SummerInternship.docx", postings:[]},
-  {id:"caa", company:"CAA", position:"Summer Internship Program", expected:"2026-10-01", note:"Also targets juniors", url:"https://www.caa.com/careers/internships", status:"open", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_CAA_SummerInternship.docx", postings:[{title:"Summer 2027 Brand Management Internship", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Summer-2027-Brand-Management-Internship_JR9528", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"CAA ICON Strategic Advisory Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Strategic-Advisory-Intern---Summer-2027--Denver--CO-_JR9390-1", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Sports Data Analytics Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Data-Analytics-Intern---Summer-2027--Denver--CO-_JR9391", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Charlotte, NC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Charlotte--NC-_JR9394-1", found:"2026-10-20", loc:{"label":"Charlotte, NC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Washington DC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Washington-DC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Washington-DC-_JR9392-1", found:"2026-10-20", loc:{"label":"Washington, DC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Oklahoma City, OK)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Oklahoma-City-OK/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Oklahoma-City--OK-_JR9393-1", found:"2026-10-20", loc:{"label":"Oklahoma City, OK","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (San Jose, CA)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/San-Jose-CA/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--San-Jose--CA-_JR9396-1", found:"2026-10-20", loc:{"label":"San Jose, CA","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Salt Lake City, UT)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Salt-Lake-City-UT/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Salt-Lake-City--UT-_JR9395-1", found:"2026-10-20", loc:{"label":"Salt Lake City, UT","nyc":false,"remote":false}}]},
-  {id:"wme", company:"WME (Endeavor)", position:"Summer Internship Program", expected:"2026-10-01", note:"Rotational, ends in pitch", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WME_SummerInternship.docx", postings:[]},
-  {id:"blumhouse", company:"Blumhouse", position:"Development/Production Internship", expected:"2027-02-01", note:"Paid, in-person LA only", url:"https://www.blumhouse.com", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Blumhouse_DevelopmentProduction.docx", postings:[]},
-  {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
-  {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
-  {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
+  {id:"netflix", company:"Netflix", position:"Summer Internship", expected:"2026-08-25", note:"Rolling, posts from late Aug", url:"https://explore.jobs.netflix.net/careers?query=intern", status:"open", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Netflix_ContentStrategy.docx", postings:[{title:"Software Engineer Intern - Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790318904468", found:"2026-10-20", loc:{"label":"Los Gatos, CA","nyc":false,"remote":false}}, {title:"Machine Learning/AI Scientist Intern (PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819645", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}, {title:"Machine Learning/AI Engineer Intern (Master's or PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819644", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}]},
+  {id:"nbcu", company:"NBCUniversal", position:"Summer Internship Program", expected:"2026-09-15", note:"APPLIED 2026-11-16 to all 4 roles via SmartRecruiters guest Easy Apply: Film Production & Development, Program Management & Operations, Universal TV Marketing/Comms/Brand Strategy, and Finance. Each got the universal resume, its own cover letter, and the Syracuse advising transcript. Confirmation emails go to [redacted]. ALSO already applied independently (confirmations seen 2026-11-16): The Tonight Show Starring Jimmy Fallon Internships, and Advertising & Program Standards Internships. Running total at NBCU: 6 applications. Do not re-apply to these.", url:"https://www.nbcunicareers.com", status:"applied", appliedDate:"2026-11-16", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_NBCUniversal.docx", coverFile:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Production.docx", altDocs:[{label:"Finance", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Finance.docx"}, {label:"Program Mgmt & Ops", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_ProgramManagementOps.docx"}, {label:"UTV Marketing & Brand Strategy", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_UTV_MarketingBrandStrategy.docx"}], postings:[{title:"Universal Studios Hollywood, Universal Creative, Placemaking Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165859829", found:"2026-12-07", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165802669", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Reporter Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165801504", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Audio & Video Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163605409", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Production Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604904", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Operations, Environmental Health & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604659", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Global Brand and Commercial, Owned Channels & Commerce Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604049", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163603019", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy, Business Analytics & Industrial Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163602429", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Quality & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163601600", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Distribution Center Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163600599", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Technical Services, Mechanical Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163583264", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut, CT LIVE! Lifestyle Program Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162317315", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162315360", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo CT Multiplatform Creative Services Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162316389", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312217", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Weather/Meteorology Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162314763", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312681", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBCU Chicago Digital Editorial Intern – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000160930370", found:"2026-11-11", loc:{"label":"Chicago, IL","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Sales & Digital Media Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159988539", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159950181", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Programming Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947792", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Production Assistant Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947900", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}]},
+  {id:"wbd_media", company:"Warner Bros. Discovery", position:"Development/Production Internship", expected:"2027-01-15", note:"Media/dev track opens later than tech track", url:"https://careers.wbd.com/global/en/internship-opportunities", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WBD_Development.docx", postings:[]},
+  {id:"paramount", company:"Paramount", position:"TV/Film Development Internship", expected:"2026-10-15", note:"Deadline typically late Dec/early Jan", url:"https://www.paramount.com/careers", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Paramount_TVFilmDevelopment.docx", postings:[]},
+  {id:"a24", company:"A24", position:"Development Internship", expected:"2027-02-15", note:"500–1,500 applicants per seat", url:"https://a24films.com", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_A24_Development.docx", postings:[]},
+  {id:"disney", company:"Disney", position:"Entertainment + Corp. Strategy focus — all departments scanned", expected:"2026-09-15", note:"Merged Entertainment & CSBDT rows. Summer 2027 reqs have started appearing — postings here sometimes come down inside a week.", url:"https://www.disneycareers.com/en/search-jobs/Summer%202027/", status:"open", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Disney_Entertainment.docx", altDocs:[{label:"Strategy / CSBDT", resume:"files/Ima_Kennerly_Resume_Strategy.docx", cover:"files/Ima_Kennerly_CoverLetter_Disney_CSBDT_Strategy.docx"}], postings:[{title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/new-york/finance-intern-summer-2027/391/104148139728", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/burbank/finance-intern-summer-2027/391/104148139776", found:"2026-12-04", loc:{"label":"Burbank, CA","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/bristol/finance-intern-summer-2027/391/104148136096", found:"2026-12-04", loc:{"label":"Bristol, CT","nyc":false,"remote":false}}]},
+  {id:"sony", company:"Sony Pictures", position:"Emerging Talent — Content Strategy & Acquisition", expected:"2026-10-01", note:"Fall, following NBCU/Netflix", url:"https://www.sonypicturesjobs.com/internships", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_Strategy.docx", coverFile:"files/Ima_Kennerly_CoverLetter_SonyPictures_ContentStrategy.docx", postings:[]},
+  {id:"uta", company:"UTA", position:"Summer Internship Program", expected:"2026-10-01", note:"Built for college juniors", url:"https://www.unitedtalent.com/careers", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_UTA_SummerInternship.docx", postings:[]},
+  {id:"caa", company:"CAA", position:"Summer Internship Program", expected:"2026-10-01", note:"Also targets juniors", url:"https://www.caa.com/careers/internships", status:"open", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_CAA_SummerInternship.docx", postings:[{title:"Summer 2027 Brand Management Internship", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Summer-2027-Brand-Management-Internship_JR9528", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"CAA ICON Strategic Advisory Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Strategic-Advisory-Intern---Summer-2027--Denver--CO-_JR9390-1", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Sports Data Analytics Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Data-Analytics-Intern---Summer-2027--Denver--CO-_JR9391", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Charlotte, NC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Charlotte--NC-_JR9394-1", found:"2026-10-20", loc:{"label":"Charlotte, NC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Washington DC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Washington-DC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Washington-DC-_JR9392-1", found:"2026-10-20", loc:{"label":"Washington, DC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Oklahoma City, OK)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Oklahoma-City-OK/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Oklahoma-City--OK-_JR9393-1", found:"2026-10-20", loc:{"label":"Oklahoma City, OK","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (San Jose, CA)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/San-Jose-CA/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--San-Jose--CA-_JR9396-1", found:"2026-10-20", loc:{"label":"San Jose, CA","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Salt Lake City, UT)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Salt-Lake-City-UT/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Salt-Lake-City--UT-_JR9395-1", found:"2026-10-20", loc:{"label":"Salt Lake City, UT","nyc":false,"remote":false}}]},
+  {id:"wme", company:"WME (Endeavor)", position:"Summer Internship Program", expected:"2026-10-01", note:"Rotational, ends in pitch", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WME_SummerInternship.docx", postings:[]},
+  {id:"blumhouse", company:"Blumhouse", position:"Development/Production Internship", expected:"2027-02-01", note:"Paid, in-person LA only", url:"https://www.blumhouse.com", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Blumhouse_DevelopmentProduction.docx", postings:[]},
+  {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
+  {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
+  {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
   /* FOX verified 2026-12-08 directly from her Workday Candidate Home (5 applications,
      Active). Status per req, straight off that page:
        R50034005  FOX Corporation, New York          Application Received  Oct 7 2026
@@ -1881,7 +1968,7 @@ const COMPANIES = [
      postings[] below rather than copied, so no role is listed in two places. */
   {id:"msg", company:"MSG Entertainment", position:"Summer 2027 Student Associate Program", expected:"2026-12-01", note:"APPLIED 2026-12-08 to three Student Associate roles through Greenhouse: Productions Talent Management (req 28114), Strategy and Partnerships Operations (req 28169), and Creative Operations (req 28122). Each got the Manley resume and its own cover letter. Confirmations came from no-reply@msg.com, so there is no human address to follow up with. MSG student associate hiring runs through the winter for a summer start.", url:"https://www.msgentertainment.com/jobs/?department=Student+Opportunities+%28Internships%29&location=", status:"applied", appliedDate:"2026-12-08", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_ProductionsTalentManagement.pdf", altDocs:[{label:"Strategy & Partnerships Ops", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_StrategyPartnershipsOperations.pdf"}, {label:"Creative Operations", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_CreativeOperations.pdf"}], postings:[{title:"Productions Talent Management \u2013 Summer 2027 Student Associate (applied)", url:"https://www.msgentertainment.com/jobs/productions-talent-management-summer-2027-student-associate-new-york-city-ny/", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Strategy and Partnerships Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5308884007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Creative Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5312461007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}]},
   {id:"amc", company:"AMC Networks", position:"Summer Intern Program \u2014 Programming & Production", expected:"2026-11-19", note:"APPLIED 2026-12-07 to Summer Intern, Programming & Production (req R-5059) through Workday; confirmation from amcn@myworkday.com at 9:52 PM, so no human address to follow up with. 10-week paid program, Jun 7 to Aug 13 2027, NYC with a Santa Monica option. The Marketing intern role below is still open and NOT applied to.", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks", status:"applied", appliedDate:"2026-12-07", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", postings:[{title:"Summer Intern - Programming & Production (applied)", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Programming---Production_R-5059", found:"2026-11-19", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Summer Intern - Marketing", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Summer-Intern---Marketing_R-5053", found:"2026-11-19", loc:{"label":"New York, NY","nyc":true,"remote":false}}]},
-  {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-08", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
+  {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-09", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
 ];
 /* ==================== END AUTOMATED-CHECK DATA BLOCK ==================== */
 
@@ -2357,7 +2444,13 @@ const DISCOVERED = [
    why:"Small NYC production company; short-form content development (trend research, decks, moodboards). Paid $17 to $19.50/hr, part-time; applications close Jan 25, 2027."},
   {id:"d-amazon-creative-mktg", company:"Amazon", title:"Creative Marketing Intern – Summer 2027", url:"https://www.amazon.jobs/en/jobs/10584130/creative-marketing-intern-summer-2027",
    location:{"label":"Seattle, WA","nyc":false,"remote":false}, found:"2026-12-08",
-   why:"Creative marketing tracks including video production; 12 weeks for students graduating Dec 2027 to Jun 2028. Not NYC and not Prime Video specific."}
+   why:"Creative marketing tracks including video production; 12 weeks for students graduating Dec 2027 to Jun 2028. Not NYC and not Prime Video specific."},
+  {id:"d-sandbox-distribution", company:"Sandbox Films (Simons Foundation)", title:"Distribution Intern, Sandbox Films", url:"https://xtalks.com/job/distribution-intern-sandbox-films/",
+   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-12-09",
+   why:"NYC documentary studio; distribution and impact research, Jun 1 to Aug 13, 2027, $21/hr part time. Priority deadline Jan 15, 2027 (listing closes Dec 31)."},
+  {id:"d-livenation-content-prod", company:"Live Nation", title:"Summer Paid Intern - Media & Sponsorship Content Production", url:"https://www.entertainmentcareers.net/livenation/summer-paid-intern-media-and-sponsorship-content-production/job/537282/",
+   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-12-09",
+   why:"Content studio video production (pre-production, on-set, call sheets), Jun 2 to Aug 13, 2027, $20/hr. Board header says Hollywood but the description places it in the NYC office."}
 ];
 
 const CLASS_SCHEDULE = [
@@ -2490,7 +2583,7 @@ const MESSAGE_ALERTS = [
    chapter, homework problem set, multi-part project) — not a scraped stat.
    The daily sync task assigns one to every new item it adds (see its
    SKILL.md), so this should stay populated going forward.
-   Last checked: 2026-12-06.
+   Last checked: 2026-12-09.
    source:"acc-schedule" marks entries taken from ACC 201's authoritative
    "Course Schedule updated 9/8/2026" document on Blackboard rather than from
    the Calendar feed — the professor has published these dates but hasn't
@@ -2501,7 +2594,7 @@ const MESSAGE_ALERTS = [
    Blackboard already uses; the Managerial ones ("Chapter M:N") are a
    reasoned guess at the same pattern and may need retitling on first sync.
    ====================================================================== */
-const LAST_BLACKBOARD_CHECK = "2026-12-06";
+const LAST_BLACKBOARD_CHECK = "2026-12-09";
 
 const BLACKBOARD_ASSIGNMENTS = [
   {id:"bb-hnr350-1", courseId:"hnr350", title:"Homework, week of Aug 23 — Reading: Visual Culture (Boylan); Writing: Personal Reflective (PR)", date:"2026-08-26", estimatedMinutes:60},
@@ -2632,6 +2725,360 @@ const COURSE_INFO = {
   trf444: {canvas:"https://blackboard.syracuse.edu/ultra/courses/_575962_1/outline", prof:"Chase Clifford-Manley", officeHours:"Please email for meeting request (Newhouse 1, rm 223; ccliffor@syr.edu, 315-982-7432)"},
   trf340: {canvas:"", prof:"Robert Thompson", officeHours:""},
   phi311: {canvas:"https://blackboard.syracuse.edu/ultra/courses/_569687_1/outline", prof:"Kara Richardson", officeHours:"Tue 10:00–10:50am or by Zoom appointment (Hall of Languages 524)"},
+};
+
+/* ======================================================================
+   STUDY GUIDES — long-form exam guides, keyed by course id. A course with
+   an entry here gets a "Study guide" button on its Study Center card that
+   opens the guide full-screen (and prints cleanly).
+
+   Why the text lives here instead of in its own .html file next to this
+   one: this page is also published to GitHub Pages, so a file:// link to a
+   local document would be dead on the web build and on her phone. Keeping
+   the prose inline means one copy that works locally, on the deployed
+   site, and offline.
+
+   The ACC 201 guide was built 2026-12-08 from three primary sources, not
+   from generic textbook recall: (1) her own marked-up Final Exam Practice
+   Test, where the X marks and arrows show which 11 of 28 she missed and
+   what she picked instead, (2) her graded Chapter 4 quiz (3/4), and (3)
+   DiFabio's own slide decks and in-class exercise sheets for M:1, M:2 and
+   M:4, pulled from the Blackboard course site. Her marginal note on the
+   last page of the practice test ("there will be problems calculating
+   operating leverage on the final") is why operating leverage gets its own
+   section rather than a line in the formula list.
+   ====================================================================== */
+const STUDY_GUIDES = {
+  acc201: {
+    title: "ACC 201 Final Exam Study Guide",
+    subtitle: "Managerial only \u00b7 Chapters M:1, M:2, M:4 \u00b7 Tue Dec 15, 10:15 AM\u201312:15 PM \u00b7 45 questions",
+    html: `<p class="sg-meta">Built 2026-12-08 from your marked practice test, your Chapter 4 quiz, and DiFabio's own Blackboard slide decks and in-class exercise sheets for M:1, M:2 and M:4.</p>
+
+<div class="sg-alert">
+  <b>Tuesday Dec 15, 10:15 AM to 12:15 PM. 45 questions.</b> Managerial only: Chapters M:1, M:2 and M:4. There is no M:3, so no process costing.
+  Your own note on the practice test says <b>"there will be problems calculating operating leverage on the final."</b> That is the single most load-bearing sentence on the page. Section 5 below drills it.
+</div>
+
+<h4>1. Start here: what you actually got wrong</h4>
+<p>You scored 17 of 28 on the practice test and 3 of 4 on the Chapter 4 quiz. Eleven misses, and they are not random. They cluster into four repeating mistakes. Fix the pattern, not the question.</p>
+
+<table>
+<tr><th>Pattern</th><th>Questions you missed</th><th>What is actually going on</th></tr>
+<tr><td><b>A. Direct vs indirect</b></td><td>3, 6, 9, 11, 14</td><td>You keep picking a cost that is <i>in the factory</i> rather than one that is <i>traceable to one unit</i>. Factory location makes it a product cost. Traceability makes it <i>direct</i>. These are two different questions.</td></tr>
+<tr><td><b>B. Fixed vs variable at the right level</b></td><td>7</td><td>"Fixed or variable" is always asked about <b>total</b> cost as <b>activity</b> changes, not about what you personally pay. Splitting a bill three ways is not a volume change.</td></tr>
+<tr><td><b>C. Vocabulary swaps</b></td><td>12, 16, 28</td><td>You reached for "contribution" when the answer was "period," and for a ratio with the terms upside down. These are pure definition recall, which is the cheapest kind of point to win back.</td></tr>
+<tr><td><b>D. Reading an inventory flow backwards</b></td><td>18</td><td>You solved for the wrong unknown. See the T-account drill in section 3.</td></tr>
+</table>
+
+<p><b>The Chapter 4 quiz miss:</b> Q4, "when both fixed and variable costs go down." You answered A (operating income goes down). It is <b>B, operating income goes up.</b> Costs falling with revenue unchanged can only push income up. If this feels like a trick, it is not: read the direction of the cost change, then ask what it does to the bottom line, nothing else.</p>
+
+<h4>2. Chapter M:1, cost classification and the flow of costs</h4>
+
+<p><b>Managerial vs financial accounting.</b> Managerial serves internal managers, looks forward, needs no GAAP, reports on parts of the company, often weekly or daily. Financial serves external investors and creditors, looks at the past, follows GAAP, reports on the company as a whole.</p>
+
+<p><b>The three manufacturing costs.</b></p>
+<ul>
+<li><b>Direct materials (DM):</b> raw materials you can trace to the finished unit. Steel, tires and screws in a car.</li>
+<li><b>Direct labor (DL):</b> wages of the people whose hands are on the product. The assembly line worker.</li>
+<li><b>Manufacturing overhead (MOH):</b> every other factory cost. Indirect materials, indirect labor, and factory rent, utilities, insurance, depreciation, property tax.</li>
+</ul>
+
+<div class="sg-box">
+<b>The test that fixes pattern A.</b> Ask two separate questions, in this order:
+<ol>
+<li><b>Is it in the factory?</b> If yes it is a <b>product cost</b> and it sits in inventory until the unit sells. If no it is a <b>period cost</b> and it is expensed now.</li>
+<li><b>Only if it is in the factory:</b> can I trace it cheaply to one unit? Yes means direct. No means it is MOH.</li>
+</ol>
+Janitorial supplies in a factory restroom (practice Q11): factory, so product cost, yes. Traceable to one clamp, no. So <b>not direct material, but yes a product cost</b>, which is answer c. You picked a, which said the opposite on both counts.
+</div>
+
+<p><b>The direct materials tiebreaker</b> (practice Q3, 6, 9). When a question asks which item is <b>least</b> likely direct materials, look for the one that is physically part of the product but too cheap or too diffuse to trace per unit. For a car, steel, tires and screws are each traceable to a vehicle. <b>Paint</b> is sprayed in shared batches, so it gets treated as an indirect material. Same logic made <b>tires</b> the variable cost for a bicycle maker, and <b>touch screens</b> the variable cost for a phone maker: both are physical inputs that rise unit for unit with output. "Units sold" is not a cost at all, it is the driver.</p>
+
+<p><b>Prime and conversion costs.</b> Prime = DM + DL. Conversion = DL + MOH. Direct labor is in both. If asked for both at once, remember DL gets counted twice across the two totals.</p>
+
+<p><b>Product vs period</b> (practice Q12, 13). Product costs are DM, DL, MOH only. Everything else is a <b>period cost</b>: selling expense, administrative salaries, office depreciation, advertising, freight-out to customers, interest and taxes. The word "contribution" never appears in this distinction, which is where you lost Q12.</p>
+
+<p><b>The three inventory accounts, in order.</b> Raw Materials to Work in Process to Finished Goods to Cost of Goods Sold. Materials purchased land in <b>Raw Materials Inventory</b>, never in Supplies Expense (practice Q14). Work in Process holds what is <b>started but not finished</b>.</p>
+
+<h5>Schedule of cost of goods manufactured</h5>
+<div class="sg-formula">
+Beginning Raw Materials + Purchases − Ending Raw Materials = <b>Direct materials used</b><br>
+Direct materials used + Direct labor + MOH = <b>Total manufacturing costs incurred</b><br>
+Total manufacturing costs incurred + Beginning WIP − Ending WIP = <b>Cost of goods manufactured</b><br>
+Beginning FG + COGM − Ending FG = <b>Cost of goods sold</b>
+</div>
+
+<div class="sg-box">
+<b>Drill, from DiFabio's Job-Order Costing Day 1, problem 2 (Rocket Company).</b><br>
+DM used = 64,000 + 220,000 − 47,000 = <b>$237,000</b><br>
+MOH = factory insurance 43,000 + factory depreciation 19,000 + indirect labor 15,000 + factory utilities 16,000 + factory property taxes 13,000 = <b>$106,000</b><br>
+<span class="sg-warn">The executive office depreciation (12,000), utilities (7,000) and property taxes (8,000) are period costs. Leaving them in is the single most common way to blow this problem.</span><br>
+Total manufacturing costs = 237,000 + 156,000 + 106,000 = <b>$499,000</b><br>
+COGM = 499,000 + 28,000 − 23,000 = <b>$504,000</b>
+</div>
+
+<div class="sg-box">
+<b>Drill, Carleton Closures (Day 1, problem 1).</b> Period = advertising 25,000 + sales office utilities 2,500 + freight to customers 3,125 + sales exec salaries 42,500 = <b>$73,125</b>. MOH = factory fire insurance 6,250 + air filters 1,875 + factory rent 10,000 + production supervisors 22,500 = <b>$40,625</b>. Product = DM 37,500 + DL 60,000 + MOH 40,625 = <b>$138,125</b>.
+</div>
+
+<div class="sg-box sg-fix">
+<b>Fixing practice Q18 (pattern D).</b> Micker Boots: beginning RM 5,000, ending RM 3,500, and 60,000 transferred out to WIP. You are solving for <b>purchases</b>, not for materials used.<br>
+Beg + Purchases − End = Used, so Purchases = Used + End − Beg = 60,000 + 3,500 − 5,000 = <b>$58,500</b>.<br>
+You answered 61,500, which is what you get if you add the beginning balance and subtract the ending one. When the unknown moves to the other side of the equation, both signs flip. Write the equation out before you plug in.
+</div>
+
+<h4>3. Chapter M:2, job order costing</h4>
+
+<p><b>Job order vs process costing.</b> Job order means unique, customized, low volume, costs accumulated <b>by job</b> on a job cost record: custom pews, tax returns, a music recording, patient care. Process costing means identical units through uniform steps, high volume, costs accumulated <b>by process</b>: soft drinks, paint, packaged foods. Not on your final, but the distinction is fair game as a concept question.</p>
+
+<h5>The predetermined overhead rate, the heart of the chapter</h5>
+<p>Actual overhead is not known until the year ends, but jobs have to be costed as they finish. So overhead is applied using a rate set <b>before</b> the period.</p>
+<div class="sg-formula">
+<b>POHR = Estimated total MOH ÷ Estimated total allocation base</b><br>
+<b>Overhead applied = POHR × Actual quantity of the allocation base used</b>
+</div>
+<p>Note which number goes where: the rate is built entirely from <b>estimates</b>, and then multiplied by <b>actual</b> activity. Mixing those up is the usual error.</p>
+
+<p><b>Choosing the base.</b> Labor-intensive production uses direct labor hours or direct labor dollars. Machine-intensive or automated production uses machine hours. From DiFabio's Day 1 problem 3: an automated cell-phone-cover plant using direct labor hours is <b>wrong</b> (it should use machine hours); a hand-finished tumbling mat maker using machine hours is <b>wrong</b> (it should use labor hours); an automated perfume mixer using machine hours is <b>right</b>. The dental office using direct labor <i>dollars</i> is a problem because dentists bill far more per hour than hygienists, so dollars distort which patients look expensive; hours would be the cleaner base.</p>
+
+<h5>Over- and underapplied overhead</h5>
+<div class="sg-formula">
+Applied <b>less than</b> actual, so you did not charge jobs enough: <b>UNDERapplied</b><br>
+Applied <b>more than</b> actual, so you overcharged jobs: <b>OVERapplied</b>
+</div>
+<p>Say it as a sentence: "I applied X, I actually spent Y." If X is smaller, under. The adjustment closes the balance to Cost of Goods Sold when the amount is immaterial: underapplied raises COGS, overapplied lowers it.</p>
+
+<div class="sg-box">
+<b>Drill, Rector Company (Day 2, problems 1 and 4).</b> Estimated MOH 2,500,000; estimated 250,000 DLH and 400,000 MH.<br>
+POHR on labor hours = 2,500,000 ÷ 250,000 = <b>$10.00 per DLH</b>. Job 4375 at 300 DLH gets <b>$3,000</b>.<br>
+POHR on machine hours = 2,500,000 ÷ 400,000 = <b>$6.25 per MH</b>. Job 4375 at 140 MH gets <b>$875</b>.<br>
+Year end: actual MOH 2,515,000, worked 245,000 DLH and 410,000 MH.<br>
+On labor hours: applied 245,000 × 10 = 2,450,000, so <b>underapplied $65,000</b>.<br>
+On machine hours: applied 410,000 × 6.25 = 2,562,500, so <b>overapplied $47,500</b>.<br>
+<span class="sg-warn">Same company, same year, opposite answer. The allocation base is not a detail, it is the whole result.</span>
+</div>
+
+<div class="sg-box">
+<b>Drill, Kim-Brooks (Day 2, problem 5).</b> Estimates: MOH 800,000, DLH 50,000, DL cost 250,000, MH 40,000. Actual MOH 792,000.<br>
+On DLH: rate $16.00; applied 49,800 × 16 = 796,800, <b>overapplied $4,800</b>.<br>
+On DL cost: rate 800,000 ÷ 250,000 = <b>320% of direct labor cost</b>; applied 245,000 × 3.20 = 784,000, <b>underapplied $8,000</b>.<br>
+On MH: rate $20.00; applied 40,200 × 20 = 804,000, <b>overapplied $12,000</b>.<br>
+When the base is dollars, the rate is a <b>percentage</b>, not a dollar amount. Expect at least one question built on that.
+</div>
+
+<div class="sg-box">
+<b>Drill, Furr Fabricators (Day 2, problem 2), the account-balance pattern.</b><br>
+Direct Materials: 8,500 + 372,000 − 364,000 = <b>$16,500</b><br>
+Direct labor = 20,000 hours × $15.00 = $300,000<br>
+Work in Process: 34,600 + 364,000 + 300,000 + 420,000 applied − 1,040,000 completed = <b>$78,600</b><br>
+Finished Goods: 53,200 + 1,040,000 − 990,000 = <b>$103,200</b><br>
+Total manufacturing costs for September = 364,000 + 300,000 + <b>420,000 applied</b> = <b>$1,084,000</b><br>
+<span class="sg-warn">Use overhead <b>applied</b> (420,000), not overhead <b>incurred</b> (428,000). Incurred goes into the Manufacturing Overhead account; only applied flows into WIP. The 8,000 gap is the underapplied balance.</span>
+</div>
+
+<div class="sg-box">
+<b>Drill, Jestus Church Furniture (Day 2, problem 3), the "which jobs are still in WIP" pattern.</b><br>
+POHR = 875,000 ÷ 25,000 MH = <b>$35.00 per machine hour</b>. Applied: Faith 2,200 × 35 = 77,000; Grace 1,000 × 35 = 35,000; Hope 1,650 × 35 = 57,750.<br>
+Faith was <b>completed</b> in June, so it leaves WIP. Ending WIP is Grace plus Hope:<br>
+Grace = 2,600 + 6,300 + 6,800 + 35,000 = 50,700. Hope = 0 + 3,800 + 5,700 + 57,750 = 67,250.<br>
+<b>Ending WIP = $117,950.</b> Read the words "completed" and "incomplete" before you touch a number.
+</div>
+
+<h4>4. Chapter M:4, cost behavior and CVP</h4>
+
+<p><b>The table you must be able to reproduce from memory</b> (this alone answers practice Q1, 2, 4):</p>
+<table>
+<tr><th></th><th>Total cost</th><th>Cost per unit</th></tr>
+<tr><td><b>Variable</b></td><td>Changes proportionately with volume</td><td><b>Constant</b></td></tr>
+<tr><td><b>Fixed</b></td><td><b>Constant</b></td><td>Changes inversely with volume</td></tr>
+</table>
+<p>Mixed costs have both. Total cost equation: <b>T = v(x) + f</b>, where v is variable cost per unit, x is units, f is total fixed cost.</p>
+
+<div class="sg-box sg-fix">
+<b>Fixing practice Q7 (pattern B).</b> Three roommates split $750 rent. You answered mixed. It is a <b>fixed cost</b>. Dividing a bill among people is not a change in activity level. The rent is $750 whether you are home every night or none. A cost is only mixed if it has a flat base <i>plus</i> a per-unit charge that moves with volume, like a phone plan with a monthly fee and a per-minute rate.
+</div>
+
+<p><b>High-low method</b> for splitting a mixed cost: variable cost per unit = (cost at highest activity − cost at lowest activity) ÷ (highest activity − lowest activity). Then back into fixed cost by taking total cost at either point and subtracting variable cost per unit × that point's activity. The <b>relevant range</b> is the band of volume where fixed costs stay fixed and variable cost per unit stays constant.</p>
+
+<h5>Contribution margin</h5>
+<div class="sg-formula">
+<b>CM</b> = Sales − Variable costs<br>
+<b>CM per unit</b> = Sales price per unit − Variable cost per unit<br>
+<b>CM ratio</b> = CM ÷ Sales (equivalently CM per unit ÷ price)<br>
+<b>Variable expense ratio</b> = Variable costs ÷ Sales = 1 − CM ratio
+</div>
+<p>CM covers fixed costs first; everything past breakeven drops to operating income. So an extra dollar of sales raises profit by the <b>CM ratio</b>, not by a dollar: Pam's Puppy Parlor (practice Q17) has a $5 CM on a $20 blanket, a 25% ratio, so $100 more in sales adds <b>$25</b> of profit.</p>
+
+<div class="sg-box sg-fix">
+<b>Fixing practice Q16.</b> The false statement is c: "as units sold increases, total contribution margin <i>and fixed costs</i> increase." Fixed costs do not move with volume. That is the entire point of calling them fixed. The statement you chose (b) is true: each extra unit adds exactly its CM per unit to profit.
+</div>
+
+<h5>Breakeven and target profit</h5>
+<div class="sg-formula">
+<b>Breakeven in units</b> = Total fixed costs ÷ CM per unit<br>
+<b>Breakeven in dollars</b> = Total fixed costs ÷ CM ratio<br>
+<b>Units for target profit</b> = (Total fixed costs + Target operating income) ÷ CM per unit<br>
+<b>Dollars for target profit</b> = (Total fixed costs + Target operating income) ÷ CM ratio
+</div>
+<p>Units take the <b>per unit</b> figure in the denominator; dollars take the <b>ratio</b>. That is the whole of quiz questions 2 and 3, and practice Q23, 24 and 26. At breakeven, <b>sales revenue equals total costs</b> and operating income is zero (quiz Q1).</p>
+
+<div class="sg-box">
+<b>Worked:</b> price $25, variable $15, fixed $18,000. CM per unit = $10, CM ratio = 40%.<br>
+Units: 18,000 ÷ 10 = <b>1,800 units</b>. Dollars: 18,000 ÷ 0.40 = <b>$45,000</b>. Check: 1,800 × 25 = 45,000. The two answers must agree, which is a free way to catch an error.<br>
+<b>Running it backwards</b> (practice Q25): Saira sells 800,000 units at $1.50, so sales are $1,200,000, with a 20% CM ratio. If that is exactly breakeven, fixed costs equal total CM = 1,200,000 × 0.20 = <b>$240,000</b>.
+</div>
+
+<h5>Sensitivity: what moves the breakeven point</h5>
+<table>
+<tr><th>Change</th><th>CM per unit</th><th>Breakeven point</th></tr>
+<tr><td>Sales price per unit increases</td><td>Increases</td><td>Decreases</td></tr>
+<tr><td>Sales price per unit decreases</td><td>Decreases</td><td>Increases</td></tr>
+<tr><td>Variable cost per unit increases</td><td>Decreases</td><td><b>Increases</b></td></tr>
+<tr><td>Variable cost per unit decreases</td><td>Increases</td><td>Decreases</td></tr>
+<tr><td>Total fixed costs increase</td><td><b>No effect</b></td><td>Increases</td></tr>
+<tr><td>Total fixed costs decrease</td><td><b>No effect</b></td><td>Decreases</td></tr>
+</table>
+<p>Breakeven moves <b>opposite</b> to CM per unit. Fixed costs change the breakeven without touching CM at all.</p>
+
+<div class="sg-box sg-fix">
+<b>Fixing practice Q22.</b> Selling price and variable cost per unit <b>both</b> rise 5%, fixed costs unchanged. CM per unit is the difference between two numbers that each grew 5%, so it also grows 5%. Bigger CM per unit means fewer units needed to cover the same fixed costs, so breakeven in units <b>decreases</b>. Answer b. You chose "remains the same," which would only be true if CM per unit were unchanged.
+</div>
+
+<h4>5. Operating leverage: the part DiFabio told you to expect</h4>
+<div class="sg-formula">
+<b>Degree of operating leverage (DOL) = Contribution margin ÷ Operating income</b><br>
+<b>Predicted % change in operating income = DOL × % change in sales</b>
+</div>
+<div class="sg-box sg-fix">
+<b>Fixing practice Q28.</b> You answered "net operating income divided by sales." The ratio is <b>contribution margin divided by net operating income</b>. Sanity check: CM is always larger than operating income (you still have to subtract fixed costs), so DOL is always <b>greater than 1</b>. If you compute a DOL below 1, you have inverted it.
+</div>
+<p><b>What it means.</b> Operating leverage measures how much fixed cost sits in the cost structure. High fixed costs mean high DOL, which means profits swing hard in both directions when sales move. It is a risk measure, not a good or bad number.</p>
+
+<div class="sg-box">
+<b>Drill, straight off DiFabio's CVP in-class sheet.</b> Sales $20,000 (1,000 units at $20), variable $12,000, CM $8,000, fixed $6,000, operating income $2,000.<br>
+<b>DOL = 8,000 ÷ 2,000 = 4.0.</b> A 5% rise in unit sales gives 4.0 × 5% = <b>20% rise in operating income</b>.<br>
+Now reverse the cost structure, variable $6,000 and fixed $12,000, same total sales. CM = 20,000 − 6,000 = 14,000; operating income = 14,000 − 12,000 = 2,000, unchanged.<br>
+<b>DOL = 14,000 ÷ 2,000 = 7.0.</b> The same 5% sales rise now gives <b>35%</b>.<br>
+<span class="sg-warn">Identical sales and identical profit, completely different risk. That contrast is exactly the question she is most likely to ask.</span>
+</div>
+
+<h5>Margin of safety</h5>
+<div class="sg-formula">
+<b>Margin of safety in dollars</b> = Expected sales − Breakeven sales<br>
+<b>Margin of safety in units</b> = Expected units − Breakeven units<br>
+<b>Margin of safety %</b> = Margin of safety in dollars ÷ Expected sales
+</div>
+<p>On the same numbers: breakeven = 6,000 ÷ 0.40 = $15,000, so MOS = 20,000 − 15,000 = <b>$5,000</b>, or <b>25%</b>. Sales could fall a quarter before the company loses money. Do not confuse margin of safety with operating leverage (practice Q27): leverage is the change in operating income relative to a change in sales.</p>
+
+<h5>Sales mix (multiproduct breakeven)</h5>
+<ol>
+<li>Weighted-average CM per unit = total CM of one "package" ÷ units in the package.</li>
+<li>Package breakeven = total fixed costs ÷ weighted-average CM per unit.</li>
+<li>Multiply the package breakeven by each product's share of the mix to get units per product.</li>
+</ol>
+
+<h4>6. The rest of DiFabio's CVP sheet, worked</h4>
+<p>Base case: 1,000 units, $20 price, $12 variable, CM $8 per unit, fixed $6,000, operating income $2,000.</p>
+<table>
+<tr><th>#</th><th>Question</th><th>Answer</th></tr>
+<tr><td>1</td><td>CM per unit</td><td>$8</td></tr>
+<tr><td>2</td><td>CM ratio</td><td>40%</td></tr>
+<tr><td>3</td><td>Variable expense ratio</td><td>60%</td></tr>
+<tr><td>4</td><td>Sales rise to 1,001 units, increase in operating income</td><td>$8, one unit's CM</td></tr>
+<tr><td>5</td><td>Sales fall to 900 units, operating income</td><td>(900 × 8) − 6,000 = <b>$1,200</b></td></tr>
+<tr><td>6</td><td>Price up $2, volume down 100 units</td><td>CM/unit $10 × 900 = 9,000 − 6,000 = <b>$3,000</b></td></tr>
+<tr><td>7</td><td>Variable up $1, advertising up $1,500, volume up 250</td><td>CM/unit $7 × 1,250 = 8,750 − 7,500 = <b>$1,250</b></td></tr>
+<tr><td>8</td><td>Breakeven in units</td><td>6,000 ÷ 8 = <b>750 units</b></td></tr>
+<tr><td>9</td><td>Breakeven in dollars</td><td>6,000 ÷ 0.40 = <b>$15,000</b></td></tr>
+<tr><td>10</td><td>Units for $5,000 target profit</td><td>11,000 ÷ 8 = <b>1,375 units</b></td></tr>
+<tr><td>11</td><td>Margin of safety</td><td>$5,000, or 25%</td></tr>
+<tr><td>12</td><td>Degree of operating leverage</td><td>4.0</td></tr>
+<tr><td>13</td><td>5% sales increase, % change in operating income</td><td>20%</td></tr>
+<tr><td>14</td><td>DOL with costs reversed</td><td>7.0</td></tr>
+<tr><td>15</td><td>5% sales increase under that structure</td><td>35%</td></tr>
+</table>
+<p class="sg-note">Questions 6 and 7 are the ones to rehearse. Both change more than one variable at once, which is where arithmetic slips happen. Rebuild the whole contribution margin income statement from scratch each time rather than adjusting the old one.</p>
+
+<h4>7. Full answer key, practice test</h4>
+<p>Red rows are the ones you missed.</p>
+<table>
+<tr><th>#</th><th>Ans</th><th>Why</th></tr>
+<tr><td>1</td><td>c</td><td>Total variable cost rises with activity.</td></tr>
+<tr><td>2</td><td>c</td><td>Total fixed cost is unchanged by activity.</td></tr>
+<tr class="sg-miss"><td>3</td><td>c</td><td>Tires. Rent, insurance and depreciation are fixed.</td></tr>
+<tr><td>4</td><td>a</td><td>Total varies in proportion; per unit is constant.</td></tr>
+<tr><td>5</td><td>b</td><td>$2 per lift ride times rides taken, so variable.</td></tr>
+<tr class="sg-miss"><td>6</td><td>d</td><td>Touch screens. "Units sold" is the driver, not a cost.</td></tr>
+<tr class="sg-miss"><td>7</td><td>a</td><td>Fixed. Splitting rent is not a volume change.</td></tr>
+<tr><td>8</td><td>a</td><td>T = v(x) + f.</td></tr>
+<tr class="sg-miss"><td>9</td><td>b</td><td>Paint, an indirect material. Steel, tires, screws are traceable.</td></tr>
+<tr><td>10</td><td>a</td><td>Assembly line worker. Forklift driver and foreman are MOH; the president is administrative.</td></tr>
+<tr class="sg-miss"><td>11</td><td>c</td><td>Not direct material, but still a product cost.</td></tr>
+<tr class="sg-miss"><td>12</td><td>a</td><td>Period costs.</td></tr>
+<tr><td>13</td><td>a</td><td>Office equipment depreciation is a period cost, not MOH.</td></tr>
+<tr class="sg-miss"><td>14</td><td>c</td><td>Raw Materials Inventory.</td></tr>
+<tr><td>15</td><td>a</td><td>Started but not yet completed.</td></tr>
+<tr class="sg-miss"><td>16</td><td>c</td><td>Fixed costs do not rise with units sold.</td></tr>
+<tr><td>17</td><td>b</td><td>$100 × 25% CM ratio = $25.</td></tr>
+<tr class="sg-miss"><td>18</td><td>a</td><td>60,000 + 3,500 − 5,000 = $58,500.</td></tr>
+<tr><td>19</td><td>b</td><td>406,250 total materials − 43,750 indirect = $362,500 direct.</td></tr>
+<tr><td>20</td><td>b</td><td>1,488,000 ÷ 62,000 DLH = $24.00.</td></tr>
+<tr><td>21</td><td>a</td><td>Variable cost up, CM down, breakeven up.</td></tr>
+<tr class="sg-miss"><td>22</td><td>b</td><td>CM per unit rises 5%, so breakeven units fall.</td></tr>
+<tr><td>23</td><td>c</td><td>18,000 ÷ 10 = 1,800 units.</td></tr>
+<tr><td>24</td><td>b</td><td>18,000 ÷ 0.40 = $45,000.</td></tr>
+<tr><td>25</td><td>a</td><td>1,200,000 × 20% = $240,000.</td></tr>
+<tr><td>26</td><td>a</td><td>(Fixed + target) ÷ CM per unit.</td></tr>
+<tr><td>27</td><td>b</td><td>Operating leverage.</td></tr>
+<tr class="sg-miss"><td>28</td><td>d</td><td>CM ÷ net operating income.</td></tr>
+</table>
+<p class="sg-note"><b>Watch Q19.</b> It hands you a table with twelve numbers and needs exactly two: total raw materials used (406,250) minus indirect materials (43,750). Cost of goods manufactured, COGS and the beginning balances are all decoys. On a 45-question exam under two hours, the skill being tested is finding the two numbers fast.</p>
+
+<h4>8. Chapter 4 quiz, answer key</h4>
+<table>
+<tr><th>#</th><th>Ans</th><th>Why</th></tr>
+<tr><td>1</td><td>b</td><td>At breakeven, sales revenue equals total costs.</td></tr>
+<tr><td>2</td><td>a</td><td>Breakeven in units = fixed ÷ CM per unit.</td></tr>
+<tr><td>3</td><td>c</td><td>Breakeven in dollars = fixed ÷ CM ratio.</td></tr>
+<tr class="sg-miss"><td>4</td><td>b</td><td>Both costs falling pushes operating income up. You put a.</td></tr>
+</table>
+
+<h4>9. One-page formula sheet</h4>
+<div class="sg-formula sg-sheet">
+<b>M:1</b><br>
+Prime = DM + DL &nbsp;|&nbsp; Conversion = DL + MOH<br>
+DM used = Beg RM + Purchases − End RM<br>
+Total mfg costs = DM used + DL + MOH<br>
+COGM = Total mfg costs + Beg WIP − End WIP<br>
+COGS = Beg FG + COGM − End FG<br>
+Unit product cost = COGM ÷ units produced<br><br>
+<b>M:2</b><br>
+POHR = Estimated MOH ÷ Estimated allocation base<br>
+Applied MOH = POHR × actual base used<br>
+Applied &lt; actual = underapplied &nbsp;|&nbsp; Applied &gt; actual = overapplied<br><br>
+<b>M:4</b><br>
+CM = Sales − Variable costs &nbsp;|&nbsp; CM per unit = Price − Variable per unit<br>
+CM ratio = CM ÷ Sales &nbsp;|&nbsp; Variable expense ratio = 1 − CM ratio<br>
+Operating income = CM − Fixed costs<br>
+BE units = Fixed ÷ CM per unit &nbsp;|&nbsp; BE dollars = Fixed ÷ CM ratio<br>
+Target units = (Fixed + Target) ÷ CM per unit<br>
+Margin of safety = Expected sales − Breakeven sales<br>
+MOS % = MOS ÷ Expected sales<br>
+<b>DOL = CM ÷ Operating income</b><br>
+<b>% change in operating income = DOL × % change in sales</b><br>
+High-low variable per unit = (High cost − Low cost) ÷ (High activity − Low activity)<br>
+Total cost: T = v(x) + f
+</div>
+
+<h4>10. How to spend the time you have</h4>
+<ul>
+<li><b>First, 30 minutes.</b> Redo practice questions 3, 6, 7, 9, 11, 12, 14, 16, 18, 22 and 28 cold, without looking at the key. These are known gaps and the cheapest points on the exam.</li>
+<li><b>Second, 45 minutes.</b> Work DiFabio's CVP sheet questions 6, 7, and 12 through 15 on paper. Operating leverage is the one topic she explicitly flagged.</li>
+<li><b>Third, 30 minutes.</b> Work Job-Order Costing Day 2 problems 3 and 5. Problem 3 tests whether you can tell which jobs are still in WIP; problem 5 tests the rate-as-a-percentage case.</li>
+<li><b>Last, 15 minutes.</b> Write out section 9 from memory. If you can reproduce the formula sheet without looking, the computational questions are already won.</li>
+</ul>
+<p class="sg-note">45 questions in 120 minutes is about 2.6 minutes each. Most concept questions should take under 30 seconds, which banks time for the COGM and job-costing problems that actually need scratch work.</p>`
+  },
 };
 
 /* ======================================================================
@@ -4654,6 +5101,9 @@ async function renderStudy(){
             ? `<a href="${state.canvas.replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer" class="course-contact-link">Blackboard course site ↗</a>`
             : `<span class="course-contact-empty">No Blackboard link on file</span>`}
         </div>
+        ${STUDY_GUIDES[course.id] ? `<div class="course-contact-row" style="margin:8px 0 6px;">
+          <button type="button" class="course-guide-link" data-guide="${course.id}">▸ ${escHtml(STUDY_GUIDES[course.id].title)}</button>
+        </div>` : ""}
         <div class="course-contact-row"><span class="label">Professor</span>${state.prof || "—"}</div>
         <div class="course-contact-row"><span class="label">Office hours</span>${state.officeHours || "—"}</div>
       </div>
@@ -5266,5 +5716,53 @@ document.addEventListener("visibilitychange", ()=>{
 });
 </script>
 
+<!-- Full-screen reader for STUDY_GUIDES. Lives outside every view section
+     so it overlays whichever tab is open, and so the print stylesheet can
+     hide the rest of the page and print the guide alone. -->
+<div class="sg-overlay" id="studyGuideOverlay" role="dialog" aria-modal="true" aria-labelledby="studyGuideTitle">
+  <div class="sg-panel">
+    <div class="sg-head">
+      <h2 id="studyGuideTitle">Study guide<span class="sg-sub" id="studyGuideSub"></span></h2>
+      <button type="button" class="sg-btn" id="studyGuidePrint">Print</button>
+      <button type="button" class="sg-btn" id="studyGuideClose">Close ✕</button>
+    </div>
+    <div class="sg-body" id="studyGuideBody"></div>
+  </div>
+</div>
+<script>
+/* Opening is delegated from document, not bound per card, because
+   renderStudy() rebuilds every card on each render (and on every background
+   sync), which would strip directly-bound listeners. */
+(function(){
+  const overlay = document.getElementById("studyGuideOverlay");
+  const titleEl = document.getElementById("studyGuideTitle");
+  const subEl   = document.getElementById("studyGuideSub");
+  const bodyEl  = document.getElementById("studyGuideBody");
+  function close(){
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-guide]");
+    if(!btn) return;
+    const g = STUDY_GUIDES[btn.dataset.guide];
+    if(!g) return;
+    titleEl.childNodes[0].nodeValue = g.title;
+    subEl.textContent = g.subtitle || "";
+    bodyEl.innerHTML = g.html;
+    overlay.classList.add("open");
+    overlay.scrollTop = 0;
+    // Lock the page behind the overlay so a scroll gesture moves the guide,
+    // not the tracker underneath it.
+    document.body.style.overflow = "hidden";
+  });
+  document.getElementById("studyGuideClose").addEventListener("click", close);
+  document.getElementById("studyGuidePrint").addEventListener("click", () => window.print());
+  overlay.addEventListener("click", (e) => { if(e.target === overlay) close(); });
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape" && overlay.classList.contains("open")) close();
+  });
+})();
+</script>
 </body>
 </html>
