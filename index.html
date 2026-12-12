@@ -1045,6 +1045,19 @@
   .qz-cell.mid  .v{color:var(--yellow);}
   .qz-cell.bad  .v{color:var(--red-bright);}
   .qz-ckpt .qz-line{font-size:12.6px;line-height:1.65;margin:11px 0 0;padding-top:11px;border-top:1px solid var(--hairline);}
+  .qz-deep{
+    border:1px solid var(--hairline);border-left:3px solid var(--blue);
+    border-radius:var(--radius);background:rgba(255,255,255,0.022);
+    padding:4px 20px 14px;margin:13px 0 2px;
+  }
+  .qz-deep h6{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--blue);margin:16px 0 7px;
+  }
+  .qz-deep p{font-size:13px;line-height:1.7;margin:7px 0;}
+  .qz-deep ul{margin:7px 0;padding-left:19px;}
+  .qz-deep li{font-size:12.9px;line-height:1.7;margin:6px 0;}
+  .qz-deep .qz-note{margin-top:14px;}
   .qz-adv{margin:6px 0 2px;padding-left:19px;}
   .qz-adv li{font-size:12.7px;line-height:1.65;margin:6px 0;color:var(--ink-dim);}
   .qz-adv li:first-child{color:var(--ink);}
@@ -2970,6 +2983,107 @@ const QUIZ_BANKS = {
       "voc": "Vocabulary & definitions"
     },
     exam: { iso: "2026-12-15T10:15:00", qs: 45, minutes: 120 },
+    /* The long version, one per topic: the rule the question is really
+       testing, the formulas, how to recognise it, and where the marks get
+       lost. Shown on demand after an answer, not before. */
+    deep: {
+      cls: {
+        rule: "One cost gets asked three independent questions, and a question can ask two of them at once. (1) Does it change with volume? Variable, fixed or mixed. (2) Can you trace it to one unit without estimating? Direct or indirect. (3) Is it attached to the product or used up in the period? Product (sits in inventory until the unit sells) or period (expensed now).",
+        formulas: ["Product cost = DM + DL + MOH", "Prime cost = DM + DL", "Conversion cost = DL + MOH", "Period cost = selling + administrative"],
+        spot: "A single cost with a two-part answer grid: “Direct material: Yes/No · Product cost: Yes/No.” Also any list asking which item is NOT one of these.",
+        traps: ["Indirect does not mean period. Factory glue, machine lubricant and janitorial supplies are all indirect AND product costs: they reach the unit through manufacturing overhead.",
+                "Depreciation splits on location, not on the asset. Factory equipment depreciation is MOH; office equipment depreciation is a period cost.",
+                "If the word “factory” or “plant” is in it, lean product. If “office”, “selling” or “administrative” is in it, lean period."],
+        worked: "Lubricant for production machinery: you cannot trace it to one unit, so it is not a direct material; it is incurred in the factory, so it IS a product cost, flowing in through overhead. Answer: DM No, Product cost Yes."
+      },
+      beh: {
+        rule: "Variable costs are constant PER UNIT and change IN TOTAL. Fixed costs are constant IN TOTAL and change PER UNIT. Nearly every cost-behaviour question is testing whether you read “per unit” or “in total.”",
+        formulas: ["Total cost: T = v × x + f", "High-low variable rate: v = (cost at high activity − cost at low activity) ÷ (high activity − low activity)", "High-low fixed: f = total cost at high − (v × high activity)"],
+        spot: "A table of activity levels against costs, or a list asking which cost is variable, fixed or mixed for a named business.",
+        traps: ["Pick the high and low points by ACTIVITY level, never by cost. Choosing the highest cost row is the standard way to lose this one.",
+                "A flat rate per unit of activity with no standing charge is purely variable. A standing charge plus a per-unit rate is mixed.",
+                "Rent split between three people is still fixed in total: splitting it does not make it vary with activity."],
+        worked: "1,000 units cost $7,000; 600 units cost $5,000. v = (7,000 − 5,000) ÷ (1,000 − 600) = $5 per unit. f = 7,000 − (5 × 1,000) = $2,000. So T = 5x + 2,000."
+      },
+      flow: {
+        rule: "Costs move RM → WIP → FG → COGS, and every one of those accounts uses the same skeleton: Beginning + Additions − Ending = Transferred out. If you know the skeleton you can run it in either direction.",
+        formulas: ["DM used = Beginning RM + Purchases − Ending RM",
+                   "COGM = Beginning WIP + DM used + DL + MOH applied − Ending WIP",
+                   "COGS = Beginning FG + COGM − Ending FG"],
+        spot: "Anything asking for materials used, materials purchased, cost of goods manufactured, or cost of goods sold, given a list of beginning and ending balances.",
+        traps: ["Read which quantity is being ASKED for before you start. Given “used” and asked for “purchases”, the formula runs backwards: Purchases = Used − Beginning + Ending.",
+                "Materials purchased are debited to Raw Materials Inventory, not to an expense. Nothing becomes an expense until the finished unit is sold.",
+                "Work in process means started but not completed. Finished goods means completed but not sold."],
+        worked: "DM used $44,000, beginning RM $8,000, ending RM $6,000. Purchases = 44,000 − 8,000 + 6,000 = $42,000. Applying the forward formula here instead gives $46,000, which is the distractor."
+      },
+      job: {
+        rule: "Overhead cannot be traced to a job, so it is charged using a rate computed BEFORE the period starts, from estimates. That is the whole point of the word “predetermined.”",
+        formulas: ["POHR = Estimated total manufacturing overhead ÷ Estimated total allocation base",
+                   "Overhead applied to a job = POHR × the ACTUAL base that job used",
+                   "Total job cost = DM + DL + overhead applied"],
+        spot: "A question giving estimated overhead and estimated direct labour hours or machine hours, then asking for the rate or for the cost of one job.",
+        traps: ["Both figures in the rate are estimates. Putting ACTUAL overhead in the numerator is the classic error, and it is usually offered as a choice.",
+                "Only the allocation base in the “applied” step is actual.",
+                "Check the base: per direct labour HOUR is not the same as per direct labour DOLLAR."],
+        worked: "Estimated MOH $600,000 and estimated 25,000 direct labour hours give POHR = 600,000 ÷ 25,000 = $24.00 per DLH. A job using 300 DLH absorbs 300 × 24 = $7,200 of overhead."
+      },
+      oua: {
+        rule: "At the end of the period you compare what you APPLIED using the estimated rate against what you ACTUALLY incurred. The gap is overapplied or underapplied overhead.",
+        formulas: ["Over/underapplied = Overhead applied − Actual overhead",
+                   "Applied > Actual → OVERapplied → closing it DECREASES cost of goods sold",
+                   "Applied < Actual → UNDERapplied → closing it INCREASES cost of goods sold"],
+        spot: "“Actual overhead was X, applied overhead was Y.” Then either the amount or the effect on COGS.",
+        traps: ["The direction is the whole question. Underapplied means you did not charge enough into the jobs, so COGS has to go UP to correct it.",
+                "Say it in words before you pick: “I applied less than I spent, so my costs are understated.”",
+                "An immaterial balance is closed straight to COGS; a material one is prorated across WIP, FG and COGS."],
+        worked: "Applied $480,000 against actual $505,000: applied is $25,000 short, so overhead is UNDERapplied by $25,000 and COGS increases by $25,000 when it is closed."
+      },
+      cvp: {
+        rule: "Contribution margin is what is left after ALL variable costs, and it is what covers fixed costs first and becomes profit after. Breakeven is simply the point where contribution margin has exactly covered fixed costs.",
+        formulas: ["CM per unit = Price − Variable cost per unit",
+                   "CM ratio = CM per unit ÷ Price (equivalently total CM ÷ total sales)",
+                   "Breakeven in UNITS = Fixed costs ÷ CM per unit",
+                   "Breakeven in DOLLARS = Fixed costs ÷ CM ratio"],
+        spot: "Price, variable cost per unit and total fixed costs given together. If the answer wanted is in units, divide by CM per unit; if in dollars, divide by the ratio.",
+        traps: ["Gross margin is not contribution margin. Gross margin is sales minus cost of goods sold and splits costs by FUNCTION. Contribution margin is sales minus every variable cost, variable selling costs included, and splits by BEHAVIOUR.",
+                "When price and variable cost both move by the same percentage, CM per unit moves by that percentage too, and breakeven in units moves the opposite way.",
+                "Raising variable cost per unit shrinks CM, so breakeven goes UP."],
+        worked: "Price $40, variable cost $25, fixed costs $45,000. CM per unit = $15. Breakeven units = 45,000 ÷ 15 = 3,000. CM ratio = 15 ÷ 40 = 37.5%. Breakeven dollars = 45,000 ÷ 0.375 = $120,000, which is also 3,000 × $40."
+      },
+      tgt: {
+        rule: "Target profit is breakeven with the profit you want added into the numerator: the contribution margin now has to cover the fixed costs AND the profit. Margin of safety is how far sales can fall before you reach breakeven.",
+        formulas: ["Units for a target profit = (Fixed costs + Target profit) ÷ CM per unit",
+                   "Sales dollars for a target profit = (Fixed costs + Target profit) ÷ CM ratio",
+                   "Margin of safety = Actual (or budgeted) sales − Breakeven sales",
+                   "Margin of safety % = Margin of safety ÷ Actual sales"],
+        spot: "“How many units must be sold to earn $X”, or anything naming a desired profit.",
+        traps: ["Add the target profit to fixed costs. Subtracting it is the offered wrong answer.",
+                "Margin of safety is measured DOWN from actual sales to breakeven, not up from zero.",
+                "If the target is given after tax, convert it to before tax first by dividing by (1 − tax rate)."],
+        worked: "Fixed costs $100, CM per unit $5, target profit $25. Units = (100 + 25) ÷ 5 = 25 units. At breakeven alone it would have been 20."
+      },
+      lev: {
+        rule: "Degree of operating leverage measures how violently a change in sales is multiplied into operating income. It comes from the cost structure: the more of your costs are fixed, the higher the leverage, and the more both the upside and the downside are magnified.",
+        formulas: ["DOL = Contribution margin ÷ Net operating income",
+                   "% change in net operating income = DOL × % change in sales"],
+        spot: "Contribution margin and net operating income given together, or any question comparing two companies with different fixed-cost structures.",
+        traps: ["It is CM over NOI. Not NOI over CM, and not CM over sales: both are offered.",
+                "DOL is only true at the sales level where it was computed. As sales rise above breakeven, DOL falls.",
+                "A company with high fixed costs and low variable costs has HIGH leverage: it loses more in a downturn and gains more in a boom."],
+        worked: "CM $300,000 and NOI $75,000 give DOL = 300,000 ÷ 75,000 = 4.0. A 10% rise in sales therefore raises operating income by 4.0 × 10% = 40%. Your own note on the practice exam says there will be operating leverage calculations on the final, so this one is worth being fast at."
+      },
+      voc: {
+        rule: "Most vocabulary questions are classification questions written out in words. Translate the term back into which costs it contains, and the answer usually falls out.",
+        formulas: ["Prime cost = DM + DL", "Conversion cost = DL + MOH", "Product cost = DM + DL + MOH",
+                   "Period cost = selling + administrative", "Gross margin = Sales − COGS",
+                   "Contribution margin = Sales − all variable costs"],
+        spot: "“X equals”, “which of these is NOT”, “X differs from Y because”.",
+        traps: ["Direct labour is in BOTH prime cost and conversion cost. That overlap is the point of the pair.",
+                "Gross margin splits costs by function; contribution margin splits them by behaviour. They are not two names for one figure.",
+                "Sunk costs and opportunity costs are decision-making terms and never appear in inventory."],
+        worked: ""
+      }
+    },
     qs: [
       {
             "id": "cls1",
@@ -4374,15 +4488,15 @@ const QUIZ_BANKS = {
             "d": 2,
             "tier": "pt",
             "pt": 27,
-            "q": "The change in operating income relative to a change in sales is referred to as",
+            "q": "At Pixel Press, a 1% increase in sales produces a 5% increase in net operating income. The measure that captures that relationship is:",
             "c": [
-                  "operating leverage",
-                  "CVP",
-                  "margin of safety",
-                  "sales mix"
+                  "the degree of operating leverage",
+                  "the contribution margin ratio",
+                  "the margin of safety percentage",
+                  "the sales mix"
             ],
             "a": 0,
-            "e": "Practice-exam item 27, options shuffled. Operating leverage is the multiplier between a percentage change in sales and the percentage change in profit. Margin of safety is a cushion, sales mix is a proportion, CVP is the whole model."
+            "e": "Practice-exam item 27 asked for this same term, but straight out of the definition; here you have to recognise it from the multiplier working. Operating leverage is how many times over a percentage change in sales is magnified into operating income, so a DOL of 5 turns 1% of sales into 5% of income. The CM ratio is the share of each sales dollar left after variable costs, margin of safety is the cushion above breakeven, and sales mix is a proportion."
       },
       {
             "id": "pt28",
@@ -7949,12 +8063,41 @@ function sgRegister(courseId, mod){
       fb.innerHTML = `<div class="qz-exp${ok ? "" : " no"}">
           <b>${ok ? "Right." : "Not quite. The answer is " + "ABCD"[q.a] + "."}</b> ${escHtml(q.e)}
         </div>${nudge}
-        <div class="qz-row"><button type="button" class="sg-btn pri" id="qzNext">Next question</button><span class="sg-note">or press Enter</span></div>`;
+        <div class="qz-row"><button type="button" class="sg-btn pri" id="qzNext">Next question</button><button type="button" class="sg-btn" id="qzWhy">Explain this in more detail</button><span class="sg-note">or press Enter</span></div>
+        <div id="qzDeep"></div>`;
       const nb = fb.querySelector("#qzNext");
       nb.onclick = next;
       nb.focus();
+      const why = fb.querySelector("#qzWhy");
+      const slot = fb.querySelector("#qzDeep");
+      let open = false;
+      why.onclick = () => {
+        open = !open;
+        slot.innerHTML = open ? deepHtml(q) : "";
+        why.textContent = open ? "Hide the detail" : "Explain this in more detail";
+      };
       const top = root.querySelector(".qz-top");
       if(top) top.innerHTML = topLine();
+    }
+
+    /* The long explanation, built on demand from the topic reference plus
+       whatever the question itself can say about its own answer. Hidden
+       until asked for, so the quick loop stays quick. */
+    function deepHtml(q){
+      const d = (bank.deep || {})[q.t];
+      if(!d) return '<div class="qz-deep"><p>No extra detail written for this topic yet.</p></div>';
+      const sec = (title, body) => body ? '<h6>' + title + '</h6>' + body : "";
+      return '<div class="qz-deep">'
+        + sec("The rule this is testing", "<p>" + escHtml(d.rule) + "</p>")
+        + sec("Formulas", "<ul>" + (d.formulas || []).map(f => "<li>" + escHtml(f) + "</li>").join("") + "</ul>")
+        + sec("How to recognise it", "<p>" + escHtml(d.spot || "") + "</p>")
+        + sec("Where the mark gets lost", "<ul>" + (d.traps || []).map(t => "<li>" + escHtml(t) + "</li>").join("") + "</ul>")
+        + sec("Worked example", d.worked ? "<p>" + escHtml(d.worked) + "</p>" : "")
+        + sec("Back to this one", '<p>The answer is <b>' + "ABCD"[q.a] + ". " + escHtml(q.c[q.a]) + '</b>, for the reason given above the fold.</p>')
+        + (q.tier === "pt" && q.pt
+            ? '<p class="qz-note">Shaped on item ' + q.pt + ' of your practice exam, with different numbers and wording.</p>'
+            : '<p class="qz-note">This one goes beyond the practice exam, into the rest of M:1, M:2 and M:4.</p>')
+        + '</div>';
     }
 
     /* ---- checkpoint ---------------------------------------------------
