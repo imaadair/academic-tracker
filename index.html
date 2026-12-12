@@ -2837,7 +2837,21 @@ const COURSE_INFO = {
    The record persists in storage, so the weighting carries across sittings
    and the summary can say which topics are still weak.
 
-   The ACC 201 bank is weighted toward the four error patterns in her marked
+   The ACC 201 bank comes in two tiers, and the engine serves mostly the
+   first:
+
+     tier "pt"  - one or more questions shaped after EVERY item on the
+                  practice test, since the final is said to resemble it.
+                  Same concept, same trap, same answer pattern, but new
+                  companies, new numbers and new wording: none of them
+                  reproduces a practice-test question, so passing them
+                  means knowing the material rather than remembering
+                  which letter she circled in December.
+     tier "ext" - everything else the three chapters can ask. These exist
+                  because a 28-item practice test cannot cover a 45-item
+                  final, and the gaps are where an exam goes looking.
+
+   Both tiers are weighted toward the four error patterns in her marked
    practice test: direct vs indirect, fixed/variable at the wrong level,
    vocabulary swaps, and inventory-flow equations run backwards.
    ====================================================================== */
@@ -3834,6 +3848,551 @@ const QUIZ_BANKS = {
             ],
             "a": 0,
             "e": "Internal users, future orientation, segment-level detail, no GAAP requirement, no mandated timetable."
+      },
+
+      {
+            "id": "pt1",
+            "t": "beh",
+            "d": 1,
+            "tier": "pt",
+            "pt": 1,
+            "q": "If the activity level DECREASES, what happens to total variable cost?",
+            "c": [
+                  "It remains the same",
+                  "It decreases",
+                  "It increases",
+                  "It depends on how far activity falls"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 1, run the other direction. Total variable cost moves WITH activity: fewer units, less total variable cost. The per-unit figure is what holds still."
+      },
+      {
+            "id": "pt2",
+            "t": "beh",
+            "d": 1,
+            "tier": "pt",
+            "pt": 2,
+            "q": "If the activity level DECREASES, what happens to total fixed cost?",
+            "c": [
+                  "It increases",
+                  "It decreases",
+                  "It remains the same",
+                  "It depends on how far activity falls"
+            ],
+            "a": 2,
+            "e": "Practice-exam item 2 reversed. Total fixed cost does not care about volume in either direction. It is fixed cost PER UNIT that rises as volume falls."
+      },
+      {
+            "id": "pt3",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "pt": 3,
+            "q": "Which is an example of a variable cost for a furniture manufacturer?",
+            "c": [
+                  "Factory rent",
+                  "Property insurance on the plant",
+                  "Lumber used in the tables",
+                  "Straight-line depreciation on the saws"
+            ],
+            "a": 2,
+            "e": "Practice-exam item 3 with a different product. You missed that one. Ask: does the total bill change when one more unit is built? One more table means more lumber. Rent, insurance and straight-line depreciation are the same whether you build one table or a thousand."
+      },
+      {
+            "id": "pt4",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "pt": 4,
+            "q": "A characteristic of a FIXED cost is that",
+            "c": [
+                  "total cost remains constant regardless of the level of activity",
+                  "total cost varies in proportion to activity",
+                  "cost per unit remains constant as activity changes",
+                  "cost per unit increases as activity increases"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 4, flipped to fixed. Fixed: constant in TOTAL, falling per unit. Variable: constant PER UNIT, rising in total. Two of the four options here are the variable-cost description."
+      },
+      {
+            "id": "pt5",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "pt": 5,
+            "q": "You are budgeting a ski trip. The rental shop charges $15 for each day you rent equipment, and you expect to rent for 6 days, so you budget $90. The rental charge is an example of a",
+            "c": [
+                  "fixed cost",
+                  "variable cost",
+                  "mixed cost",
+                  "step cost"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 5 with a different charge. A flat rate per unit of activity, with no standing fee, is purely variable: the total only exists because of the activity level."
+      },
+      {
+            "id": "pt6",
+            "t": "beh",
+            "d": 3,
+            "tier": "pt",
+            "pt": 6,
+            "q": "An example of a variable cost for a laptop manufacturer is",
+            "c": [
+                  "the number of laptops sold",
+                  "batteries installed during production",
+                  "the plant security contract",
+                  "depreciation on the assembly building"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 6, where you picked the activity instead of the cost. Units sold is the ACTIVITY BASE, not a cost; it is what variable cost varies with. The variable cost is the input consumed per unit, here the batteries."
+      },
+      {
+            "id": "pt7",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "pt": 7,
+            "q": "Four roommates split a flat $1,200 monthly internet bill evenly. A fifth roommate moves in, so each share drops. The internet bill is",
+            "c": [
+                  "a fixed cost; splitting it more ways does not change its behavior",
+                  "a variable cost, because the amount per person changed",
+                  "a mixed cost",
+                  "a step cost"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 7 with a different bill. This is the one you missed. Cost behavior is judged against a change in ACTIVITY VOLUME, not against how many ways you divide the invoice. The bill is still $1,200."
+      },
+      {
+            "id": "pt8",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "pt": 8,
+            "q": "Where T = total cost, v = variable cost per unit, x = units produced and f = total fixed cost, the total cost equation is",
+            "c": [
+                  "T = v(x) + f",
+                  "T = v + f",
+                  "T = f(x) + v",
+                  "T = v(x) - f"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 8. Only the variable piece scales with x. Writing f(x) would mean fixed cost grows with volume, which is the definition of not fixed."
+      },
+      {
+            "id": "pt9",
+            "t": "cls",
+            "d": 3,
+            "tier": "pt",
+            "pt": 9,
+            "q": "Which would LEAST likely be classified as direct materials for a furniture manufacturer?",
+            "c": [
+                  "Lumber",
+                  "Upholstery fabric",
+                  "Wood glue",
+                  "Metal table legs"
+            ],
+            "a": 2,
+            "e": "Practice-exam item 9 with a different product. You missed that one. Everything listed is physically in the product; the test is whether it is worth TRACING to one unit. Glue is pennies per table, so it is an indirect material and rides along in overhead."
+      },
+      {
+            "id": "pt10",
+            "t": "cls",
+            "d": 2,
+            "tier": "pt",
+            "pt": 10,
+            "q": "Which is an example of direct labor for a commercial bakery?",
+            "c": [
+                  "The baker shaping the loaves",
+                  "The delivery van driver",
+                  "The bakery operations manager",
+                  "The technician who services the ovens"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 10 with a different company. Direct labor is hands on the product and traceable to it. The oven technician and the manager are in the factory but indirect, and the driver is a selling cost."
+      },
+      {
+            "id": "pt11",
+            "t": "cls",
+            "d": 3,
+            "tier": "pt",
+            "pt": 11,
+            "q": "Lubricant used on the factory's production machinery is:",
+            "c": [
+                  "Direct material: Yes / Product cost: No",
+                  "Direct material: Yes / Product cost: Yes",
+                  "Direct material: No / Product cost: Yes",
+                  "Direct material: No / Product cost: No"
+            ],
+            "a": 2,
+            "e": "Practice-exam item 11 with a different supply. You missed that one. Two separate questions in one. Not traceable to a unit, so NOT a direct material. Incurred in the factory, so YES a product cost, flowing in through overhead."
+      },
+      {
+            "id": "pt12",
+            "t": "voc",
+            "d": 2,
+            "tier": "pt",
+            "pt": 12,
+            "q": "Costs that are expensed in the period they are incurred, rather than attached to units and held in inventory, are called",
+            "c": [
+                  "period costs",
+                  "contribution costs",
+                  "conversion costs",
+                  "prime costs"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 12, reworded. You answered contribution costs. Contribution margin is a CVP idea, not a cost category. The product/period split is about timing: product costs wait in inventory until sale, period costs hit the income statement now."
+      },
+      {
+            "id": "pt13",
+            "t": "cls",
+            "d": 2,
+            "tier": "pt",
+            "pt": 13,
+            "q": "Which is NOT classified as manufacturing overhead?",
+            "c": [
+                  "Factory property taxes",
+                  "Advertising for the finished product",
+                  "Indirect labor in the plant",
+                  "Factory utilities"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 13 with different options. Advertising is a selling cost, so it never enters overhead. Watch for the one item that lives outside the factory walls."
+      },
+      {
+            "id": "pt14",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "pt": 14,
+            "q": "When direct materials are ISSUED from the storeroom into production, their cost moves",
+            "c": [
+                  "from Raw Materials Inventory to Work in Process Inventory",
+                  "from Work in Process Inventory to Raw Materials Inventory",
+                  "from Raw Materials Inventory to Supplies Expense",
+                  "from Work in Process Inventory to Finished Goods Inventory"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 14, one step later in the flow. You put the purchase in Supplies Expense; materials for production are never an expense on purchase. They sit in Raw Materials, move to Work in Process when issued, then to Finished Goods, then to COGS."
+      },
+      {
+            "id": "pt15",
+            "t": "flow",
+            "d": 2,
+            "tier": "pt",
+            "pt": 15,
+            "q": "The Finished Goods Inventory account contains the cost of all products that have been",
+            "c": [
+                  "started but not yet completed",
+                  "completed but not yet sold",
+                  "completed and sold",
+                  "started, whether finished or not"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 15, moved one account along. Work in process = started, not done. Finished goods = done, not sold. Once sold it is no longer inventory at all, it is cost of goods sold."
+      },
+      {
+            "id": "pt16",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 16,
+            "q": "Which statement about contribution margin is NOT true?",
+            "c": [
+                  "As units sold rise, total contribution margin rises while total fixed costs stay the same",
+                  "As units sold rise, total contribution margin and total fixed costs both rise",
+                  "Each additional unit sold adds its contribution margin to profit",
+                  "As units sold fall, total contribution margin falls while total fixed costs stay the same"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 16, reworded. You missed that one. Fixed costs are the thing that does NOT move with volume inside the relevant range, so any option saying they rise with units is the false one. Read 'not true' twice before answering."
+      },
+      {
+            "id": "pt17",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 17,
+            "q": "A candle shop sells candles at $40 each with a contribution margin of $12 per candle. If sales rise by an additional $200, by how much does profit increase?",
+            "c": [
+                  "$12",
+                  "$60",
+                  "$80",
+                  "$200"
+            ],
+            "a": 1,
+            "e": "Practice-exam item 17 with new figures. Convert to a ratio: CM ratio = 12 / 40 = 30%. Extra profit = 200 x 0.30 = $60. Fixed costs are already covered, so the whole contribution drops to the bottom line."
+      },
+      {
+            "id": "pt18",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "pt": 18,
+            "q": "A boot maker's Raw Materials Inventory holds only direct materials. Beginning balance $9,000, ending balance $7,000, and $72,000 was transferred to Work in Process. How much material was PURCHASED?",
+            "c": [
+                  "$70,000",
+                  "$74,000",
+                  "$72,000",
+                  "$88,000"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 18 with new numbers. You missed that one. Purchases = used - beginning + ending = 72,000 - 9,000 + 7,000 = $70,000. Transferred to Work in Process IS the amount used. If you got 74,000 you ran the formula forwards on a backwards question."
+      },
+      {
+            "id": "pt19",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "pt": 19,
+            "q": "A company reports total raw materials used in production of $520,000, of which $60,000 was indirect materials. What was the cost of DIRECT materials used?",
+            "c": [
+                  "$460,000",
+                  "$520,000",
+                  "$580,000",
+                  "$60,000"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 19's trap in miniature. The schedule hands you TOTAL raw materials used; direct materials are that total minus the indirect portion, which belongs in overhead. 520,000 - 60,000 = $460,000. A table full of other numbers is there to distract you."
+      },
+      {
+            "id": "pt20",
+            "t": "job",
+            "d": 3,
+            "tier": "pt",
+            "pt": 20,
+            "q": "A manufacturer estimated total manufacturing overhead of $1,170,000 and budgeted 45,000 machine hours. What predetermined overhead rate did it use?",
+            "c": [
+                  "$26.00 per machine hour",
+                  "$24.00 per machine hour",
+                  "$38.46 per machine hour",
+                  "$0.04 per machine hour"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 20 with a different base. 1,170,000 / 45,000 = $26.00 per machine hour. Both figures are ESTIMATES set before the year begins; actual hours used and actual overhead incurred are elsewhere in the problem to tempt you."
+      },
+      {
+            "id": "pt21",
+            "t": "tgt",
+            "d": 2,
+            "tier": "pt",
+            "pt": 21,
+            "q": "If a product's variable cost per unit increases while the selling price and total fixed costs stay the same, the breakeven point will",
+            "c": [
+                  "increase",
+                  "decrease",
+                  "remain the same",
+                  "move either way depending on the size of the increase"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 21. Higher variable cost shrinks contribution margin per unit, the denominator of fixed / CM, so breakeven rises. Walk the formula rather than guessing the direction."
+      },
+      {
+            "id": "pt22",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 22,
+            "q": "A company's selling price per unit and variable cost per unit BOTH fall by 10%, while fixed costs stay the same. Contribution margin",
+            "c": [
+                  "per unit decreases and breakeven in units increases",
+                  "per unit increases and breakeven in units decreases",
+                  "per unit stays the same and breakeven in units is unchanged",
+                  "per unit decreases and breakeven in units decreases"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 22 run the other way. You missed that one. CM per unit is price minus variable cost, so scaling both by 0.9 scales the difference by 0.9 too: it shrinks. Smaller denominator, higher breakeven in units."
+      },
+      {
+            "id": "pt23",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 23,
+            "q": "Selling price $40 per unit, variable cost $25 per unit, total fixed costs $45,000. Breakeven in UNITS is",
+            "c": [
+                  "3,000 units",
+                  "1,800 units",
+                  "1,125 units",
+                  "None of these answer choices is correct"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 23 with new numbers. CM per unit = 40 - 25 = 15. 45,000 / 15 = 3,000 units. Note the 'none of these' option the real test likes to include: compute first, then look."
+      },
+      {
+            "id": "pt24",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 24,
+            "q": "Same company: selling price $40, variable cost $25, fixed costs $45,000. Breakeven in SALES DOLLARS is",
+            "c": [
+                  "$120,000",
+                  "$45,000",
+                  "$75,000",
+                  "$112,500"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 24, the companion to the one before it. Two routes, same answer: 3,000 units x $40 = $120,000, or fixed / CM ratio = 45,000 / 0.375 = $120,000. Units on the bottom gives units, a ratio on the bottom gives dollars."
+      },
+      {
+            "id": "pt25",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "pt": 25,
+            "q": "A company plans to sell 300,000 units at $4.00 each. Its contribution margin ratio is 25%. If it breaks even at exactly that level of sales, what are its fixed costs?",
+            "c": [
+                  "$300,000",
+                  "$1,200,000",
+                  "$900,000",
+                  "$75,000"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 25 with new figures. Sales = 300,000 x 4.00 = 1,200,000. CM = 1,200,000 x 0.25 = 300,000. At breakeven contribution margin exactly equals fixed costs, so fixed = $300,000."
+      },
+      {
+            "id": "pt26",
+            "t": "tgt",
+            "d": 2,
+            "tier": "pt",
+            "pt": 26,
+            "q": "The formula for the units required to reach a target operating income is",
+            "c": [
+                  "(total fixed costs + target operating income) / contribution margin per unit",
+                  "total fixed costs / (contribution margin + target operating income)",
+                  "contribution margin per unit / (total fixed costs + target operating income)",
+                  "(contribution margin + target operating income) / total fixed costs"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 26. Treat the target as one more fixed cost you have chosen to cover, then divide by what each unit contributes. Breakeven is this same formula with a target of zero."
+      },
+      {
+            "id": "pt27",
+            "t": "lev",
+            "d": 2,
+            "tier": "pt",
+            "pt": 27,
+            "q": "The change in operating income relative to a change in sales is referred to as",
+            "c": [
+                  "operating leverage",
+                  "CVP",
+                  "margin of safety",
+                  "sales mix"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 27, options shuffled. Operating leverage is the multiplier between a percentage change in sales and the percentage change in profit. Margin of safety is a cushion, sales mix is a proportion, CVP is the whole model."
+      },
+      {
+            "id": "pt28",
+            "t": "lev",
+            "d": 2,
+            "tier": "pt",
+            "pt": 28,
+            "q": "The degree of operating leverage is calculated as",
+            "c": [
+                  "contribution margin divided by net operating income",
+                  "net operating income divided by contribution margin",
+                  "net operating income divided by sales",
+                  "contribution margin divided by sales"
+            ],
+            "a": 0,
+            "e": "Practice-exam item 28, the one your professor flagged for the final, and the one you inverted. Contribution margin on top, operating income on the bottom. CM is always the larger of the two when fixed costs are positive, so a DOL below 1 means you flipped the fraction."
+      },
+      {
+            "id": "pt28b",
+            "t": "lev",
+            "d": 3,
+            "tier": "pt",
+            "pt": 28,
+            "q": "A company reports contribution margin of $450,000 and net operating income of $90,000. Its degree of operating leverage is",
+            "c": [
+                  "5.0",
+                  "0.2",
+                  "3.6",
+                  "4.5"
+            ],
+            "a": 0,
+            "e": "The computational version of practice-exam item 28, which is what your professor's note points at. 450,000 / 90,000 = 5.0. The 0.2 option is the inverted fraction, sitting right there to catch you."
+      },
+      {
+            "id": "pt28c",
+            "t": "lev",
+            "d": 3,
+            "tier": "pt",
+            "pt": 28,
+            "q": "A company's degree of operating leverage is 5.0 and sales rise 8%. Operating income rises by",
+            "c": [
+                  "40%",
+                  "8%",
+                  "5%",
+                  "13%"
+            ],
+            "a": 0,
+            "e": "The step after computing DOL, and the likeliest way the final uses it. Percentage change in income = DOL x percentage change in sales = 5.0 x 8% = 40%. It multiplies PERCENTAGES, never dollars."
+      },
+      {
+            "id": "pt28d",
+            "t": "lev",
+            "d": 3,
+            "tier": "pt",
+            "pt": 28,
+            "q": "Two companies both report sales of $600,000 and operating income of $60,000. Company A's variable costs are $420,000; Company B's are $240,000. Which has the higher degree of operating leverage?",
+            "c": [
+                  "Company B, because more of its cost structure is fixed",
+                  "Company A, because its variable costs are higher",
+                  "Neither, because operating income is identical",
+                  "Company A, because its contribution margin ratio is lower"
+            ],
+            "a": 0,
+            "e": "A: CM = 180,000, DOL = 3.0. B: CM = 360,000, DOL = 6.0. Same sales, same profit, double the leverage, purely from cost structure. This pairing is on DiFabio's own CVP sheet, so expect some version of it."
+      },
+      {
+            "id": "pt17b",
+            "t": "cvp",
+            "d": 2,
+            "tier": "pt",
+            "pt": 17,
+            "q": "A bakery sells cakes at $30 each with variable costs of $18 per cake. Its contribution margin RATIO is",
+            "c": [
+                  "40%",
+                  "60%",
+                  "67%",
+                  "12%"
+            ],
+            "a": 0,
+            "e": "The ratio step behind practice-exam item 17. CM per unit = 30 - 18 = 12. Ratio = 12 / 30 = 40%. Divide by the SELLING PRICE, never by the variable cost."
+      },
+      {
+            "id": "pt19b",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "pt": 19,
+            "q": "Using a cost of goods manufactured schedule: beginning work in process $40,000, total manufacturing costs added $310,000, ending work in process $35,000. Cost of goods manufactured is",
+            "c": [
+                  "$315,000",
+                  "$305,000",
+                  "$385,000",
+                  "$310,000"
+            ],
+            "a": 0,
+            "e": "The schedule practice-exam item 19 is pulled from. 40,000 + 310,000 - 35,000 = $315,000. Beginning plus additions minus ending, the same shape as every other inventory equation on this exam."
+      },
+      {
+            "id": "pt20b",
+            "t": "oua",
+            "d": 3,
+            "tier": "pt",
+            "pt": 20,
+            "q": "Actual manufacturing overhead incurred was $1,434,576 and overhead applied was $1,488,000. Overhead was",
+            "c": [
+                  "overapplied by $53,424",
+                  "underapplied by $53,424",
+                  "underapplied by $1,434,576",
+                  "correctly applied"
+            ],
+            "a": 0,
+            "e": "The second half of practice-exam item 20, which handed you both figures. Applied above actual means you charged jobs MORE than you spent: overapplied. Say it as a sentence and the direction stops flipping."
       }
     ]
   },
@@ -6943,29 +7502,53 @@ function sgRegister(courseId, mod){
 /* ---------------------------------------------------------------------
    Adaptive multiple-choice engine for QUIZ_BANKS.
 
-   "Adaptive" here means three concrete things, all visible to the user:
+   Practice is UNLIMITED: there is no set length and no end screen you get
+   pushed into. Questions keep coming until you stop, and the bank never
+   runs dry because once you have seen everything in scope the engine
+   re-serves by weakness rather than quitting.
 
-   1. TOPIC WEIGHTING. Every topic keeps a running right/wrong tally that
-      survives across sittings. The next question is drawn with weight
-      1 + 4*(wrong share) and a bonus for topics never attempted, so a
-      topic missed twice comes up roughly five times as often as one that
-      is clean. A question previously missed is weighted up again on its
-      own account; one answered right twice is damped down.
+   "Adaptive" means four concrete things, all visible while you work:
+
+   1. TOPIC WEIGHTING. Every topic keeps a right/wrong tally that survives
+      across sittings, plus a sharper tally for the current sitting. The
+      next question is drawn with weight 1 + 4*(lifetime wrong share) +
+      3*(this-session wrong share), so a topic you just missed twice comes
+      up many times more often than one you have been clean on.
 
    2. DIFFICULTY TRACKING. Two right in a row raises the band, four right
-      raises it again, two wrong in a row drops it. The band is a target,
-      not a filter: if no question of that difficulty is left in the
-      weighted pool, the nearest band is used instead.
+      raises it again, two wrong drops it to the definitional questions.
+      The band is a target, not a filter: if nothing of that difficulty is
+      left in the weighted pool, the nearest band is used.
 
-   3. SPACED RE-ASKING. A missed question is pushed back into the queue
-      three questions later in the same set, which is the point at which
-      re-testing actually shows whether the explanation landed.
+   3. SPACED RE-ASKING. A missed question returns three questions later,
+      which is where re-testing actually shows whether the fix landed, and
+      once per sitting rather than on a loop. A question answered right is
+      held out for at least a dozen questions before it can come back.
+
+   3b. COVERAGE BEFORE REPETITION. Weighting alone will tunnel: miss one
+      topic badly and it can crowd out the other eight, which is useless
+      before a cumulative final. So nothing repeats until everything in
+      scope has come up once this sitting (due re-asks excepted), and a
+      topic that has filled three of the last five questions is damped so
+      the stream interleaves instead of drilling one seam.
+
+   4. IT STOPS PUSHING WHAT YOU KNOW. Two clean answers on a question drop
+      its weight to a third; miss it and the weight more than doubles.
+
+   5. THE MIX IS HELD. Roughly two thirds of what you are served is the
+      practice-exam tier, because the final is said to resemble that test;
+      the rest expands past it. The engine tracks the running share and
+      switches tiers to hold the ratio, so the expansion material never
+      crowds out the questions shaped like the real thing, and never
+      disappears either.
    --------------------------------------------------------------------- */
 (function(){
   if(typeof QUIZ_BANKS === "undefined") return;
-  const SET_LEN = 15;
+  const COOLDOWN = 12;   // questions that must pass before a repeat is allowed
+  const PT_SHARE = 0.65; // target share drawn from the practice-exam tier
+  const NUDGE_EVERY = 10; // how often to surface a running read on the session
 
-  function blank(){ return {topics:{}, qs:{}, sets:0, best:0}; }
+  function blank(){ return {topics:{}, qs:{}, answered:0, right:0, sessions:0}; }
   async function loadRec(courseId){
     try{
       const res = await window.storage.get(STORAGE_PREFIX + "quiz-" + courseId, false);
@@ -6988,7 +7571,7 @@ function sgRegister(courseId, mod){
     root.innerHTML = '<p class="sg-meta">Loading your practice record...</p>';
     loadRec(courseId).then(r => { rec = r; home(); });
 
-    /* ---- screens ---- */
+    /* ---- home ---- */
     function home(){
       const tried = Object.keys(rec.qs).length;
       const rows = Object.keys(bank.topics).map(k => {
@@ -7001,26 +7584,27 @@ function sgRegister(courseId, mod){
         </div>`;
       }).join("");
       const weak = weakTopics();
+      const life = rec.answered ? Math.round(rec.right / rec.answered * 100) : 0;
       root.innerHTML = `
-        <p class="sg-meta">${bank.qs.length} multiple-choice questions across ${Object.keys(bank.topics).length} topics. A set is ${SET_LEN} questions, drawn toward whatever you have been getting wrong.</p>
+        <p class="sg-meta">${bank.qs.length} questions across ${Object.keys(bank.topics).length} topics, served without a limit. Keep going as long as you want and stop whenever; what you miss comes back, what you know gets out of the way.</p>
+        <div class="sg-box"><b>About two thirds of what you get is shaped like the practice test</b>, one question or more for every item on it, since that is what the final is said to resemble. None of them is a copy: same concept and same trap, different company, numbers and wording. The other third pushes past the practice test into the rest of M:1, M:2 and M:4, because 28 practice items cannot cover a 45-question final.</div>
         <div class="qz-card">
-          <div class="qz-tag"><span>Your record</span><span>${tried} of ${bank.qs.length} questions tried${rec.sets ? " &middot; " + rec.sets + " set" + (rec.sets === 1 ? "" : "s") : ""}</span></div>
+          <div class="qz-tag"><span>Your record</span><span>${rec.answered ? rec.answered + " answered all-time &middot; " + life + "% right" : "nothing answered yet"}</span></div>
           <div style="margin-top:12px">${rows}</div>
+          <div class="sg-note" style="margin-top:10px">${tried} of ${bank.qs.length} distinct questions seen.</div>
         </div>
-        ${weak.length ? `<div class="sg-box sg-fix"><b>Weakest right now:</b> ${weak.map(k => escHtml(bank.topics[k])).join(", ")}. The next set will lean on these.</div>` : ""}
+        ${weak.length ? `<div class="sg-box sg-fix"><b>Weakest right now:</b> ${weak.map(k => escHtml(bank.topics[k])).join(", ")}. Practice will lean on these until they come up.</div>` : ""}
         <div class="qz-row">
-          <button type="button" class="sg-btn" id="qzStart">Start a ${SET_LEN}-question set</button>
-          ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak">Drill my weak topics only</button>' : ""}
+          <button type="button" class="sg-btn" id="qzStart">Start practicing</button>
+          ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak">Weak topics only</button>' : ""}
           ${tried ? '<button type="button" class="sg-btn" id="qzReset">Reset my record</button>' : ""}
         </div>
         <p class="sg-note" style="margin-top:14px">Your record is saved with the rest of the tracker, so it follows you between the laptop and your phone.</p>`;
-      root.querySelector("#qzStart").onclick = () => startSet(null);
+      root.querySelector("#qzStart").onclick = () => start(null);
       const w = root.querySelector("#qzWeak");
-      if(w) w.onclick = () => startSet(weak);
+      if(w) w.onclick = () => start(weak);
       const r = root.querySelector("#qzReset");
-      if(r) r.onclick = () => {
-        rec = blank(); saveRec(courseId, rec); home();
-      };
+      if(r) r.onclick = () => { rec = blank(); saveRec(courseId, rec); home(); };
     }
 
     function weakTopics(){
@@ -7031,43 +7615,66 @@ function sgRegister(courseId, mod){
       });
     }
 
-    function startSet(onlyTopics){
-      S = {n:0, right:0, asked:[], queue:[], streakR:0, streakW:0, band:2,
-           missed:[], only:(onlyTopics && onlyTopics.length) ? onlyTopics : null,
-           len: SET_LEN};
-      const pool = bank.qs.filter(q => !S.only || S.only.indexOf(q.t) > -1);
-      S.len = Math.min(SET_LEN, pool.length);
+    function start(onlyTopics){
+      S = {n:0, right:0, ptN:0, streakR:0, streakW:0, best:0, band:2,
+           recent:[], recentT:[], queue:[], missed:[], seen:{}, requeued:{}, topics:{},
+           only:(onlyTopics && onlyTopics.length) ? onlyTopics : null};
+      rec.sessions = (rec.sessions || 0) + 1;
       next();
     }
 
-    /* Weighted draw. Topic weakness dominates; question history and the
-       difficulty band are modifiers on top of it. */
+    function scope(){
+      return bank.qs.filter(q => !S.only || S.only.indexOf(q.t) > -1);
+    }
+
+    /* Weighted draw. Topic weakness dominates; question history, session
+       recency and the difficulty band are modifiers on top of it. */
     function pick(){
       // A missed question that has come due outranks a fresh draw.
       const due = S.queue.findIndex(x => x.due <= S.n);
-      if(due > -1){
-        const q = S.queue.splice(due, 1)[0].q;
-        return q;
-      }
-      let pool = bank.qs.filter(q => S.asked.indexOf(q.id) === -1);
-      if(S.only) pool = pool.filter(q => S.only.indexOf(q.t) > -1);
+      if(due > -1) return S.queue.splice(due, 1)[0].q;
+
+      const everything = scope();
+      // Hold the practice-exam share. If the sitting has drifted below the
+      // target, draw from that tier; if it is above, draw from the
+      // expansion tier. Either way fall back to the other if one is empty,
+      // so the stream never stalls.
+      const want = (S.n && (S.ptN / S.n) >= PT_SHARE) ? "ext" : "pt";
+      let all = everything.filter(q => (q.tier || "ext") === want);
+      if(!all.length) all = everything;
+      // Coverage first: while anything in scope has not come up this
+      // sitting, draw only from those. Weighting then decides WHICH of the
+      // unseen ones, so the weak topics still come early, but the bank gets
+      // walked instead of one seam being mined.
+      let pool = all.filter(q => !S.seen[q.id]);
       if(!pool.length){
-        // Everything in scope has been seen this set: allow repeats of the
-        // ones that are still shaky rather than ending the set early.
-        pool = bank.qs.filter(q => !S.only || S.only.indexOf(q.t) > -1);
+        // Everything in this tier has been seen once this sitting. Repeat
+        // WITHIN the tier rather than borrowing from the other one: the
+        // mix is held by the want switch above, so reaching across here
+        // would quietly erode the practice-exam share on long sittings.
+        pool = all.filter(q => S.recent.indexOf(q.id) === -1);
+        if(!pool.length) pool = all;
       }
+      // A topic that filled three of the last five questions gets damped so
+      // the stream interleaves rather than drilling.
+      const hot = {};
+      S.recentT.forEach(t => hot[t] = (hot[t] || 0) + 1);
+
       const scored = pool.map(q => {
-        const t = rec.topics[q.t] || {r:0, w:0};
-        const n = t.r + t.w;
-        let w = n ? 1 + 4 * (t.w / n) : 2.5;        // unattempted topics are worth seeing
+        const lt = rec.topics[q.t] || {r:0, w:0};
+        const ltn = lt.r + lt.w;
+        const st = S.topics[q.t] || {r:0, w:0};
+        const stn = st.r + st.w;
+        let w = 1;
+        if(ltn) w += 4 * (lt.w / ltn); else w += 1.5;   // lifetime weakness
+        if(stn) w += 3 * (st.w / stn);                   // this sitting, sharper
         const h = rec.qs[q.id];
-        if(h){
-          if(h.w > h.r) w *= 2.2;                    // you have missed this one before
-          else if(h.r >= 2 && h.w === 0) w *= 0.35;  // you have shown you know it
-        }else{
-          w *= 1.25;                                 // never seen
-        }
-        w *= 1 / (1 + Math.abs(q.d - S.band));       // steer toward the current band
+        if(!h) w *= 1.6;                                 // never seen
+        else if(h.w > h.r) w *= 2.2;                     // missed before
+        else if(h.r >= 2 && h.w === 0) w *= 0.33;        // demonstrably known
+        if(S.seen[q.id]) w *= 0.45 / S.seen[q.id];       // already up this sitting
+        if((hot[q.t] || 0) >= 3) w *= 0.25;              // three of the last five: back off
+        w *= 1 / (1 + Math.abs(q.d - S.band));           // steer toward the band
         return {q, w};
       });
       const total = scored.reduce((a, x) => a + x.w, 0);
@@ -7076,32 +7683,36 @@ function sgRegister(courseId, mod){
       return scored[scored.length - 1].q;
     }
 
-    function next(){
-      if(S.n >= S.len) return summary();
-      const q = pick();
-      S.asked.push(q.id);
-      ask(q);
+    function next(){ ask(pick()); }
+
+    function topLine(){
+      const pct = S.n ? Math.round(S.right / S.n * 100) : 0;
+      const streak = S.streakR >= 2 ? " &middot; " + S.streakR + " in a row" : "";
+      return `<span>${S.n} answered</span>
+        <span class="qz-bar"><i style="width:${pct}%"></i></span>
+        <span>${S.right}/${S.n} right${streak}</span>`;
     }
 
     function ask(q){
-      const pct = Math.round(S.n / S.len * 100);
       const band = ["", "warm-up", "standard", "exam-level"][S.band];
+      const tier = (q.tier === "pt")
+        ? "practice-exam pattern" + (q.pt ? " &middot; item " + q.pt : "")
+        : "beyond the practice exam";
       root.innerHTML = `
-        <div class="qz-top">
-          <span>Q${S.n + 1} of ${S.len}</span>
-          <span class="qz-bar"><i style="width:${pct}%"></i></span>
-          <span>${S.right}/${S.n} right</span>
-        </div>
+        <div class="qz-top">${topLine()}</div>
         <div class="qz-card">
-          <div class="qz-tag"><span>${escHtml(bank.topics[q.t] || "")}</span><span>${band}</span></div>
+          <div class="qz-tag"><span>${escHtml(bank.topics[q.t] || "")} &middot; ${tier}</span><span>${band}</span></div>
           <div class="qz-q">${escHtml(q.q)}</div>
           <div id="qzOpts">${q.c.map((o, i) =>
             `<button type="button" class="qz-opt" data-i="${i}"><span class="qz-ltr">${"ABCD"[i]}</span>${escHtml(o)}</button>`
           ).join("")}</div>
           <div id="qzFb"></div>
         </div>
-        <div class="qz-row"><button type="button" class="sg-btn" id="qzQuit">End set early</button></div>`;
-      root.querySelector("#qzQuit").onclick = () => summary();
+        <div class="qz-row">
+          <button type="button" class="sg-btn" id="qzStop">Stop and see how I did</button>
+          <span class="sg-note">No limit. Stop whenever.</span>
+        </div>`;
+      root.querySelector("#qzStop").onclick = () => summary();
       root.querySelectorAll(".qz-opt").forEach(b => {
         b.onclick = () => answer(q, parseInt(b.dataset.i, 10));
       });
@@ -7110,17 +7721,34 @@ function sgRegister(courseId, mod){
     function answer(q, choice){
       const ok = choice === q.a;
       S.n++;
-      if(ok){ S.right++; S.streakR++; S.streakW = 0; }
-      else  { S.streakW++; S.streakR = 0; S.missed.push(q);
-              S.queue.push({q, due: S.n + 3}); }
+      if((q.tier || "ext") === "pt") S.ptN++;
+      S.seen[q.id] = (S.seen[q.id] || 0) + 1;
+      S.recent.push(q.id);
+      while(S.recent.length > COOLDOWN) S.recent.shift();
+      S.recentT.push(q.t);
+      while(S.recentT.length > 5) S.recentT.shift();
+      if(ok){
+        S.right++; S.streakR++; S.streakW = 0;
+        if(S.streakR > S.best) S.best = S.streakR;
+      }else{
+        S.streakW++; S.streakR = 0;
+        if(!S.missed.some(m => m.id === q.id)) S.missed.push(q);
+        // One scheduled re-ask per question per sitting. Beyond that the
+        // ordinary weighting brings it back, which keeps a topic you are
+        // cold on from eating the whole session.
+        if(!S.requeued[q.id]){ S.requeued[q.id] = 1; S.queue.push({q, due:S.n + 3}); }
+      }
       // Difficulty band follows the streak, bounded to the bank's range.
       if(S.streakW >= 2)      S.band = 1;                       // two misses: back to definitions
       else if(S.streakR >= 4) S.band = 3;                       // on a roll: exam-level only
       else if(S.streakR >= 2) S.band = Math.min(3, S.band + 1); // steady: step up one
 
-      const t = rec.topics[q.t] = rec.topics[q.t] || {r:0, w:0};
-      const h = rec.qs[q.id] = rec.qs[q.id] || {r:0, w:0};
-      if(ok){ t.r++; h.r++; } else { t.w++; h.w++; }
+      const st = S.topics[q.t] = S.topics[q.t] || {r:0, w:0};
+      const t  = rec.topics[q.t] = rec.topics[q.t] || {r:0, w:0};
+      const h  = rec.qs[q.id] = rec.qs[q.id] || {r:0, w:0};
+      if(ok){ st.r++; t.r++; h.r++; rec.right = (rec.right || 0) + 1; }
+      else  { st.w++; t.w++; h.w++; }
+      rec.answered = (rec.answered || 0) + 1;
       saveRec(courseId, rec);
 
       root.querySelectorAll(".qz-opt").forEach(b => {
@@ -7130,36 +7758,47 @@ function sgRegister(courseId, mod){
         else if(i === choice) b.classList.add("no");
         else b.classList.add("dim");
       });
+      const nudge = (S.n % NUDGE_EVERY === 0) ? sessionNudge() : "";
       const fb = root.querySelector("#qzFb");
       fb.innerHTML = `<div class="qz-exp${ok ? "" : " no"}">
           <b>${ok ? "Right." : "Not quite. The answer is " + "ABCD"[q.a] + "."}</b> ${escHtml(q.e)}
-        </div>
-        <div class="qz-row"><button type="button" class="sg-btn" id="qzNext">${S.n >= S.len ? "See how I did" : "Next question"}</button></div>`;
+        </div>${nudge}
+        <div class="qz-row"><button type="button" class="sg-btn" id="qzNext">Next question</button></div>`;
       const nb = fb.querySelector("#qzNext");
       nb.onclick = next;
       nb.focus();
-      // Update the running counters above the card without redrawing it.
       const top = root.querySelector(".qz-top");
-      if(top) top.innerHTML = `<span>Q${S.n} of ${S.len}</span>
-          <span class="qz-bar"><i style="width:${Math.round(S.n / S.len * 100)}%"></i></span>
-          <span>${S.right}/${S.n} right</span>`;
+      if(top) top.innerHTML = topLine();
+    }
+
+    /* Every tenth question, a one-line read on how the sitting is going and
+       what the engine is about to lean on. Cheap orientation without
+       interrupting the flow. */
+    function sessionNudge(){
+      const pct = Math.round(S.right / S.n * 100);
+      const ranked = Object.keys(S.topics)
+        .map(k => ({k, t:S.topics[k]}))
+        .filter(x => (x.t.r + x.t.w) >= 2 && rate(x.t) < 0.7)
+        .sort((a, b) => rate(a.t) - rate(b.t));
+      const worst = ranked.length
+        ? " Still shaky on " + ranked.slice(0, 2).map(x => escHtml(bank.topics[x.k])).join(" and ") + ", so expect more of it."
+        : " Nothing is dragging right now.";
+      return `<div class="sg-box" style="margin:12px 0 0"><b>${S.n} in, ${pct}% right${S.best >= 3 ? ", best run " + S.best : ""}.</b>${worst}</div>`;
     }
 
     function summary(){
-      rec.sets = (rec.sets || 0) + 1;
       const pct = S.n ? Math.round(S.right / S.n * 100) : 0;
-      if(pct > (rec.best || 0) && S.n >= 5) rec.best = pct;
       saveRec(courseId, rec);
       const rows = Object.keys(bank.topics).map(k => {
         const t = rec.topics[k] || {r:0, w:0};
-        const p = rate(t);
-        return {k, p, n: t.r + t.w};
+        return {k, p:rate(t), n:t.r + t.w};
       }).filter(x => x.n).sort((a, b) => a.p - b.p);
       const weak = weakTopics();
       root.innerHTML = `
         <div class="qz-card">
-          <div class="qz-tag"><span>Set complete</span><span>${rec.sets} set${rec.sets === 1 ? "" : "s"} done</span></div>
-          <div class="qz-q" style="margin-bottom:6px">${S.right} of ${S.n} right &middot; ${pct}%</div>
+          <div class="qz-tag"><span>Session ended</span><span>${rec.answered} answered all-time</span></div>
+          <div class="qz-q" style="margin-bottom:6px">${S.right} of ${S.n} right &middot; ${pct}%${S.best >= 3 ? " &middot; best run " + S.best : ""}</div>
+          <div class="sg-note" style="margin-bottom:8px">${S.ptN} practice-exam patterns, ${S.n - S.ptN} beyond the practice exam.</div>
           <span class="qz-bar" style="display:block"><i style="width:${pct}%"></i></span>
         </div>
         <h5>Where you stand, across everything you have answered</h5>
@@ -7168,21 +7807,21 @@ function sgRegister(courseId, mod){
             <span class="qz-mini"><i class="${barClass(x.p)}" style="width:${Math.round(x.p * 100)}%"></i></span>
             <span class="qz-pct">${Math.round(x.p * 100)}% of ${x.n}</span>
           </div>`).join("")}
-        ${weak.length ? `<div class="sg-box sg-fix" style="margin-top:16px"><b>Spend your next block here:</b> ${weak.map(k => escHtml(bank.topics[k])).join(", ")}. These are the topics the engine will keep handing you until the percentages come up.</div>` : `<div class="sg-box" style="margin-top:16px">Nothing is sitting under 70% right now. Keep running sets so the weaker topics stay visible.</div>`}
-        ${S.missed.length ? `<h5>What you missed in this set</h5>${S.missed.map(q => `
+        ${weak.length ? `<div class="sg-box sg-fix" style="margin-top:16px"><b>Spend your next block here:</b> ${weak.map(k => escHtml(bank.topics[k])).join(", ")}. These are the topics practice will keep handing you until the percentages come up.</div>` : `<div class="sg-box" style="margin-top:16px">Nothing is sitting under 70% right now. Keep practicing so the weaker topics stay visible.</div>`}
+        ${S.missed.length ? `<h5>What you missed this sitting</h5>${S.missed.map(q => `
           <div class="qz-card">
             <div class="qz-tag"><span>${escHtml(bank.topics[q.t] || "")}</span></div>
             <div class="qz-q" style="font-size:13.4px;margin:8px 0 8px">${escHtml(q.q)}</div>
             <div class="qz-exp"><b>${"ABCD"[q.a]}. ${escHtml(q.c[q.a])}</b><br>${escHtml(q.e)}</div>
           </div>`).join("")}` : ""}
         <div class="qz-row" style="margin-top:16px">
-          <button type="button" class="sg-btn" id="qzAgain">Another ${SET_LEN}-question set</button>
-          ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak2">Drill the weak topics</button>' : ""}
+          <button type="button" class="sg-btn" id="qzAgain">Keep practicing</button>
+          ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak2">Weak topics only</button>' : ""}
           <button type="button" class="sg-btn" id="qzHome">Back to my record</button>
         </div>`;
-      root.querySelector("#qzAgain").onclick = () => startSet(null);
+      root.querySelector("#qzAgain").onclick = () => start(null);
       const w2 = root.querySelector("#qzWeak2");
-      if(w2) w2.onclick = () => startSet(weak);
+      if(w2) w2.onclick = () => start(weak);
       root.querySelector("#qzHome").onclick = home;
       root.parentNode.scrollTop = 0;
     }
