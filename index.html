@@ -941,6 +941,7 @@
     font-family:'IBM Plex Mono',monospace;font-size:10.5px;border:1px solid var(--hairline);color:var(--ink-dim);
   }
   .qz-pill.y{background:rgba(95,169,120,0.15);border-color:transparent;color:var(--green);}
+  .qz-pill.p{background:rgba(226,178,74,0.15);border-color:transparent;color:var(--yellow);}
   .qz-pill.n{background:rgba(232,96,63,0.13);border-color:transparent;color:var(--red-bright);}
   .qz-model{border-left:3px solid var(--yellow);padding:4px 14px;margin:13px 0 2px;font-size:12.9px;line-height:1.7;white-space:pre-wrap;}
   .qz-fold{border:1px solid var(--hairline);border-radius:var(--radius);margin:10px 0;padding:0 15px;background:rgba(255,255,255,0.02);}
@@ -1044,6 +1045,9 @@
   .qz-cell.mid  .v{color:var(--yellow);}
   .qz-cell.bad  .v{color:var(--red-bright);}
   .qz-ckpt .qz-line{font-size:12.6px;line-height:1.65;margin:11px 0 0;padding-top:11px;border-top:1px solid var(--hairline);}
+  .qz-adv{margin:6px 0 2px;padding-left:19px;}
+  .qz-adv li{font-size:12.7px;line-height:1.65;margin:6px 0;color:var(--ink-dim);}
+  .qz-adv li:first-child{color:var(--ink);}
   @media (max-width:640px){
     .sg-head{padding:13px 16px;}
     .sg-tabs{padding:0 16px 11px;}
@@ -4839,24 +4843,26 @@ Total cost: T = v(x) + f
 
 <h4>1 &middot; The three tabs</h4>
 <p><b>Textbook review</b> is the chapter-by-chapter spine of <i>Watching TV</i>, from the telegraph through 1976, grouped into five eras. Each chapter carries one main point and the facts under it, and the chapters that touch your class notes say so at the bottom.</p>
-<p><b>Practice</b> is the question bank. You type an answer, it checks what you wrote against the key points, and then it shows the model answer so you can mark yourself. The chips at the top switch banks.</p>
-<p><b>My progress</b> tracks what you have tried and what you have missed, and sends you straight back into the missed ones.</p>
+<p><b>Adaptive practice</b> is the question engine. Every question is short answer. You type a real answer, it scores how close you were, tells you which points you made and which you did not, and gives you the sentence you should have written for each one you missed. It runs without a limit and decides what to serve next from what you have not covered and what you score lowest on.</p>
+<p><b>My coverage</b> is the honest map: which of the 35 chapters have actually come up, which sections of your notes have been tested, and how you score by theme and by question type.</p>
 
 <h4>2 &middot; What is in the bank</h4>
-<p>384 questions in all. Practice opens on the two exam-style banks, which is what the final can actually ask:</p>
+<p>Two layers, a thousand questions in all. Everything stops at chapter 35 (1975&ndash;76), the end of the review spine.</p>
+<p><b>384 written against the study guide</b>, the original banks: Book questions (32), Screening questions (39), Name it (19), Significance (11), Connect: book + notes (10), Interpretation + theme (8), Notes: each one (119), Notes: interpret each (119) and Notes: connect &amp; period (27). All still reachable on their own from "Pick a question type".</p>
+<p><b>About 620 built from your own material</b>, so the connecting questions are never the same two items twice. Every note and every chapter is tagged with the themes it is actually about, and questions are composed only from pairs that share a theme:</p>
 <ul>
-  <li><b>Book questions</b> (32) &mdash; from <i>Watching TV</i>: Jean Muir and Red Channels, the Dotto cancellation, See It Now's demotion, the first Kennedy-Nixon debate, Minow's vast wasteland, the assassination coverage, Telstar and Glenn, the prime-time access rule, Maude's abortion episode, Fin-Syn, Fear on Trial, and the run of year-by-year chapters behind them.</li>
-  <li><b>Screening questions</b> (39) &mdash; what you watched and discussed in class. The five screening items already asked on the midterm are held back, so this bank is only what is still live.</li>
-</ul>
-<p>Behind those, reachable from the same chips:</p>
-<ul>
-  <li><b>Name it</b> (19), <b>Significance</b> (11), <b>Connect: book + notes</b> (10) and <b>Interpretation + theme</b> (8) &mdash; short recall, then the longer "why does this matter" and "tie these two together" forms.</li>
-  <li><b>Notes: each one</b> (119) and <b>Notes: interpret each</b> (119) &mdash; one question per line in your class notes, each with what it was and what it means. Filter these by notes section with the second row of chips.</li>
-  <li><b>Notes: connect &amp; period</b> (27) &mdash; your notes in clusters of five, asking how the items relate to each other and what they say about the period.</li>
+  <li><b>Chapter check</b> (35) &mdash; one per chapter of <i>Watching TV</i>, so no part of the assigned reading can be skipped. These are the coverage floor.</li>
+  <li><b>Note in context</b> (119) &mdash; one per line of your notes: what it is, what was going on around it, and why it matters. Marked on all three, so describing the clip without placing it or saying what it changed only gets you a third of the way.</li>
+  <li><b>Notes to the book</b> (~220) &mdash; a screening or class note set against a chapter that explains it, asked both directions.</li>
+  <li><b>Note to note</b> (~205) &mdash; two notes from <b>different</b> parts of the semester: what they have in common and what changed between them.</li>
+  <li><b>Across the book</b> (28) &mdash; two chapters from different eras as one through-line, and what drives the change.</li>
+  <li><b>Theme across the course</b> (12) &mdash; sponsors, regulation, news, politics, race, war, technology, the business, censorship, genre, youth culture and the national audience. Name three moments and tie them together.</li>
 </ul>
 
 <h4>3 &middot; How the grading works</h4>
-<p>Checking is by keyword, not comprehension, so treat it as a checklist rather than a verdict. Every answer lists the key points it looked for, ticks the ones your text hit, and then shows the model answer. For anything longer than a name, rate yourself honestly with the three buttons underneath: that self-rating is what My progress records. Long-form questions count as covered at half the key points, since nobody writes every one.</p>
+<p>Nothing here is right or wrong. Every answer gets a percentage for how complete it is, built from the key points the question is looking for: each one is hit, half-hit (you used a word from the same family but did not land it) or missed. Then it reads the answer as a whole. Under ten words is capped, however many keywords are in it, because on this exam the reasoning is the mark. An answer with no year, network or name gets told it reads as impression rather than knowledge. And on a connecting question, naming both halves without saying what ties them is flagged on its own, because that link is the part worth the most.</p>
+<p>Every point you missed comes back with the sentence you should have written, which is the actual advice. The model answer is still there underneath, folded away, so you can mark yourself against it.</p>
+<p class="sg-note">Keyword matching is still keyword matching: it can miss a good answer phrased unusually, and it can reward a lucky word. Read the advice, not just the number.</p>
 
 <div class="sg-box">
   <b>A sensible run at it:</b> read one era in Textbook review, then switch to Practice and work the book questions that fall in it. When those are steady, move to the screening bank, which is the one that rewards having actually watched. Save the notes banks for the night before: they are recall, and they are the part that fades fastest.
@@ -8156,7 +8162,7 @@ function sgRegister(courseId, mod){
   add(A,"Name the FCC chairman whose 1961 speech called TV a “vast wasteland.”","Newton Minow.",[D("Minow","minow")],"Ch. 20");
   add(A,"Name the 1963 variety show that flopped and the show that replaced it in the same theater.","The Jerry Lewis Show; The Hollywood Palace.",[D("Jerry Lewis Show","jerry lewis"),D("Hollywood Palace","hollywood palace")],"Ch. 23");
   add(A,"Name the two comedy-variety hits of the late 1960s that showed audiences wanted edgier fare.","Rowan & Martin's Laugh-In and The Smothers Brothers Comedy Hour.",[D("Laugh-In","laugh in","laughin"),D("Smothers Brothers","smothers")],"Ch. 27");
-  add(A,"Name three CBS hits of the mid-1970s and the CBS Inc. president who took over in 1972.","Rhoda, The Jeffersons, One Day at a Time; Arthur Taylor.",[D("Rhoda","rhoda"),D("The Jeffersons","jeffersons"),D("One Day at a Time","one day at a time"),D("Arthur Taylor","taylor")],"Ch. 36");
+  add(A,"Name three CBS hits of the mid-1970s and the CBS Inc. president who took over in 1972.","Rhoda, The Jeffersons, One Day at a Time; Arthur Taylor.",[D("Rhoda","rhoda"),D("The Jeffersons","jeffersons"),D("One Day at a Time","one day at a time"),D("Arthur Taylor","taylor")],"Ch. 31\u201334");
 
   // ---- B. Significance
   const B = "Significance";
@@ -8170,8 +8176,6 @@ function sgRegister(courseId, mod){
   add(B,"Explain the significance of the Dotto cancellation for the quiz scandal and for network control of programs.","CBS pulled Dotto abruptly (Aug. 18, 1958) amid cheating claims, an early crack in the quiz-show craze that led to the scandal and hearings. It showed what happens when networks let outside producers and sponsors run programs, and pushed networks to take back control.",[D("abrupt cancellation / cheating","cancel","cheat","rigg","fix","pulled"),D("start of quiz scandal","scandal","hearing","crack","start","led"),D("network control vs outside producers","control","outside","producer","sponsor")],"Ch. 18");
   add(B,"Explain the significance of syndication for the way 1950s and 1960s filmed series were designed.","The real profit was in years of reruns on local stations, so producers (like Ziv) made safe, inoffensive, undated shows with exotic settings that could repeat forever. Network series began to look like syndication, which kept topical or controversial content off the screen.",[D("reruns/local stations were the profit","rerun","local","profit","money"),D("safe, undated, inoffensive stories","safe","inoffensive","undated","controvers"),D("exotic settings / designed for repeat","exotic","setting","repeat","design")],"Ch. 19");
   add(B,"Explain the significance of the 1970–71 “relevance” wave and why the book finds it limited.","Networks added topical shows (The Senator, The Psychiatrist, Storefront Lawyers, The Interns) to look in touch with the social upheaval. The book finds them oversimplified: the problems were sanitized, nobody was really guilty, and they avoided taking sides, so they imitated relevance without engaging it.",[D("topical/social issues shows","topical","relevan","issues","social"),D("oversimplified / sanitized","oversimpl","sanitiz","simplif","fake","superficial"),D("avoided taking sides","sides","ambigu","nobody","guilty","moderate")],"Ch. 30");
-  add(B,"Explain the significance of PBS's decentralized structure.","After conflict with the Nixon administration over public-affairs coverage, PBS shifted power to local stations, which bid on programs and scheduled them themselves. It made PBS an alternative to commercial networks, with shows treated as special and repeated, not as a commercial replacement.",[D("Nixon-era conflict","nixon","government","administration"),D("local stations bid / schedule","local","bid","affiliate","station"),D("alternative to commercial TV","alternative","commercial","special","repeat")],"Ch. 41");
-
   // ---- C. Connect
   const C = "Connect: book + notes";
   add(C,"McCarthyism (notes) and Red Channels / Jean Muir (book): what do both show about sponsors and fear?","Both show fear of controversy beating truth. McCarthy's accusations needed no proof, and sponsors such as General Foods fired Muir because the accusation alone could hurt sales. The Cold War climate turned TV, run by sponsors, into an enforcer of the blacklist.",[D("accusation without proof","accus","proof","guilt","charge"),D("sponsors feared losing sales","sponsor","sales","money","general foods","advertis"),D("Cold War / blacklist climate","cold war","blacklist","communis","red")],"Notes §1 + Ch. 10");
@@ -8181,7 +8185,7 @@ function sgRegister(courseId, mod){
   add(C,"Laugh-In and the Smothers Brothers (book) and the 1968 notes: why did edgier comedy rise in 1967–68?","Vietnam, assassinations and unrest made viewers, especially young ones, ready for satire and sharper politics. Laugh-In and the Smothers Brothers were hits that proved the audience wanted more experimental fare, and CBS's fights with the Smothers show how far networks would let it go.",[D("Vietnam/unrest made audience ready","vietnam","unrest","upheaval","war","protest","assassinat"),D("young audience / satire","young","satire","youth","hip","sophisticated"),D("proved demand for edgy fare","hit","proof","demand","edgy","experimental","ratings")],"Ch. 27 + Notes §5");
   add(C,"Mod Squad and Black characters (book) and your civil-rights notes: how are they connected?","Mod Squad's “one Black, one White, one blonde” cast and Linc Hayes (Clarence Williams III) reflected Black consciousness after the civil-rights movement and Watts. TV shifted from stereotypes like Beulah to articulate, rebellious Black characters, though still shaped by a push to attract young viewers.",[D("Black consciousness / civil-rights movement","civil rights","black","consciousness","movement"),D("shift from stereotypes","stereotype","beulah","bumbling","change","shift"),D("youth demographic motive","young","youth","demograph","audience","ratings")],"Ch. 28 + Notes §4");
   add(C,"Senator Pastore's TV-violence push (book) and Vietnam / the 1968 assassinations (notes): connect them.","After the 1968 assassinations and with the Vietnam war on screen, Congress, led by Pastore, again targeted TV violence, and networks cut action-adventure violence and looked for substitutes like Mod Squad. Real violence on the news fed pressure on fictional violence.",[D("assassinations/Vietnam violence","assassinat","vietnam","war","kennedy","king"),D("Congress pressure (Pastore)","pastore","congress","senat","government"),D("networks reduced violence","reduce","less","cut","deemphas","substitute","mod squad")],"Ch. 28 + Notes §5");
-  add(C,"The CBS rural purge (book) and relevance TV (notes): why did CBS change and what stayed the same?","CBS dropped aging rural series (Beverly Hillbillies, Green Acres) because advertisers wanted younger urban viewers, and Bob Wood and Fred Silverman replaced them with the Norman Lear era (All in the Family, M*A*S*H). What stayed the same was the motive: ratings and demographics, not politics.",[D("aging rural shows dropped","rural","hillbill","green acres","petticoat","purge"),D("Norman Lear / All in the Family era","lear","all in the family","mash","m*a*s*h"),D("demographics/ratings motive","demograph","young","urban","ratings","advertis","money")],"Ch. 36 + Notes §6");
+  add(C,"The CBS rural purge (book) and relevance TV (notes): why did CBS change and what stayed the same?","CBS dropped aging rural series (Beverly Hillbillies, Green Acres) because advertisers wanted younger urban viewers, and Bob Wood and Fred Silverman replaced them with the Norman Lear era (All in the Family, M*A*S*H). What stayed the same was the motive: ratings and demographics, not politics.",[D("aging rural shows dropped","rural","hillbill","green acres","petticoat","purge"),D("Norman Lear / All in the Family era","lear","all in the family","mash","m*a*s*h"),D("demographics/ratings motive","demograph","young","urban","ratings","advertis","money")],"Ch. 30 + Notes §6");
   add(C,"The book's “relevance” critique and your notes: did shows really engage politics, or just imitate it?","The book says many relevance shows imitated it (sanitized, no sides taken), while All in the Family and M*A*S*H did engage because they let characters argue and be flawed. So some engaged, but TV's commercial caution limited most of them.",[D("most only imitated","imitat","sanitiz","superficial","oversimpl","fake"),D("All in the Family / M*A*S*H did engage","all in the family","mash","m*a*s*h","lear","archie"),D("commercial caution as limit","commercial","caution","business","sponsor","safe","ratings")],"Ch. 30 + Notes §6");
   add(C,"The preface says TV is a business first. Name three events from your notes that show this.","Examples: sponsors firing blacklisted people to protect sales; rigged quiz shows to keep ratings; the CBS rural purge for demographics; relevance shows chasing young viewers; networks reacting to violence critics to avoid regulation. Each shows profit and audience shaping content.",[D("a blacklist/sponsor example","blacklist","sponsor","muir","red channels"),D("a quiz scandal / ratings example","quiz","rig","van doren","dotto","ratings"),D("a demographic / rural purge / relevance example","rural","purge","demograph","relevan","lear","young","violence")],"Preface + Notes");
 
@@ -8514,6 +8518,323 @@ function sgRegister(courseId, mod){
 {t:"Ch. 34 · 1974–75 “Affirmative Access” (p. 246)",main:"The fall of Saigon and the end of the Western.",f:["All three networks aired documentaries on the fall of Saigon (Apr. 29, 1975: CBS “Vietnam: A War That Is Finished,” NBC “7,382 Days in Vietnam”). Another World became the first hour-long soap. Norman Lear's Hot l Baltimore was his first major flop. Gunsmoke ended Sept. 1, 1975 after 20 years."],n:"Ties to notes: Vietnam end (section 5)."},
 {t:"Ch. 35 · 1975–76 “Freddie or Not?” (p. 253)",main:"Blacklist reckoning and the start of cable's rise.",f:["Fear on Trial (Oct. 2, 1975): CBS dramatized the John Henry Faulk blacklisting 20 years after firing him. HBO went national by satellite (Sept. 30, 1975); Showtime followed (July 1976); Good Morning America began; Harry Reasoner became sole ABC anchor; Robert Sarnoff was deposed at RCA (Nov. 1975)."],n:"Ties to notes: McCarthy-era legacy."}]}];
 
+  /* =====================================================================
+     DYNAMIC PRACTICE
+     ---------------------------------------------------------------------
+     The hand-written banks above cover what the study guide calls out.
+     This layer covers the rest of the book and, more to the point, builds
+     the questions the exam actually asks: ones that make you put two
+     things side by side. It does that by tagging every note and every
+     chapter with themes, then composing questions out of pairs that share
+     a theme, so a pairing is never random.
+
+     Five generated kinds, on top of the hand-written banks:
+       CH  one per chapter, so no part of the assigned reading is skipped
+       NB  a note (mostly screenings) against a chapter of the book
+       NN  two notes from DIFFERENT sections of the semester
+       BB  two chapters from different eras, as a development over time
+       TH  a theme, asked across the whole course
+     ===================================================================== */
+
+  const THEMES = {
+    spon:"Sponsors & advertisers",
+    reg:"Regulation & government",
+    news:"News & documentary",
+    pol:"Politics & presidents",
+    race:"Race & civil rights",
+    war:"War & the Cold War",
+    tech:"Technology & distribution",
+    biz:"Network business & ratings",
+    cens:"Censorship, blacklist & control",
+    gen:"Genre & program form",
+    cult:"Youth & popular culture",
+    aud:"Audience & national experience"
+  };
+
+  /* Themes are derived from the text rather than hand-tagged one by one,
+     so the tagging stays consistent across 119 notes and 35 chapters and
+     cannot drift as the data is edited. */
+  const TAGRX = [
+    ["spon", /sponsor|advertis|agenc(y|ies)|texaco|general foods|cigarette|payola|commercial|j\. walter|rubicam|sell the air|buy time/i],
+    ["reg",  /fcc|frc|federal (radio|communications)|radio act|congress|senat|hearing|justice department|regulat|license|licens|fin-syn|access rule|paramount case|public interest|antitrust|minow|pastore/i],
+    ["news", /news|documentar|murrow|cronkite|huntley|brinkley|see it now|cbs reports|anchor|correspond|edwards|reasoner|rather|harvest of shame|hunger in america|friendly/i],
+    ["pol",  /president|white house|nixon|kennedy|jfk|truman|eisenhower|roosevelt|agnew|campaign|debate|convention|election|johnson|watergate|senator|politic/i],
+    ["race", /black|negro|civil rights|integrat|segregat|king|mlk|watts|little rock|march on washington|beulah|mod squad|amos|goode|racis/i],
+    ["war",  /war|korea|vietnam|tet|saigon|cold war|mccarthy|communis|hcua|huac|army-mccarthy|red channels|blacklist|soviet|cuban|missile/i],
+    ["tech", /color|videotape|satellite|telstar|cable|hbo|uhf|vhf|transmi|camera|orthicon|iconoscope|electronic|mechanical|farnsworth|baird|zworykin|telegraph|telephone|wireless|marconi|recorder|vtr|broadcast technolog/i],
+    ["biz",  /ratings|profit|demograph|syndicat|rerun|affiliate|o&o|owned.and.operated|revenue|money|advertis|sold out|share|market|purge|network president|merger|sell|bought|dollar|\$/i],
+    ["cens", /blacklist|censor|banned|ban |red channels|huac|loyalty|fired|dropped|controversial|pressure|refus|cut |suppress|faulk|muir/i],
+    ["gen",  /sitcom|western|quiz|soap|variety|drama|anthology|crime|detective|action-adventure|game show|teleplay|format|genre|spectacular|movie|series|comedy|talk show/i],
+    ["cult", /youth|young|teen|rock|elvis|beatles|hip|satire|laugh-in|smothers|counterculture|generation|music|dance|bandstand|fashion/i],
+    ["aud",  /audience|viewer|national|shared|living room|mass|households|homes|together|grief|mourn|watched|habit|everyone|america watched|set sales/i]
+  ];
+  function tagsOf(text){
+    const t = String(text || "");
+    // Count how much evidence there is for each theme rather than taking
+    // the first stray word. One mention of "money" should not make a
+    // chapter about the business; two or three should.
+    const scored = TAGRX.map(x => {
+      const rx = new RegExp(x[1].source, "gi");
+      const m = t.match(rx);
+      return {tag:x[0], n:m ? m.length : 0};
+    }).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    if(!scored.length) return ["gen"];
+    const strong = scored.filter(x => x.n >= 2).map(x => x.tag);
+    // Keep the well-evidenced themes, at most four, and never let the
+    // catch-all crowd out a real one.
+    const out = (strong.length ? strong : scored.slice(0, 2).map(x => x.tag)).slice(0, 4);
+    return out.length ? out : ["gen"];
+  }
+  // "gen" matches almost any programme, so it is not evidence that two
+  // things belong together. Pairings ignore it when measuring overlap.
+  const SOFT = ["gen"];
+  const hardOverlap = (a, b) => a.filter(x => b.indexOf(x) > -1 && SOFT.indexOf(x) === -1);
+
+  /* Two or three gradeable points for every chapter of Watching TV that
+     the study guide covers, so "did I actually read this chapter" is a
+     question the practice can ask about all 35, not just the famous ones. */
+  const CK = {
+ 1:[D("new media start idealistic and end commercial","commercial","profit","money","business","uplift","sell"),D("Radio Act of 1927 / public airwaves, licensed","1927","radio act","public","licens","interest"),D("radio's people and structure built TV (NBC/CBS, sponsors, O&O)","nbc","cbs","sponsor","radio","network","paley","sarnoff")],
+ 2:[D("mechanical TV first, then electronic displaced it","mechanic","electronic","baird","farnsworth","zworykin","iconoscope"),D("the Depression killed mechanical TV / radio profits kept TV alive","depression","crash","1929","radio profit","funded","afford"),D("regulators would not allow commercial TV yet","frc","commercial","refus","not allow","experimental")],
+ 3:[D("Sarnoff and RCA launched electronic TV in the late 1930s","sarnoff","rca","1936","1939","launch","electronic"),D("1939 World's Fair / FDR the first president on TV","world's fair","worlds fair","1939","roosevelt","fdr","first president"),D("the war froze TV's growth","war","wwii","world war","froze","freeze","halt","stopped")],
+ 4:[D("radio still dominated; TV waited out the war","radio","dominat","waited","war","small"),D("Gillette Cavalcade of Sports, the first lasting commercial network series","gillette","cavalcade","sports","first","lasting"),D("the Blue network became ABC","blue","abc","renamed")],
+ 5:[D("Paley chairman and Stanton president at postwar CBS","paley","stanton","chairman","president"),D("CBS tried to beat NBC by being different","different","differentiat","beat nbc","sitcom","news","strateg"),D("sponsors and agencies controlled radio, so CBS produced more itself","sponsor","agenc","control","produce","own")],
+ 6:[D("TV entered Washington and daily life","washington","congress","truman","state of the union","daily","politic"),D("first regular soap and first nightly network news","soap","faraway hill","nightly","news from washington","kraft"),D("ABC and CBS cut back TV spending to survive","cut","save","money","paused","abc","expensive")],
+ 7:[D("sports remotes sold sets (first televised World Series, pooled)","world series","yankees","dodgers","pool","sports","sets"),D("syndication appeared (Fairbanks, Ziv)","syndicat","ziv","fairbanks","film"),D("the Paramount case split production from theaters","paramount","supreme court","studio","theater","separat")],
+ 8:[D("Berle and Texaco Star Theater made TV a mass habit","berle","texaco","86","rating","mass","habit"),D("rivals gave up his time slot","rival","slot","weak","against","tuesday"),D("the FCC froze new station licenses","fcc","froze","freeze","licens","new stations")],
+ 9:[D("TV overtook radio","overtook","passed","radio","declin","surpass"),D("TV became society's scapegoat (delinquency, decency, 'morons')","scapegoat","delinquen","moron","blame","decency","criticis"),D("the blacklist began (HUAC's ten unfriendlies)","blacklist","huac","unfriendl","ten","hollywood")],
+10:[D("Jean Muir dropped from The Aldrich Family after Red Channels","muir","aldrich","red channels"),D("guilt did not matter, only that she was controversial","guilt","controversial","accus","innocen","proof"),D("that reasoning became the blacklist model","model","pattern","precedent","others","spread","blacklist")],
+11:[D("network TV profits passed network radio's","profit","passed","radio","money","black"),D("prime time sold out, so experiments moved to fringe hours","sold out","prime","fringe","experiment","daytime","late"),D("soaps and convention coverage arrived (Cronkite 1952)","soap","search for tomorrow","guiding light","convention","cronkite")],
+12:[D("Murrow's Christmas in Korea showed ordinary soldiers","murrow","korea","christmas","soldier","ordinary"),D("news matured (You Are There, Victory at Sea, ABC news back)","you are there","victory at sea","news","documentar","abc"),D("TV's reach grew (TV Guide national, Game of the Week)","tv guide","national","reach","game of the week","grew")],
+13:[D("ABC merged with United Paramount: money but weak UHF affiliates","abc","paramount","merge","uhf","affiliate","weak"),D("Weaver became NBC president","weaver","nbc","president"),D("new formats and dayparts (Today, Home, color sets)","today","home","daypart","format","color","morning")],
+14:[D("spectaculars proved TV could be an event (Peter Pan, 21m homes)","spectacular","peter pan","event","21","million"),D("See It Now was demoted to a monthly special","see it now","demot","monthly","special","murrow"),D("government scrutiny of network station deals","justice","antitrust","investigat","westinghouse","government")],
+15:[D("color and Weaver's experiments (Wide Wide World, Matinee Theater)","color","weaver","wide wide world","matinee","experiment"),D("Hollywood and syndication arrived","hollywood","syndicat","highway patrol","film","series"),D("the road to reruns: shows built to repeat","rerun","repeat","road","profit","library")],
+16:[D("Kintner replaced Weaver and bought shows from outside producers","kintner","weaver","outside","producer","buy","hollywood"),D("government pressure shaped that choice","justice","pressure","government","antitrust","westinghouse","case"),D("videotape arrived; news teams formed (Huntley-Brinkley)","videotape","tape","huntley","brinkley","news")],
+17:[D("westerns and the quiz craze peaked","western","quiz","craze","oater","peak"),D("the big quizzes: $64,000 Question, Twenty-One, Dotto","64,000","64000","twenty-one","twenty one","dotto","van doren"),D("Warner Bros. gave ABC action-adventure; sponsors could still kill a rated show","warner","abc","action","adventure","sponsor","jimmy dean","indifferen")],
+18:[D("CBS pulled Dotto on Aug. 18, 1958 and the quiz scandal broke","dotto","1958","pulled","cancel","scandal"),D("network power was reshaped (Cowan, Kintner, See It Now killed)","cowan","kintner","president","see it now","power","control"),D("live anthology drama ended (Kraft)","kraft","live","antholog","drama","ended","playhouse")],
+19:[D("CBS Reports was launched to restore prestige","cbs reports","prestige","restore","documentar"),D("the payola scandal hit radio and TV personalities","payola","dick clark","alan freed","scandal","bribe"),D("network series copied syndication's safe, exotic style","syndicat","safe","exotic","copy","rerun","inoffensive")],
+20:[D("the Kennedy-Nixon debates, 75 million viewers","kennedy","nixon","debate","75","largest","audience"),D("Minow's 'vast wasteland' speech","minow","vast wasteland","wasteland","fcc"),D("Murrow's Harvest of Shame, then he left CBS","murrow","harvest of shame","left","usia","resign")],
+21:[D("John Glenn's orbit was TV's first big space spectacular","glenn","orbit","space","spectacular","1962"),D("Telstar made live transatlantic TV possible","telstar","satellite","transatlantic","live","global"),D("Cronkite replaced Douglas Edwards as CBS anchor","cronkite","edwards","anchor","cbs")],
+22:[D("CBS's rural comedies dominated the ratings","rural","comed","cbs","dominat","beverly","petticoat","ratings"),D("censorship: Dylan's John Birch song pulled from Ed Sullivan","dylan","birch","sullivan","banned","censor","pulled"),D("Mal Goode became the first Black network correspondent","goode","first black","correspond","abc","negro")],
+23:[D("the Kennedy assassination made TV the national information source","kennedy","assassinat","national","source","four days","coverage"),D("Oswald was shot live on NBC; TV had 'crossed a line'","oswald","live","shot","crossed","line","nbc"),D("the Beatles arrived on Ed Sullivan","beatles","sullivan","1964","february")],
+24:[D("the first made-for-TV movie","made-for-tv","made for tv","movie","see how they run","two-hour"),D("rock arrived on TV (Shindig, Hullabaloo)","shindig","hullabaloo","rock","music","young"),D("Murrow died; Sony sold the first home videotape recorder","murrow","died","death","sony","home","recorder","vtr")],
+25:[D("prime-time movies became a staple","movie","prime time","night at the movies","feature","film"),D("network news went to color","color","news","huntley","cronkite","switch"),D("Kintner was forced out of NBC","kintner","forced","out","ousted","nbc","upstairs")],
+26:[D("formula shows: 'same is the name of the game'","formula","same","copy","imitat","clone","mission"),D("the first Super Bowl, simulcast on CBS and NBC","super bowl","simulcast","cbs","nbc","1967"),D("Star Trek used science fiction to treat racism, war and free will","star trek","roddenberry","science fiction","sci-fi","racism","war","syndicat")],
+27:[D("Laugh-In and the Smothers Brothers proved demand for edgier shows","laugh-in","laugh in","smothers","edgy","satire","demand"),D("documentary pressure: Hunger in America","hunger in america","cbs reports","documentar","poverty"),D("the Public Broadcasting Act created public TV","public broadcasting","carnegie","johnson","pbs","corporation","public tv")],
+28:[D("politics moved inside entertainment (Nixon on Laugh-In)","nixon","laugh-in","laugh in","sock it to me","entertainment"),D("Mod Squad: 'one Black, one White, one blonde'","mod squad","black","blonde","linc","cast"),D("networks reacted to violence criticism (Pastore)","pastore","violence","congress","pressure","reduce","cut")],
+29:[D("Agnew attacked the networks as biased","agnew","attack","networks","bias","snobs","speech"),D("the chase for the youth market","youth","young","demograph","market","audience"),D("the Fin-Syn rules limited networks' syndication stake","fin-syn","finsyn","syndicat","fcc","rule","limit")],
+30:[D("the relevance wave sanitized issues and took no sides","relevan","sanitiz","sides","oversimpl","storefront","senator","psychiatrist"),D("the rural purge cleared CBS's country comedies","rural","purge","cbs","hillbill","green acres","drop"),D("Monday Night Football began; cigarette ads were banned","monday night football","arledge","cigarette","ban","football")],
+31:[D("the prime-time access rule opened a slot to local stations","access rule","prime time access","local","slot","fcc","game show"),D("the Lear era began at CBS","lear","all in the family","archie","sitcom","topical"),D("CBS management turned over (Taylor, Stanton)","taylor","stanton","president","cbs","management")],
+32:[D("Maude's abortion episode; some CBS affiliates refused it","maude","abortion","affiliate","refus","controvers"),D("M*A*S*H launched from Altman's film","mash","m*a*s*h","altman","film","launch"),D("HBO began: the start of cable","hbo","cable","1972","pay","began")],
+33:[D("a wave of crime shows (Kojak and nine others)","kojak","crime","cop","detective","savalas","ten"),D("prestige drama (The Autobiography of Miss Jane Pittman)","jane pittman","prestige","drama","special","autobiograph"),D("the Watergate era shaped the mood","watergate","nixon","hearing","scandal","politic")],
+34:[D("all three networks aired fall-of-Saigon documentaries","saigon","vietnam","documentar","fall","1975","war that is finished"),D("Gunsmoke ended: the Western was over","gunsmoke","western","ended","20 years","over"),D("Lear had his first major flop; the soap hour arrived","lear","hot l","flop","another world","hour","soap")],
+35:[D("Fear on Trial dramatized the Faulk blacklisting 20 years later","fear on trial","faulk","blacklist","dramatiz","20 years","reckon"),D("HBO went national by satellite; Showtime followed","hbo","satellite","national","showtime","cable"),D("anchor and executive turnover (Reasoner, Sarnoff deposed)","reasoner","anchor","sarnoff","deposed","good morning america","executive")]
+  };
+
+  /* A key with a hint: the hint is what the feedback tells you to say when
+     you miss that point, which is where "how could this be better" comes
+     from on a generated question. */
+  const DH = (label, hint, ...a) => ({label, hint, any:a});
+  const LINK = () => DH("the link itself",
+    "Name what actually ties them together (a shared pressure, a cause, a reversal), not just what each one is. Words like \u201Cboth\u201D, \u201Cwhereas\u201D or \u201Cwhat changed is\u201D are what turn two descriptions into an argument.",
+    "both","same","shared","in common","common","whereas","while","contrast","differ","changed","change","shift","moved from","led to","turned into","became","echo","mirror","repeat","reversal","connect","link","ties","tie them","by then","earlier","later","first the","unlike");
+
+  /* ---- flatten the book into one chapter list, tagged ---- */
+  const CHAPS = [];
+  REVIEW.forEach(e => e.items.forEach(it => {
+    const m = it.t.match(/Ch\. (\d+)/);
+    if(!m) return;
+    const n = parseInt(m[1], 10);
+    const body = it.t + " " + it.main + " " + (it.f || []).join(" ") + " " + (it.n || "");
+    CHAPS.push({
+      n, era:e.era,
+      title:it.t.replace(/^Ch\. \d+ · /, ""),
+      main:it.main, facts:it.f || [], tie:it.n || "",
+      tags:tagsOf(body),
+      ck:CK[n] || [D("the chapter's core development","chapter")]
+    });
+  }));
+
+  /* ---- tag the notes ---- */
+  const NTAG = NOTES.map((nn, i) => ({
+    i, sec:nn.sec, t:nn.t, c:nn.c, interp:nn.i, k:nn.k || [],
+    tags:tagsOf(nn.sec + " " + nn.t + " " + nn.c + " " + nn.i)
+  }));
+
+  const overlap = (a, b) => a.filter(x => b.indexOf(x) > -1);
+  /* Deterministic spread: the same pairings every session (so progress
+     means something), but offset by the source index so everything does
+     not converge on the same two or three hub chapters. */
+  function choose(cands, srcIdx, howMany, topFrac){
+    if(!cands.length) return [];
+    // Draw only from the best-matching slice, so spreading the picks never
+    // reaches down into the pairings that merely share one stray word.
+    const win = topFrac
+      ? cands.slice(0, Math.max(4, Math.ceil(cands.length * topFrac)))
+      : cands;
+    const out = [];
+    for(let j = 0; j < howMany && j < win.length; j++){
+      out.push(win[(srcIdx * 7 + j * 13) % win.length]);
+    }
+    return out.filter((x, j, arr) => arr.indexOf(x) === j);
+  }
+
+  const G = [];   // generated questions
+  const gid = () => 100000 + G.length;
+  const GCH = "Chapter check", GNB = "Notes to the book", GNN = "Note to note",
+        GBB = "Across the book", GTH = "Theme across the course", GNS = "Note in context";
+
+  /* What "around it" means for each part of the semester. Used to mark
+     whether an answer actually places a screening in its period rather
+     than describing it in a vacuum. */
+  const SECCTX = {
+    "1":["the early 1950s: the Cold War, McCarthyism and TV taking over from radio",
+         "cold war","mccarthy","blacklist","red channels","huac","1950","1951","1952","1953","1954","korea","radio","sponsor","communis"],
+    "2":["the late 1950s into 1963: the quiz scandal, the family sitcom, Kennedy and the assassination",
+         "quiz","scandal","van doren","dotto","1957","1958","1959","1960","1961","1962","1963","kennedy","nixon","debate","assassinat","family","suburb"],
+    "3":["the early-to-mid 1960s: the space race, satellites and the Beatles",
+         "space","glenn","moon","apollo","satellite","telstar","beatles","1962","1963","1964","1965","kovacs","live","global"],
+    "4":["the mid-1960s: civil rights on the news and escapism in prime time",
+         "civil rights","watts","integrat","march","king","1964","1965","1966","1967","escapis","rural","sitcom","black","stereotype"],
+    "5":["1967 and 1968: Vietnam, Tet and the credibility gap",
+         "vietnam","tet","cronkite","1967","1968","war","draft","protest","credibility","stalemate","assassinat"],
+    "6":["1970 to 1974: relevance TV, the rural purge, the Lear era and Watergate",
+         "relevan","lear","all in the family","archie","rural","purge","1970","1971","1972","1973","1974","watergate","demograph","mash","m*a*s*h"],
+    "T":["1968 itself: the year of Tet, the assassinations and Chicago",
+         "1968","tet","king","kennedy","chicago","convention","nixon","prague","olympic","assassinat","riot"]
+  };
+  const ctxFor = sec => SECCTX[/^\d/.test(sec) ? sec.slice(0, 1) : "T"] || SECCTX["T"];
+
+  /* --- CH: one per chapter, so every assigned chapter gets asked --- */
+  CHAPS.forEach(c => {
+    G.push({id:gid(), cat:GCH, gen:1, tags:c.tags, chap:c.n,
+      q:"Ch. " + c.n + ", " + c.title.replace(/ \(p\. \d+\)$/, "") +
+        ". What is the main development in this chapter, and name two specifics that show it?",
+      a:c.main + " Specifics: " + (c.facts[0] || "").slice(0, 300),
+      keys:c.ck, src:"Ch. " + c.n, pg:c.title});
+  });
+
+  /* --- NB: a note (usually a screening) against a chapter --- */
+  NTAG.forEach(nt => {
+    const rank = c => ({c, o:hardOverlap(nt.tags, c.tags).length,
+                        tie:(c.tie || "").indexOf(nt.sec.slice(0, 1)) > -1 ? 1 : 0});
+    let cands = CHAPS.map(rank).filter(x => x.o >= 2);
+    if(!cands.length) cands = CHAPS.map(rank).filter(x => x.o >= 1);
+    // A note too short to carry two themes still belongs to a week of the
+    // course, so fall back to the chapters that name its section.
+    if(!cands.length) cands = CHAPS.map(rank);
+    cands.sort((a, b) => (b.tie - a.tie) || (b.o - a.o) || (a.c.n - b.c.n));
+    choose(cands, nt.i, 2, 0.5).forEach(x => {
+      const c = x.c;
+      G.push({id:gid(), cat:GNB, gen:1, tags:hardOverlap(nt.tags, c.tags), chap:c.n, sec:nt.sec,
+        q:"In class you had “" + nt.t + "” (" + nt.c + "). Ch. " + c.n + " covers: " + c.main +
+          " Connect the two: what does the screening show that the chapter explains, or the other way round?",
+        a:"The note's point: " + nt.interp + " The chapter's point: " + c.main +
+          " A good answer names what each one shows and then the link between them.",
+        keys:[DH("the point of " + nt.t, nt.interp, ...nt.k),
+              Object.assign({}, c.ck[0]),
+              LINK()],
+        src:"Notes · " + nt.sec.split(".")[0] + " + Ch. " + c.n, pg:nt.t});
+    });
+  });
+
+  /* --- NN: two notes from DIFFERENT sections of the semester --- */
+  const seenNN = {};
+  NTAG.forEach(nt => {
+    const cands = NTAG
+      .filter(o => o.sec !== nt.sec && hardOverlap(nt.tags, o.tags).length >= 1)
+      .sort((a, b) => hardOverlap(nt.tags, b.tags).length - hardOverlap(nt.tags, a.tags).length || a.i - b.i);
+    choose(cands, nt.i, 2, 0.4).forEach(o => {
+      const key = Math.min(nt.i, o.i) + "-" + Math.max(nt.i, o.i);
+      if(seenNN[key]) return;
+      seenNN[key] = 1;
+      G.push({id:gid(), cat:GNN, gen:1, tags:hardOverlap(nt.tags, o.tags), sec:nt.sec,
+        q:"Two things from different parts of the semester: “" + nt.t + "” (" + nt.sec.replace(/^\d+\. /, "") +
+          ") and “" + o.t + "” (" + o.sec.replace(/^\d+\. /, "") +
+          "). What do they have in common, and what changed between them?",
+        a:"First: " + nt.interp + " Second: " + o.interp +
+          " The strongest answers say what stayed the same and what moved.",
+        keys:[DH("the point of " + nt.t, nt.interp, ...nt.k),
+              DH("the point of " + o.t, o.interp, ...o.k),
+              LINK()],
+        src:"Notes · two sections", pg:nt.t + " + " + o.t});
+    });
+  });
+
+  /* --- BB: two chapters from different eras, as a development --- */
+  const seenBB = {};
+  CHAPS.forEach(c => {
+    const cands = CHAPS
+      .filter(o => o.era !== c.era && hardOverlap(c.tags, o.tags).length >= 2)
+      .sort((a, b) => hardOverlap(c.tags, b.tags).length - hardOverlap(c.tags, a.tags).length || a.n - b.n);
+    choose(cands, c.n, 1).forEach(o => {
+      const lo = c.n < o.n ? c : o, hi = c.n < o.n ? o : c;
+      const key = lo.n + "-" + hi.n;
+      if(seenBB[key]) return;
+      seenBB[key] = 1;
+      G.push({id:gid(), cat:GBB, gen:1, tags:hardOverlap(c.tags, o.tags), chap:lo.n,
+        q:"Trace one line through the book: Ch. " + lo.n + " (" + lo.main + ") and Ch. " + hi.n +
+          " (" + hi.main + "). What develops from the first to the second, and what drives the change?",
+        a:"Ch. " + lo.n + ": " + lo.main + " Ch. " + hi.n + ": " + hi.main +
+          " Name the pressure (money, regulation, audience, technology) that moves the story between them.",
+        keys:[Object.assign({}, lo.ck[0]), Object.assign({}, hi.ck[0]), LINK()],
+        src:"Ch. " + lo.n + " + Ch. " + hi.n, pg:"Across eras"});
+    });
+  });
+
+  /* --- NS: put one note in its context and say why it matters ---------
+     The exam asks this directly, so it gets its own kind rather than being
+     folded into the interpret-each bank: what it is, when it sits, and
+     what it changed. */
+  NTAG.forEach(nt => {
+    const ctx = ctxFor(nt.sec);
+    G.push({id:gid(), cat:GNS, gen:1, tags:nt.tags, sec:nt.sec,
+      q:"Put \u201C" + nt.t + "\u201D in context. What was going on around it, and why does it matter?",
+      a:"What it is: " + nt.c + " Why it matters: " + nt.interp +
+        " Context: it belongs to " + ctx[0] + ".",
+      keys:[DH("what it is, and the point of it", nt.interp, ...nt.k),
+            DH("the period it sits in",
+               "Place it: " + ctx[0] + ". A year or the surrounding events is enough.",
+               ...ctx.slice(1)),
+            DH("why it matters",
+               "Say what it changed or what it shows about television, not just what it was.",
+               // No bare "show": every description of a clip contains it.
+               "because","it matters","matter","significan","meant that","led to","the first","changed","proved","marked the","turning point","which is why","as a result","made it")],
+      src:"Notes \u00B7 " + nt.sec, pg:nt.t});
+  });
+
+  /* --- TH: one per theme, asked across the whole course --- */
+  const THQ = {
+    spon:["Sponsors and advertisers decided what got made and who got fired.","sponsor","advertis","agenc","texaco","general foods","payola","cigarette"],
+    reg:["Government shaped TV without ever directly censoring it.","fcc","radio act","congress","licens","minow","pastore","fin-syn","access rule","hearing"],
+    news:["TV news grew from a relay of facts into a force of its own.","murrow","cronkite","see it now","documentar","harvest","hunger","anchor"],
+    pol:["Politicians learned to use TV, and TV learned to cover them.","kennedy","nixon","debate","convention","agnew","laugh","truman","eisenhower"],
+    race:["Who appeared on TV, and how, changed with the civil-rights movement.","beulah","mod squad","goode","little rock","march","king","black"],
+    war:["War and the Cold War ran through TV's whole first thirty years.","korea","vietnam","mccarthy","blacklist","tet","saigon","cold war","red channels"],
+    tech:["Each new piece of hardware changed what TV could be.","color","videotape","satellite","telstar","cable","hbo","uhf","camera","electronic"],
+    biz:["TV is a business first, and the business explains the programming.","ratings","demograph","profit","syndicat","rerun","purge","sponsor","money","advertis"],
+    cens:["Control of content moved between sponsors, networks and government.","blacklist","muir","faulk","red channels","censor","banned","dylan","smothers","maude"],
+    gen:["Genres rose and collapsed as the business around them changed.","western","quiz","sitcom","variety","soap","crime","antholog","relevan"],
+    cult:["TV fought with, and then chased, youth culture.","elvis","beatles","rock","laugh","smothers","young","demograph","shindig"],
+    aud:["TV turned scattered viewers into a single national audience.","berle","kennedy","assassinat","super bowl","moon","glenn","beatles","shared","national"]
+  };
+  Object.keys(THQ).forEach(tg => {
+    const spec = THQ[tg];
+    // Split the example terms so naming ONE moment cannot satisfy both
+    // "first moment" and "second moment" keys.
+    const terms = spec.slice(1);
+    const cut = Math.ceil(terms.length / 2);
+    const half1 = terms.slice(0, cut), half2 = terms.slice(cut);
+    G.push({id:gid(), cat:GTH, gen:1, tags:[tg],
+      q:THEMES[tg] + ". " + spec[0] +
+        " Name three moments from the book and your notes that show this, and explain what ties them together.",
+      a:"Any three well-chosen moments work. What earns the marks is the tie: say what pressure or change runs through all three rather than listing them.",
+      keys:[DH("first specific moment", "Name an actual event, show or person, not a general trend.", ...half1),
+            DH("a second, from a different year or section", "Pick one from a different part of the course so the span is visible.", ...half2),
+            LINK()],
+      src:"Whole course", pg:THEMES[tg]});
+  });
+
   /* ---- state ----------------------------------------------------------
      hist maps question id -> {s: score 0..1, t: timestamp, self/peek flags}.
      It lives in the tracker's own storage rather than raw localStorage so
@@ -8532,11 +8853,6 @@ function sgRegister(courseId, mod){
   }
 
   const norm = t => (" " + String(t).toLowerCase().replace(/[^a-z0-9& ]+/g, "") + " ").replace(/\s+/g, " ");
-  function grade(q, txt){
-    const n = norm(txt);
-    const res = q.keys.map(k => ({label:k.label, ok:k.any.some(a => n.includes(norm(a).trim()))}));
-    return {res, pct: res.filter(r => r.ok).length / res.length};
-  }
   function inScope(){
     let l = S.cat ? Q.filter(q => q.cat === S.cat) : Q.filter(q => DEFAULT_CATS.indexOf(q.cat) > -1);
     if(S.cat === "__missed") l = Q.filter(q => S.hist[q.id] && S.hist[q.id].s < 1);
@@ -8557,149 +8873,543 @@ function sgRegister(courseId, mod){
         }</details>`).join("");
   }
 
-  /* ---- tab 2: practice ------------------------------------------------ */
+
+  /* =====================================================================
+     GRADING
+     ---------------------------------------------------------------------
+     Short answer cannot be marked right or wrong, so every answer gets a
+     score between 0 and 1 and, more usefully, a reason. Each key point is
+     hit, half-hit (you used a word from the same family but did not land
+     it) or missed, and every missed point carries the sentence you should
+     have written, which is what the feedback turns into advice.
+     ===================================================================== */
+
+  const ALLQ = Q.concat(G);
+  const BYID = {}; ALLQ.forEach(q => BYID[q.id] = q);
+
+  function gradeKey(key, n, words){
+    const alts = key.any.map(a => norm(a).trim()).filter(Boolean);
+    if(alts.some(a => n.indexOf(a) > -1)) return 1;
+    // Half credit: a word of yours shares a five-letter stem with an
+    // alternate. Catches "sponsorship" for "sponsor", "regulated" for
+    // "regulation", and the usual near-misses of recall under time.
+    const near = alts.some(a => {
+      if(a.length < 5) return false;
+      const stem = a.slice(0, 5);
+      return words.some(w => w.length >= 5 && w.slice(0, 5) === stem);
+    });
+    return near ? 0.5 : 0;
+  }
+
+  const CONNECT_RX = /connect|in common|ties|tie them|link|trace|develop|what changed|the other way round|together/i;
+
+  /* Proper nouns are how you tell an answer to THIS question from a
+     confidently written answer to a different one. Keyword matching alone
+     cannot: "sponsors" appears in half the course. */
+  const STOPCAP = {"The":1,"This":1,"That":1,"These":1,"Those":1,"It":1,"In":1,"On":1,"At":1,"But":1,"And":1,"Both":1,"What":1,"When":1,"Why":1,"After":1,"Before":1,"By":1,"For":1,"First":1,"Second":1,"Then":1,"They":1,"He":1,"She":1,"His":1,"Her":1,"TV":1,"Television":1};
+  function propers(t){
+    const out = {};
+    (String(t).match(/\b[A-Z][A-Za-z'&]{1,}\b/g) || []).forEach(w => {
+      if(!STOPCAP[w] && w.length > 2) out[w.toLowerCase()] = 1;
+    });
+    return out;
+  }
+
+  function grade(q, txt){
+    const n = norm(txt);
+    const words = n.trim().split(" ").filter(w => w.length > 2);
+    const res = q.keys.map(k => {
+      const v = gradeKey(k, n, words);
+      return {label:k.label, hint:k.hint || "", v, ok:v === 1, near:v === 0.5};
+    });
+    let pct = res.reduce((a, r) => a + r.v, 0) / (res.length || 1);
+
+    const wc = words.length;
+    const isConnect = CONNECT_RX.test(q.q) || q.keys.some(k => k.label === "the link itself");
+    const linkRes = res.filter(r => r.label === "the link itself")[0];
+    const flags = [];
+    // An answer too short to contain reasoning is capped, even if the
+    // keywords happen to be in it: on this exam the reasoning is the mark.
+    if(wc < 10){ flags.push("short"); pct = Math.min(pct, 0.42); }
+    else if(wc < 20 && isConnect){ flags.push("thin"); pct = Math.min(pct, 0.8); }
+    if(isConnect && linkRes && !linkRes.ok) flags.push("nolink");
+    // Specificity: a year, a network, or two capitalised words in a row.
+    const specific = /(^|\s)(19\d\d\w?|cbs|nbc|abc|fcc|rca|huac|pbs|hbo|fifties|sixties|seventies)(\s|$)/.test(n)
+      || /[A-Z][a-z]+ [A-Z][a-z]+/.test(String(txt));
+    if(!specific && pct > 0.3){ flags.push("vague"); pct = Math.min(pct, 0.85); }
+    // Named different things than the question and model answer did: this
+    // is usually a good answer to the wrong question, and keyword hits on
+    // generic words like "sponsors" should not carry it.
+    const want = Object.assign(propers(q.q), propers(q.a));
+    const got = propers(txt);
+    const wantN = Object.keys(want).length, gotN = Object.keys(got).length;
+    if(wantN >= 2 && gotN >= 2 && !Object.keys(got).some(w => want[w])){
+      flags.push("offtopic");
+      pct = Math.min(pct, 0.3);
+    }
+    return {res, pct, wc, flags, isConnect};
+  }
+
+  function band(p){
+    if(p >= 0.88) return {i:5, t:"Essentially complete."};
+    if(p >= 0.68) return {i:4, t:"Most of the way there."};
+    if(p >= 0.44) return {i:3, t:"Halfway: you have the topic, not yet the argument."};
+    if(p >= 0.18) return {i:2, t:"Circling it."};
+    return {i:1, t:"This one did not land."};
+  }
+
+  /* The advice line. It reads the flags first, because "you wrote three
+     words" is more useful to hear than "you missed point two". */
+  function advice(q, g){
+    const out = [];
+    if(g.flags.indexOf("short") > -1)
+      out.push("That is " + g.wc + " words. On this exam the reasoning is the mark, so write the because, not just the what.");
+    if(g.flags.indexOf("nolink") > -1)
+      out.push("You named the pieces but not the connection. The question is asking what ties them, which is the part worth the most.");
+    else if(g.flags.indexOf("thin") > -1)
+      out.push("The link is there but compressed. One more sentence saying why it holds would carry it.");
+    if(g.flags.indexOf("offtopic") > -1)
+      out.push("Every name in this answer is a different name from the ones the question is about. Check you are answering the question that was asked, not the one next to it.");
+    if(g.flags.indexOf("vague") > -1)
+      out.push("Nothing in this is datable. Put in a year, a network or a name so it reads as knowledge rather than impression.");
+    g.res.filter(r => !r.ok).forEach(r => {
+      if(r.hint) out.push((r.near ? "Nearly had " : "Missing ") + "“" + r.label + "”: " + r.hint);
+      else out.push((r.near ? "Nearly had " : "Missing ") + "“" + r.label + "” — say something concrete about that.");
+    });
+    if(!out.length) out.push("Nothing to add. Every point is in there and it reads like an exam answer.");
+    return out;
+  }
+
+  function fbHtml(q, g){
+    const b = band(g.pct);
+    const pills = g.res.map(r =>
+      '<span class="qz-pill ' + (r.ok ? "y" : (r.near ? "p" : "n")) + '">' +
+      (r.ok ? "✓ " : (r.near ? "~ " : "× ")) + escHtml(r.label) + '</span>').join("");
+    return '<div class="qz-ckpt" style="margin:14px 0 2px">'
+      + '<div class="qz-ckh"><span>How close you were</span><span>' + Math.round(g.pct * 100) + '% · ' + g.wc + ' words</span></div>'
+      + '<p class="qz-verdict v' + (b.i >= 4 ? 4 : (b.i === 3 ? 3 : (b.i === 2 ? 2 : 1))) + '">' + b.t + '</p>'
+      + '<div style="margin:10px 0 4px">' + pills + '</div>'
+      + '<p class="qz-line"><b>To make this better</b></p>'
+      + '<ul class="qz-adv">' + advice(q, g).map(x => '<li>' + escHtml(x) + '</li>').join("") + '</ul>'
+      + '<details class="qz-fold" style="margin:10px 0 0"><summary>Model answer</summary><div class="qz-model">'
+      + escHtml(q.a) + '</div><div class="qz-note" style="margin:0 0 12px">Source: ' + escHtml(q.src || "") + '</div></details>'
+      + '</div>';
+  }
+
+  /* =====================================================================
+     ADAPTIVE PRACTICE
+     Same engine shape as the ACC 201 quiz: unlimited, coverage first, then
+     weighted toward what is weak. Scores are continuous here rather than
+     right/wrong, so "weak" means a low average rather than a miss.
+     ===================================================================== */
+  const RKEY = STORAGE_PREFIX + "quiz-trf340-adaptive";
+  const NUDGE_EVERY = 10, COOLDOWN = 15;
+  const KIND_D = {};
+  KIND_D[GCH] = 1; KIND_D[GNB] = 2; KIND_D[GNN] = 3; KIND_D[GBB] = 3; KIND_D[GTH] = 3; KIND_D[GNS] = 2;
+  KIND_D[A] = 1; KIND_D[NT] = 1; KIND_D["Notes: each one"] = 1;
+  KIND_D[B] = 2; KIND_D[XB] = 2; KIND_D[XS] = 2;
+  KIND_D[C] = 3; KIND_D[Dd] = 3; KIND_D[XN] = 3; KIND_D[XE] = 1;
+  const dOf = q => KIND_D[q.cat] || 2;
+  const tagsFor = q => q.tags && q.tags.length ? q.tags : tagsOf(q.q + " " + q.a + " " + (q.src || ""));
+  ALLQ.forEach(q => { q.tags = tagsFor(q); });
+
+  const SECS = [];
+  NOTES.forEach(n => { if(SECS.indexOf(n.sec) === -1) SECS.push(n.sec); });
+
+  function blankR(){ return {tags:{}, kinds:{}, qs:{}, chaps:{}, secs:{}, answered:0, sum:0, sessions:0}; }
+  let R = blankR(), P = null, tick = null;
+  function loadR(){
+    return window.storage.get(RKEY, false)
+      .then(res => { if(res) R = Object.assign(blankR(), JSON.parse(res.value)); })
+      .catch(() => {});
+  }
+  function saveR(){
+    try{ window.storage.set(RKEY, JSON.stringify(R), false); }
+    catch(e){ console.warn("TRF 340 practice record not saved.", e); }
+  }
+  const avgOf = t => (t && t.n) ? t.sum / t.n : null;
+  function bar(p){ return p === null ? "" : (p >= 0.75 ? "" : (p >= 0.55 ? "mid" : "weak")); }
+  function cellCls(p){ return p === null ? "" : (p >= 0.75 ? "good" : (p >= 0.55 ? "mid" : "bad")); }
+  function pctT(p){ return p === null ? "&mdash;" : Math.round(p * 100) + "%"; }
+
+  function fmtT(ms){
+    const tot = Math.max(0, Math.round(ms / 1000));
+    const h = Math.floor(tot / 3600), m = Math.floor(tot / 60) % 60, s2 = tot % 60;
+    const pad = v => (v < 10 ? "0" : "") + v;
+    return h ? h + ":" + pad(m) + ":" + pad(s2) : m + ":" + pad(s2);
+  }
+  const elapsed = () => (P && P.t0) ? Date.now() - P.t0 : 0;
+  function stopClock(){ if(tick){ clearInterval(tick); tick = null; } }
+  function startClock(root){
+    stopClock();
+    tick = setInterval(() => {
+      const el = root.querySelector("#tpClock");
+      const ov = root.closest ? root.closest(".sg-overlay") : null;
+      if(!el || !root.ownerDocument || !root.ownerDocument.body.contains(root)
+         || (ov && !ov.classList.contains("open"))){ stopClock(); return; }
+      el.textContent = fmtT(elapsed());
+    }, 1000);
+  }
+
+  const EXAM_ISO = "2026-12-15T15:00:00";
+  function daysToExam(){
+    const t = new Date(EXAM_ISO).getTime();
+    if(isNaN(t)) return null;
+    return Math.ceil((t - Date.now()) / 86400000);
+  }
+
+  /* ---- coverage: the thing a cumulative short-answer exam punishes ---- */
+  function coverage(){
+    const chapsSeen = CHAPS.filter(c => R.chaps[c.n]).length;
+    const secsSeen = SECS.filter(s => R.secs[s]).length;
+    const kindsAll = [GCH, GNS, GNB, GNN, GBB, GTH];
+    const kindsSeen = kindsAll.filter(k => R.kinds[k] && R.kinds[k].n >= 3).length;
+    return {chapsSeen, chapsAll:CHAPS.length, secsSeen, secsAll:SECS.length,
+            kindsSeen, kindsAll:kindsAll.length,
+            pct:(chapsSeen / CHAPS.length * 0.6) + (secsSeen / SECS.length * 0.25) + (kindsSeen / kindsAll.length * 0.15)};
+  }
+
+  function readiness(){
+    const allN = R.answered || 0;
+    const score = allN ? R.sum / allN : null;
+    const cov = coverage();
+    // Both halves matter: a good average on a third of the book is not
+    // readiness for a cumulative exam, and neither is broad but shallow.
+    const blend = score === null ? 0 : (0.7 * score + 0.3 * cov.pct);
+    const weak = Object.keys(THEMES).filter(k => {
+      const t = R.tags[k]; return t && t.n >= 3 && avgOf(t) < 0.55;
+    });
+    const untouched = Object.keys(THEMES).filter(k => !R.tags[k] || R.tags[k].n < 3);
+    let level, line, early = false;
+    if(allN < 8){ level = 0; line = "Too early to call."; }
+    else if(allN < 25){
+      early = true; level = blend >= 0.7 ? 3 : (blend >= 0.5 ? 2 : 1);
+      line = blend >= 0.7 ? "Early read: the answers are landing."
+           : (blend >= 0.5 ? "Early read: patchy." : "Early read: not landing yet.");
+    }
+    else if(blend >= 0.78 && cov.chapsSeen >= CHAPS.length * 0.8){ level = 4; line = "You are in good shape for this final."; }
+    else if(blend >= 0.66){
+      level = 3;
+      line = cov.chapsSeen < CHAPS.length * 0.6
+        ? "Strong where you have practiced, but most of the book is untouched."
+        : "Close. The answers are there, they just need tightening.";
+    }
+    else if(blend >= 0.5){ level = 2; line = "Getting there, not there yet."; }
+    else { level = 1; line = "This needs real work before the final."; }
+    return {score, blend, cov, level, line, early, allN, weak, untouched};
+  }
+
+  /* ---- the draw -------------------------------------------------------
+     Coverage first, then weakness. Identical in spirit to the ACC engine:
+     nothing repeats until everything in scope has come up once, a theme
+     that has filled three of the last five is damped, and each weak answer
+     earns exactly one scheduled re-ask per sitting. */
+  function scopeQs(){
+    if(!P.only) return ALLQ;
+    if(P.only === "__gen") return ALLQ.filter(q => q.gen);
+    if(P.only === "__written") return ALLQ.filter(q => !q.gen);
+    if(P.only === "__weak"){
+      const w = readiness().weak;
+      const l = ALLQ.filter(q => q.tags.some(t => w.indexOf(t) > -1));
+      return l.length ? l : ALLQ;
+    }
+    return ALLQ.filter(q => q.cat === P.only);
+  }
+
+  function pick(){
+    const due = P.queue.findIndex(x => x.due <= P.n);
+    if(due > -1) return P.queue.splice(due, 1)[0].q;
+    const all = scopeQs();
+    let pool = all.filter(q => !P.seen[q.id]);
+    if(!pool.length){
+      pool = all.filter(q => P.recent.indexOf(q.id) === -1);
+      if(!pool.length) pool = all;
+    }
+    const hot = {};
+    P.recentT.forEach(t => hot[t] = (hot[t] || 0) + 1);
+    const scored = pool.map(q => {
+      let w = 1;
+      // lifetime theme weakness dominates
+      const tv = q.tags.map(t => avgOf(R.tags[t])).filter(x => x !== null);
+      if(tv.length){ w += 4 * (1 - (tv.reduce((a, b) => a + b, 0) / tv.length)); }
+      else w += 1.6;
+      const kv = avgOf(R.kinds[q.cat]);
+      if(kv !== null) w += 2 * (1 - kv); else w += 1;
+      const h = R.qs[q.id];
+      if(!h) w *= 1.6;
+      else if(avgOf(h) < 0.5) w *= 2.2;
+      else if(h.n >= 2 && avgOf(h) >= 0.85) w *= 0.3;
+      if(P.seen[q.id]) w *= 0.45 / P.seen[q.id];
+      if(q.tags.some(t => (hot[t] || 0) >= 3)) w *= 0.25;
+      w *= 1 / (1 + Math.abs(dOf(q) - P.band));
+      return {q, w};
+    });
+    const total = scored.reduce((a, x) => a + x.w, 0);
+    let r = Math.random() * total;
+    for(const x of scored){ r -= x.w; if(r <= 0) return x.q; }
+    return scored[scored.length - 1].q;
+  }
+
+  /* ---- views ---------------------------------------------------------- */
+  function tpTop(){
+    const avg = P.n ? P.sum / P.n : 0;
+    const cls = P.n < 2 ? "" : cellCls(avg);
+    const toCk = NUDGE_EVERY - (P.n % NUDGE_EVERY);
+    return '<span class="qz-chip"><b>' + P.n + '</b>&nbsp;answered</span>'
+      + '<span class="qz-chip ' + cls + '"><i class="qz-dot"></i><b>' + (P.n ? Math.round(avg * 100) + "%" : "&mdash;") + '</b>&nbsp;avg</span>'
+      + '<span class="qz-chip clock"><i class="qz-dot"></i><b id="tpClock">' + fmtT(elapsed()) + '</b></span>'
+      + '<span class="qz-bar"><i class="' + cls + '" style="width:' + Math.round(avg * 100) + '%"></i></span>'
+      + '<span class="qz-chip">checkpoint in&nbsp;<b>' + toCk + '</b></span>';
+  }
+
   function vPractice(root){
-    if(!S.loaded){
-      root.innerHTML = '<p class="sg-meta">Loading your progress...</p>';
-      loadHist().then(() => vPractice(root));
-      return;
-    }
-    const chipRow = `<div class="sg-tabs" style="padding:0 0 10px;border:none">
-        <button type="button" class="sg-tab${!S.cat ? " on" : ""}" data-c="">Exam style (${Q.filter(q => DEFAULT_CATS.indexOf(q.cat) > -1).length})</button>
-        ${CATS.map(c => `<button type="button" class="sg-tab${S.cat === c ? " on" : ""}" data-c="${escHtml(c)}">${escHtml(c)} (${Q.filter(q => q.cat === c).length})</button>`).join("")}
-        <button type="button" class="sg-tab${S.cat === "__missed" ? " on" : ""}" data-c="__missed">Review missed</button>
-      </div>`
-      + ((S.cat === XE || S.cat === NT) ? `<div class="sg-tabs" style="padding:0 0 10px;border:none">
-        <button type="button" class="sg-tab${!S.sec ? " on" : ""}" data-s="">All notes</button>
-        ${[...new Set(Q.filter(q => q.cat === S.cat).map(q => q.sec))].map(x =>
-          `<button type="button" class="sg-tab${S.sec === x ? " on" : ""}" data-s="${escHtml(x)}">${escHtml(x.split(":")[0].replace(/^(\d)\./, "§$1"))}</button>`).join("")}
-      </div>` : "");
+    stopClock();
+    root.innerHTML = '<p class="sg-meta">Loading your practice record...</p>';
+    loadR().then(() => home(root));
+  }
 
-    const list = inScope();
-    if(!list.length){
-      root.innerHTML = chipRow + '<div class="qz-card">Nothing here yet. Answer some questions first.</div>';
-      bindChips(root); return;
-    }
-    if(S.idx >= list.length) S.idx = 0;
-    const q = list[S.idx], h = S.hist[q.id];
-    root.innerHTML = chipRow
-      + `<p class="sg-meta">Modeled on your midterm: take-home, 5 points each, written answers. Book questions come from <i>Watching TV</i> (no page numbers needed on the final); screening questions are about what we watched and discussed in class.</p>
-      <div class="qz-card">
-        <div class="qz-tag"><span>${escHtml(q.cat)} &middot; ${S.idx + 1} of ${list.length}</span><span>${escHtml(q.src || "")}</span></div>
-        <div class="qz-bar" style="display:block;margin:9px 0"><i style="width:${(S.idx + 1) / list.length * 100}%"></i></div>
-        <div class="qz-q">${escHtml(q.q)}</div>
-        <textarea class="qz-ta" id="trfAns" placeholder="Type your answer..."></textarea>
-        <div class="qz-row">
-          <button type="button" class="sg-btn" id="trfChk">Check my answer</button>
-          <button type="button" class="sg-btn" id="trfShow">Just show the answer</button>
-          <button type="button" class="sg-btn" id="trfPrev">Back</button>
-          <button type="button" class="sg-btn" id="trfNext">Next</button>
-        </div>
-        <div id="trfFb"></div>
-      </div>`;
-    bindChips(root);
-    const ta = root.querySelector("#trfAns");
-    root.querySelector("#trfChk").onclick = () => {
-      const t = ta.value;
-      if(t.trim().length < 2){
-        root.querySelector("#trfFb").innerHTML = '<div class="qz-exp no">Type an answer first, even a guess.</div>';
-        return;
-      }
-      fb(root, q, grade(q, t), t);
+  function home(root){
+    stopClock();
+    const Rd = readiness();
+    const rows = Object.keys(THEMES).map(k => {
+      const p = avgOf(R.tags[k]);
+      return '<div class="qz-stat"><span class="qz-name">' + escHtml(THEMES[k]) + '</span>'
+        + '<span class="qz-mini"><i class="' + bar(p) + '" style="width:' + (p === null ? 0 : Math.round(p * 100)) + '%"></i></span>'
+        + '<span class="qz-pct">' + (p === null ? "not tried" : Math.round(p * 100) + "%") + '</span></div>';
+    }).join("");
+    const cov = Rd.cov;
+    root.innerHTML =
+      '<p class="sg-meta">' + ALLQ.length + ' short-answer questions: ' + Q.length + ' written against the study guide and '
+      + G.length + ' built from pairs of things that share a theme, so the connecting questions are never the same two items twice. No limit, stop whenever.</p>'
+      + '<div class="sg-box"><b>Everything here is short answer and everything is marked for reasoning.</b> You get a closeness score, which points you did and did not make, and the sentence you should have written for each one you missed. The engine serves what you have not covered first, then leans on the themes you score lowest on.</div>'
+      + (R.answered >= 8 ? ckptBox(Rd, null, true) : "")
+      + '<div class="qz-card"><div class="qz-tag"><span>Coverage</span><span>'
+      + (R.answered ? R.answered + ' answered all-time &middot; ' + Math.round((R.sum / R.answered) * 100) + '% average' : 'nothing answered yet')
+      + '</span></div><div class="qz-grid" style="margin-top:12px">'
+      + '<div class="qz-cell ' + (cov.chapsSeen >= cov.chapsAll * 0.8 ? "good" : (cov.chapsSeen >= cov.chapsAll * 0.4 ? "mid" : "bad")) + '"><span class="k">Chapters touched</span><span class="v">' + cov.chapsSeen + '<small>/' + cov.chapsAll + '</small></span></div>'
+      + '<div class="qz-cell ' + (cov.secsSeen >= cov.secsAll * 0.8 ? "good" : (cov.secsSeen >= cov.secsAll * 0.4 ? "mid" : "bad")) + '"><span class="k">Note sections</span><span class="v">' + cov.secsSeen + '<small>/' + cov.secsAll + '</small></span></div>'
+      + '<div class="qz-cell ' + (cov.kindsSeen >= 4 ? "good" : (cov.kindsSeen >= 2 ? "mid" : "bad")) + '"><span class="k">Question kinds</span><span class="v">' + cov.kindsSeen + '<small>/' + cov.kindsAll + '</small></span></div>'
+      + '<div class="qz-cell"><span class="k">Distinct seen</span><span class="v">' + Object.keys(R.qs).length + '<small>/' + ALLQ.length + '</small></span></div>'
+      + '</div></div>'
+      + '<h5>How you score by theme</h5>' + rows
+      + '<div class="qz-row"><button type="button" class="sg-btn pri" id="tpStart">Start practicing</button>'
+      + (Rd.weak.length ? '<button type="button" class="sg-btn" id="tpWeak">Weak themes only</button>' : '')
+      + '<button type="button" class="sg-btn" id="tpPick">Pick a question type</button>'
+      + (R.answered ? '<button type="button" class="sg-btn" id="tpReset">Reset my record</button>' : '')
+      + '</div>'
+      + '<div id="tpPicker"></div>'
+      + '<p class="sg-note" style="margin-top:14px">Saved with the rest of the tracker, so it follows you between the laptop and your phone.</p>';
+    root.querySelector("#tpStart").onclick = () => start(root, null);
+    const w = root.querySelector("#tpWeak"); if(w) w.onclick = () => start(root, "__weak");
+    const rs = root.querySelector("#tpReset");
+    if(rs) rs.onclick = () => { R = blankR(); saveR(); home(root); };
+    root.querySelector("#tpPick").onclick = () => {
+      const kinds = [["__gen","Generated connections (" + G.length + ")"],["__written","Written for the study guide (" + Q.length + ")"],
+                     [GCH,"Chapter check"],[GNS,"Note in context"],[GNB,"Notes to the book"],[GNN,"Note to note"],[GBB,"Across the book"],[GTH,"Theme across the course"],
+                     [A,A],[B,B],[C,C],[Dd,Dd],[NT,NT],[XB,XB],[XS,XS],[XN,XN],[XE,XE]];
+      root.querySelector("#tpPicker").innerHTML =
+        '<div class="qz-card"><div class="qz-tag"><span>Practice one kind only</span></div><div class="sg-tabs" style="padding:12px 0 0;border:none;background:none">'
+        + kinds.map(k => '<button type="button" class="sg-tab" data-k="' + escHtml(k[0]) + '">' + escHtml(k[1]) + '</button>').join("")
+        + '</div></div>';
+      root.querySelectorAll("#tpPicker .sg-tab").forEach(b => {
+        b.onclick = () => start(root, b.dataset.k);
+      });
     };
-    root.querySelector("#trfShow").onclick = () => fb(root, q, null, "");
-    root.querySelector("#trfPrev").onclick = () => { S.idx = (S.idx - 1 + list.length) % list.length; vPractice(root); };
-    root.querySelector("#trfNext").onclick = () => { S.idx = (S.idx + 1) % list.length; vPractice(root); };
-    ta.addEventListener("keydown", e => {
-      if(e.key === "Enter" && (e.metaKey || e.ctrlKey)) root.querySelector("#trfChk").click();
-    });
-    if(h) root.querySelector("#trfFb").innerHTML = `<div class="sg-note" style="margin-top:10px">Last result: ${Math.round(h.s * 100)}%</div>`;
   }
 
-  function fb(root, q, g, t){
-    let cls = "no", head = "Look at the model answer below.", pills = "";
-    const full = q.ln ? 0.5 : 1;
-    if(g){
-      cls = g.pct >= full ? "" : "no";
-      head = g.pct >= full ? (q.ln ? "Good, you cover the main ideas." : "Nice, you hit every key point.")
-           : g.pct >= 0.5 ? "Partly there. You are missing some key points."
-           : "Not yet. You are missing most key points.";
-      pills = g.res.map(r => `<span class="qz-pill ${r.ok ? "y" : "n"}">${r.ok ? "✓" : "✗"} ${escHtml(r.label)}</span>`).join("");
-      S.hist[q.id] = {s:g.pct, t:Date.now()};
-      saveHist();
-    }else{
-      S.hist[q.id] = {s:0, t:Date.now(), peek:1};
-      saveHist();
+  function start(root, only){
+    P = {n:0, sum:0, band:2, seen:{}, recent:[], recentT:[], queue:[], requeued:{},
+         hist:[], missed:[], t0:Date.now(), only:only || null};
+    R.sessions = (R.sessions || 0) + 1;
+    startClock(root);
+    ask(root, pick());
+  }
+
+  function ask(root, q){
+    const kindTag = escHtml(q.cat) + (q.gen ? "" : " · written for the study guide");
+    const themes = q.tags.slice(0, 2).map(t => THEMES[t] || t).join(" · ");
+    const dlabel = ["", "recall", "explain", "connect"][dOf(q)] || "explain";
+    root.innerHTML =
+      '<div class="qz-top">' + tpTop() + '</div>'
+      + '<div class="qz-card live">'
+      + '<div class="qz-tag"><span class="qz-tier' + (q.gen ? " pt" : "") + '">' + kindTag + '</span><span class="qz-band b' + dOf(q) + '">' + dlabel + '</span></div>'
+      + '<div class="qz-q">' + escHtml(q.q) + '</div>'
+      + '<textarea class="qz-ta" id="tpTa" placeholder="Write it as you would on the exam: what each thing is, then why they belong together."></textarea>'
+      + '<p class="qz-keyhint">' + escHtml(themes) + ' &middot; ' + escHtml(q.src || "") + ' &middot; Cmd/Ctrl + Enter to check</p>'
+      + '<div id="tpFb"></div></div>'
+      + '<div class="qz-row"><button type="button" class="sg-btn pri" id="tpCheck">Check my answer</button>'
+      + '<button type="button" class="sg-btn" id="tpSkip">Show me the answer</button>'
+      + '<button type="button" class="sg-btn" id="tpStop">Stop and see how I did</button></div>';
+    const ta = root.querySelector("#tpTa");
+    if(ta && ta.focus) ta.focus();
+    root.querySelector("#tpCheck").onclick = () => check(root, q, ta ? ta.value : "", false);
+    root.querySelector("#tpSkip").onclick = () => check(root, q, "", true);
+    root.querySelector("#tpStop").onclick = () => summary(root);
+    if(ta) ta.onkeydown = e => {
+      if((e.metaKey || e.ctrlKey) && e.key === "Enter"){ e.preventDefault(); check(root, q, ta.value, false); }
+    };
+  }
+
+  function check(root, q, txt, peeked){
+    const g = peeked
+      ? {res:q.keys.map(k => ({label:k.label, hint:k.hint || "", v:0, ok:false, near:false})),
+         pct:0, wc:0, flags:["peek"], isConnect:false}
+      : grade(q, txt);
+    P.n++; P.sum += g.pct; P.hist.push(g.pct);
+    P.seen[q.id] = (P.seen[q.id] || 0) + 1;
+    P.recent.push(q.id); while(P.recent.length > COOLDOWN) P.recent.shift();
+    q.tags.forEach(t => P.recentT.push(t));
+    while(P.recentT.length > 10) P.recentT.shift();
+    if(g.pct < 0.6){
+      if(!P.missed.some(m => m.id === q.id)) P.missed.push(q);
+      if(!P.requeued[q.id]){ P.requeued[q.id] = 1; P.queue.push({q, due:P.n + 4}); }
     }
-    const selfRate = q.cat !== A;   // one-line "name it" answers grade themselves
-    root.querySelector("#trfFb").innerHTML =
-      `<div class="qz-exp ${cls}"><b>${head}</b><div style="margin-top:6px">${pills}</div>${
-        g && g.pct < full ? '<div class="sg-note" style="margin-top:6px">Matching is by keyword, so compare with the model answer and rate yourself below.</div>' : ""
-      }</div>
-      <div class="qz-model"><b>Model answer</b><br>${escHtml(q.a)}</div>
-      ${selfRate ? `<div class="qz-row">
-        <span class="sg-note">Your own call:</span>
-        <button type="button" class="sg-btn" data-r="1">I got it</button>
-        <button type="button" class="sg-btn" data-r="0.5">Partly</button>
-        <button type="button" class="sg-btn" data-r="0">Missed it</button>
-      </div>` : ""}`;
-    root.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
-      S.hist[q.id] = {s:parseFloat(b.dataset.r), t:Date.now(), self:1};
-      saveHist();
-      b.parentNode.innerHTML = '<span class="sg-note">Saved. Hit Next.</span>';
-    });
+    // The band follows a rolling read of the last three, not a streak:
+    // a short-answer score is already graded, so streaks are too blunt.
+    const last3 = P.hist.slice(-3);
+    const l3 = last3.reduce((a, b) => a + b, 0) / last3.length;
+    P.band = l3 < 0.4 ? 1 : (l3 > 0.75 ? 3 : 2);
+
+    const bump = (obj, key) => { const o = obj[key] = obj[key] || {n:0, sum:0}; o.n++; o.sum += g.pct; };
+    q.tags.forEach(t => bump(R.tags, t));
+    bump(R.kinds, q.cat);
+    bump(R.qs, q.id);
+    if(q.chap) R.chaps[q.chap] = (R.chaps[q.chap] || 0) + 1;
+    if(q.sec) R.secs[q.sec] = (R.secs[q.sec] || 0) + 1;
+    R.answered = (R.answered || 0) + 1;
+    R.sum = (R.sum || 0) + g.pct;
+    saveR();
+
+    const ta = root.querySelector("#tpTa");
+    if(ta) ta.disabled = true;
+    root.querySelector("#tpCheck").disabled = true;
+    root.querySelector("#tpSkip").disabled = true;
+    const fb = root.querySelector("#tpFb");
+    const peekNote = peeked
+      ? '<div class="qz-exp no"><b>Scored as a miss.</b> Looking at it is still worth doing, but it counts as zero so the engine keeps bringing this back.</div>'
+        + '<div class="qz-model">' + escHtml(q.a) + '</div>'
+      : fbHtml(q, g);
+    const ck = (P.n % NUDGE_EVERY === 0) ? ckptBox(readiness(), g, false) : "";
+    fb.innerHTML = peekNote + ck
+      + '<div class="qz-row"><button type="button" class="sg-btn pri" id="tpNext">Next question</button><span class="sg-note">or press Enter</span></div>';
+    const nb = fb.querySelector("#tpNext");
+    nb.onclick = () => ask(root, pick());
+    if(nb.focus) nb.focus();
+    const top = root.querySelector(".qz-top");
+    if(top) top.innerHTML = tpTop();
   }
 
-  function bindChips(root){
-    root.querySelectorAll("[data-c],[data-s]").forEach(b => b.onclick = () => {
-      if("s" in b.dataset){ S.sec = b.dataset.s || null; S.idx = 0; vPractice(root); return; }
-      S.cat = b.dataset.c || null; S.sec = null; S.idx = 0; vPractice(root);
-    });
+  /* The ten-question checkpoint, and the same panel on the home screen. */
+  function ckptBox(Rd, g, isHome){
+    const days = daysToExam();
+    const cov = Rd.cov;
+    const sess = P && P.n ? P.sum / P.n : null;
+    const last = P ? P.hist.slice(-NUDGE_EVERY) : [];
+    const lastA = last.length ? last.reduce((a, b) => a + b, 0) / last.length : null;
+    const prev = P ? P.hist.slice(-2 * NUDGE_EVERY, -NUDGE_EVERY) : [];
+    const prevA = prev.length >= NUDGE_EVERY ? prev.reduce((a, b) => a + b, 0) / prev.length : null;
+    const trend = (lastA !== null && prevA !== null)
+      ? (lastA - prevA >= 0.08 ? " The last ten are up on the ten before them."
+        : (prevA - lastA >= 0.08 ? " The last ten slipped against the ten before them." : " Steady against the previous ten."))
+      : "";
+    const secPer = (P && P.n) ? elapsed() / 1000 / P.n : 0;
+    const paceTxt = (!isHome && secPer >= 10)
+      ? " You are averaging " + Math.round(secPer) + "s a question; a two-hour short-answer paper rewards getting a full answer down quickly, so that is worth watching."
+      : "";
+    const weakTxt = Rd.weak.length
+      ? "<b>Weakest themes:</b> " + Rd.weak.map(k => escHtml(THEMES[k])).join(", ") + ". Practice is already leaning here."
+      : (Rd.untouched.length
+          ? "<b>Barely tested:</b> " + Rd.untouched.slice(0, 3).map(k => escHtml(THEMES[k])).join(", ") + ". Keep going so these get a reading."
+          : "<b>No theme is under 55%.</b> Every one has been answered at least three times.");
+    const covTxt = cov.chapsSeen < cov.chapsAll
+      ? " " + (cov.chapsAll - cov.chapsSeen) + " of the " + cov.chapsAll + " chapters have not come up yet."
+      : " Every chapter has come up at least once.";
+    return '<div class="qz-ckpt">'
+      + '<div class="qz-ckh"><span>' + (isHome ? "Where you stand" : "Checkpoint &middot; " + P.n + " questions in") + '</span>'
+      + '<span>' + (isHome ? Rd.allN + " answered all-time" : fmtT(elapsed()) + " elapsed")
+      + (days !== null && days >= 0 ? " &middot; " + (days === 0 ? "exam today" : days + (days === 1 ? " day" : " days") + " to the final") : "") + '</span></div>'
+      + '<p class="qz-verdict v' + (Rd.level || 2) + '">' + Rd.line + '</p>'
+      + '<p class="qz-sub">' + (Rd.level === 0
+          ? "Answer a few more and this turns into a real readiness read."
+          : (Rd.early
+              ? "Only " + Rd.allN + " answered so far, so treat this as a direction rather than a grade."
+              : "Scored on how complete the answers are, then weighted down for the parts of the course you have not touched.")) + trend + '</p>'
+      + '<div class="qz-grid">'
+      + (isHome ? "" : '<div class="qz-cell ' + cellCls(sess) + '"><span class="k">This sitting</span><span class="v">' + pctT(sess) + '</span></div>'
+        + '<div class="qz-cell ' + cellCls(lastA) + '"><span class="k">Last ' + last.length + '</span><span class="v">' + pctT(lastA) + '</span></div>')
+      + '<div class="qz-cell ' + cellCls(Rd.score) + '"><span class="k">All-time answer quality</span><span class="v">' + pctT(Rd.score) + '</span></div>'
+      + '<div class="qz-cell ' + (cov.pct >= 0.75 ? "good" : (cov.pct >= 0.45 ? "mid" : "bad")) + '"><span class="k">Course covered</span><span class="v">' + Math.round(cov.pct * 100) + '%</span></div>'
+      + (isHome ? '<div class="qz-cell ' + cellCls(Rd.blend) + '"><span class="k">Readiness</span><span class="v">' + (Rd.level === 0 ? "&mdash;" : Math.round(Rd.blend * 100) + "%") + '</span></div>' : "")
+      + '</div>'
+      + '<p class="qz-line">' + weakTxt + covTxt + paceTxt + '</p></div>';
+  }
+
+  function summary(root){
+    stopClock();
+    const took = elapsed();
+    const avg = P.n ? P.sum / P.n : 0;
+    saveR();
+    const Rd = readiness();
+    const rows = Object.keys(THEMES).map(k => ({k, p:avgOf(R.tags[k]), n:(R.tags[k] || {}).n || 0}))
+      .filter(x => x.n).sort((a, b) => a.p - b.p);
+    root.innerHTML =
+      '<div class="qz-card"><div class="qz-tag"><span>Session ended</span><span>' + R.answered + ' answered all-time</span></div>'
+      + '<div class="qz-q" style="margin-bottom:6px">' + Math.round(avg * 100) + '% average across ' + P.n + ' answers</div>'
+      + '<div class="sg-note" style="margin-bottom:8px">' + fmtT(took) + ' on the clock'
+      + (P.n ? ", about " + Math.round(took / 1000 / P.n) + "s a question" : "") + '</div>'
+      + '<span class="qz-bar" style="display:block"><i class="' + cellCls(avg) + '" style="width:' + Math.round(avg * 100) + '%"></i></span></div>'
+      + ckptBox(Rd, null, true)
+      + '<h5>Where you stand by theme</h5>'
+      + rows.map(x => '<div class="qz-stat"><span class="qz-name">' + escHtml(THEMES[x.k]) + '</span>'
+        + '<span class="qz-mini"><i class="' + bar(x.p) + '" style="width:' + Math.round(x.p * 100) + '%"></i></span>'
+        + '<span class="qz-pct">' + Math.round(x.p * 100) + '% of ' + x.n + '</span></div>').join("")
+      + (P.missed.length ? '<h5>Worth rewriting from this sitting</h5>' + P.missed.slice(0, 12).map(q =>
+          '<div class="qz-card"><div class="qz-tag"><span>' + escHtml(q.cat) + '</span><span>' + escHtml(q.src || "") + '</span></div>'
+          + '<div class="qz-q" style="font-size:13.4px;margin:8px 0">' + escHtml(q.q) + '</div>'
+          + '<div class="qz-exp">' + escHtml(q.a) + '</div></div>').join("") : "")
+      + '<div class="qz-row"><button type="button" class="sg-btn pri" id="tpAgain">Keep practicing</button>'
+      + (Rd.weak.length ? '<button type="button" class="sg-btn" id="tpWeak2">Weak themes only</button>' : '')
+      + '<button type="button" class="sg-btn" id="tpHome">Back to my record</button></div>';
+    root.querySelector("#tpAgain").onclick = () => start(root, null);
+    const w2 = root.querySelector("#tpWeak2"); if(w2) w2.onclick = () => start(root, "__weak");
+    root.querySelector("#tpHome").onclick = () => home(root);
+    if(root.parentNode) root.parentNode.scrollTop = 0;
   }
 
   /* ---- tab 3: progress ------------------------------------------------ */
   function vResults(root){
-    if(!S.loaded){
-      root.innerHTML = '<p class="sg-meta">Loading your progress...</p>';
-      loadHist().then(() => vResults(root));
-      return;
-    }
-    const scope = Q.filter(q => DEFAULT_CATS.indexOf(q.cat) > -1);
-    const done = scope.filter(q => S.hist[q.id]);
-    const tot = done.reduce((a, q) => a + S.hist[q.id].s, 0);
-    const rows = CATS.map(c => {
-      const qq = Q.filter(q => q.cat === c);
-      const d = qq.filter(q => S.hist[q.id]);
-      const sc = d.reduce((a, q) => a + S.hist[q.id].s, 0);
-      const pct = d.length ? sc / d.length : 0;
-      return `<div class="qz-stat">
-        <span class="qz-name">${escHtml(c)}</span>
-        <span class="qz-mini"><i class="${pct >= 0.8 ? "" : pct >= 0.6 ? "mid" : "weak"}" style="width:${Math.round(pct * 100)}%"></i></span>
-        <span class="qz-pct">${d.length}/${qq.length} &middot; ${Math.round(pct * 100)}%</span>
-      </div>`;
-    }).join("");
-    const weak = Q.filter(q => S.hist[q.id] && S.hist[q.id].s < 1);
-    root.innerHTML = `<div class="qz-card">
-        <b>${done.length} of ${scope.length} exam-style questions tried &middot; ${done.length ? Math.round(tot / done.length * 100) : 0}% average</b>
-        <div class="qz-bar" style="display:block;margin:11px 0"><i style="width:${scope.length ? done.length / scope.length * 100 : 0}%"></i></div>
-        ${rows}
-      </div>
-      ${weak.length ? `<details class="qz-fold" open><summary>Questions to revisit (${weak.length})</summary><ul>${weak.map(q => `<li>${escHtml(q.q)}</li>`).join("")}</ul></details>
-      <div class="qz-row"><button type="button" class="sg-btn" id="trfRm">Practice missed questions</button><button type="button" class="sg-btn" id="trfRs">Reset progress</button></div>`
-      : `<div class="qz-row"><button type="button" class="sg-btn" id="trfRs">Reset progress</button></div>`}
-      <p class="sg-note" style="margin-top:12px">Saved with the rest of the tracker, so it follows you between the laptop and your phone.</p>`;
-    const rm = root.querySelector("#trfRm");
-    if(rm) rm.onclick = () => {
-      S.cat = "__missed"; S.sec = null; S.idx = 0;
-      const b = document.querySelector('[data-sgtab="trfPractice"]');
-      if(b) b.click();
-    };
-    root.querySelector("#trfRs").onclick = () => { S.hist = {}; saveHist(); vResults(root); };
+    stopClock();
+    root.innerHTML = '<p class="sg-meta">Loading...</p>';
+    loadR().then(() => {
+      const Rd = readiness();
+      const cov = Rd.cov;
+      const chapRows = CHAPS.map(c => {
+        const hit = R.chaps[c.n] || 0;
+        return '<div class="qz-stat"><span class="qz-name">Ch. ' + c.n + ' &middot; ' + escHtml(c.title.replace(/ \(p\. \d+\)$/, "")) + '</span>'
+          + '<span class="qz-pct">' + (hit ? hit + (hit === 1 ? " answer" : " answers") : "not yet") + '</span></div>';
+      }).join("");
+      const secRows = SECS.map(s => {
+        const hit = R.secs[s] || 0;
+        return '<div class="qz-stat"><span class="qz-name">' + escHtml(s) + '</span>'
+          + '<span class="qz-pct">' + (hit ? hit : "not yet") + '</span></div>';
+      }).join("");
+      const kindRows = [GCH, GNS, GNB, GNN, GBB, GTH, A, B, C, Dd, NT, XB, XS, XN, XE].map(k => {
+        const p = avgOf(R.kinds[k]); const n = (R.kinds[k] || {}).n || 0;
+        return '<div class="qz-stat"><span class="qz-name">' + escHtml(k) + '</span>'
+          + '<span class="qz-mini"><i class="' + bar(p) + '" style="width:' + (p === null ? 0 : Math.round(p * 100)) + '%"></i></span>'
+          + '<span class="qz-pct">' + (n ? Math.round(p * 100) + "% of " + n : "not tried") + '</span></div>';
+      }).join("");
+      root.innerHTML = ckptBox(Rd, null, true)
+        + '<h5>Chapters of <i>Watching TV</i></h5>'
+        + '<p class="sg-note">' + cov.chapsSeen + ' of ' + cov.chapsAll + ' have come up. The engine serves untouched ones first.</p>' + chapRows
+        + '<h5>Your class and screening notes</h5>' + secRows
+        + '<h5>By question type</h5>' + kindRows;
+    });
   }
 
   sgRegister("trf340", {key:"trfReview",   label:"Textbook review", mount:(el) => vReview(el)});
-  sgRegister("trf340", {key:"trfPractice", label:"Practice",        mount:(el) => vPractice(el)});
-  sgRegister("trf340", {key:"trfProgress", label:"My progress",     mount:(el) => vResults(el)});
+  sgRegister("trf340", {key:"trfPractice", label:"Adaptive practice", mount:(el) => vPractice(el)});
+  sgRegister("trf340", {key:"trfProgress", label:"My coverage",      mount:(el) => vResults(el)});
 })();
 </script>
 </body>
