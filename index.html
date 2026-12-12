@@ -835,14 +835,14 @@
   }
   .sg-overlay.open{display:block;}
   .sg-panel{
-    max-width:900px;margin:0 auto;background:var(--slate-card);
+    max-width:1080px;margin:0 auto;background:var(--slate-card);
     border-left:1px solid var(--hairline);border-right:1px solid var(--hairline);
     min-height:100%;padding:0 0 60px;
   }
   .sg-head{
     position:sticky;top:0;background:var(--slate-card);z-index:2;
     border-bottom:1px solid var(--hairline);
-    padding:16px 26px;display:flex;align-items:center;gap:14px;
+    padding:19px 34px;display:flex;align-items:center;gap:14px;
   }
   .sg-head h2{margin:0;font-size:17px;line-height:1.3;flex:1;}
   .sg-head .sg-sub{display:block;font-size:11px;color:var(--ink-dim);font-weight:400;font-family:'IBM Plex Mono',monospace;margin-top:3px;}
@@ -852,7 +852,9 @@
     border-radius:var(--radius);cursor:pointer;white-space:nowrap;
   }
   .sg-btn:hover{color:var(--ink);border-color:var(--ink-faint);}
-  .sg-body{padding:22px 26px 0;font-size:13.5px;line-height:1.65;}
+  .sg-btn.pri{background:var(--yellow);border-color:var(--yellow);color:var(--slate);font-weight:700;padding:8px 16px;}
+  .sg-btn.pri:hover{color:var(--slate);filter:brightness(1.08);}
+  .sg-body{padding:28px 34px 0;font-size:13.5px;line-height:1.65;}
   .sg-body h4{
     font-size:14px;margin:30px 0 10px;padding-bottom:6px;color:var(--yellow);
     border-bottom:1px solid var(--hairline);
@@ -892,12 +894,12 @@
      course id (the adaptive ACC quiz, the TRF practice bank), and the head
      grows a tab per registered module. Tabs live in the head rather than the
      body so they stay reachable while you scroll a long guide. */
-  .sg-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 26px 12px;background:var(--slate-card);border-bottom:1px solid var(--hairline);}
+  .sg-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:0 34px 14px;background:var(--slate-card);border-bottom:1px solid var(--hairline);}
   .sg-tabs:empty{display:none;}
   .sg-tab{
     background:none;border:1px solid var(--hairline);color:var(--ink-dim);
     font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.05em;
-    text-transform:uppercase;padding:5px 11px;border-radius:var(--radius);cursor:pointer;
+    text-transform:uppercase;padding:6px 13px;border-radius:var(--radius);cursor:pointer;
   }
   .sg-tab:hover{color:var(--ink);border-color:var(--ink-faint);}
   .sg-tab.on{background:var(--yellow);border-color:var(--yellow);color:var(--slate);font-weight:600;}
@@ -918,10 +920,10 @@
   .qz-opt.ok{border-color:var(--green);background:rgba(95,169,120,0.14);}
   .qz-opt.no{border-color:var(--red-bright);background:rgba(232,96,63,0.13);}
   .qz-opt.dim{opacity:0.42;}
-  .qz-exp{border-left:3px solid var(--green);background:rgba(95,169,120,0.07);padding:11px 14px;margin:13px 0 2px;font-size:12.8px;line-height:1.65;border-radius:var(--radius);}
+  .qz-exp{border-left:3px solid var(--green);background:rgba(95,169,120,0.07);padding:14px 18px;margin:18px 0 2px;font-size:13px;line-height:1.7;border-radius:var(--radius);}
   .qz-exp.no{border-left-color:var(--red-bright);background:rgba(232,96,63,0.08);}
-  .qz-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center;}
-  .qz-stat{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.6px;}
+  .qz-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center;}
+  .qz-stat{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:12.8px;}
   .qz-stat .qz-name{flex:1;}
   .qz-mini{width:104px;height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;flex:none;}
   .qz-mini>i{display:block;height:100%;background:var(--green);}
@@ -950,9 +952,104 @@
   .qz-item .qz-h{font-weight:700;font-size:13px;}
   .qz-main{margin:5px 0;font-size:12.9px;}
   .qz-note{font-size:11.8px;color:var(--ink-dim);font-style:italic;}
+  /* ---- practice quiz chrome (status bar, stopwatch, checkpoint) ---- */
+  .qz-top{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 20px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-dim);
+  }
+  .qz-chip{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    padding:4px 10px;border:1px solid var(--hairline);border-radius:999px;
+    background:rgba(255,255,255,0.025);white-space:nowrap;
+  }
+  .qz-chip b{color:var(--ink);font-weight:600;}
+  .qz-chip.clock b{font-variant-numeric:tabular-nums;letter-spacing:0.02em;}
+  .qz-chip .qz-dot{width:5px;height:5px;border-radius:50%;background:var(--ink-faint);flex:none;}
+  .qz-chip.good .qz-dot{background:var(--green);}
+  .qz-chip.mid  .qz-dot{background:var(--yellow);}
+  .qz-chip.bad  .qz-dot{background:var(--red-bright);}
+  .qz-chip.hot{border-color:rgba(226,178,74,0.5);color:var(--yellow);}
+  .qz-chip.hot b{color:var(--yellow);}
+  .qz-bar{flex:1;min-width:90px;height:4px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
+  .qz-bar>i{display:block;height:100%;background:var(--yellow);transition:width .25s ease;}
+  .qz-bar>i.good{background:var(--green);}
+  .qz-bar>i.bad{background:var(--red-bright);}
+  /* question card */
+  .qz-card{
+    border:1px solid var(--hairline);border-radius:var(--radius);padding:22px 26px;margin:16px 0;
+    background:linear-gradient(180deg,rgba(255,255,255,0.038),rgba(255,255,255,0.013));
+  }
+  .qz-card.live{border-color:rgba(255,255,255,0.14);box-shadow:0 1px 0 rgba(255,255,255,0.04) inset;}
+  .qz-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;
+    color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
+  }
+  .qz-tier{display:inline-flex;align-items:center;gap:6px;}
+  .qz-tier:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink-faint);flex:none;}
+  .qz-tier.pt:before{background:var(--yellow);}
+  .qz-band{padding:2px 8px;border:1px solid var(--hairline);border-radius:999px;flex:none;}
+  .qz-band.b1{color:var(--green);border-color:rgba(95,169,120,0.4);}
+  .qz-band.b2{color:var(--ink-dim);}
+  .qz-band.b3{color:var(--yellow);border-color:rgba(226,178,74,0.4);}
+  .qz-q{font-size:15.5px;line-height:1.6;margin:15px 0 20px;letter-spacing:-0.005em;}
+  /* options */
+  .qz-opt{
+    display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    background:rgba(255,255,255,0.016);border:1px solid var(--hairline);
+    color:var(--ink);font-family:inherit;font-size:13.2px;line-height:1.5;
+    padding:14px 17px;margin:10px 0;border-radius:var(--radius);cursor:pointer;
+    transition:border-color .12s ease,background .12s ease,transform .08s ease;
+  }
+  .qz-opt:hover:not(:disabled){border-color:var(--ink-faint);background:rgba(255,255,255,0.05);}
+  .qz-opt:active:not(:disabled){transform:translateY(1px);}
+  .qz-opt:focus-visible{outline:none;border-color:var(--yellow);}
+  .qz-opt:disabled{cursor:default;}
+  .qz-ltr{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-dim);
+    width:19px;height:19px;flex:none;border:1px solid var(--hairline);border-radius:5px;
+    display:inline-flex;align-items:center;justify-content:center;margin:1px 0 0;
+  }
+  .qz-opt:hover:not(:disabled) .qz-ltr{color:var(--ink);border-color:var(--ink-faint);}
+  .qz-opt.ok{border-color:var(--green);background:rgba(95,169,120,0.14);}
+  .qz-opt.ok .qz-ltr{background:var(--green);border-color:var(--green);color:var(--slate);font-weight:700;}
+  .qz-opt.no{border-color:var(--red-bright);background:rgba(232,96,63,0.13);}
+  .qz-opt.no .qz-ltr{background:var(--red-bright);border-color:var(--red-bright);color:#fff;font-weight:700;}
+  .qz-opt.dim{opacity:0.36;}
+  .qz-keyhint{font-size:11px;color:var(--ink-faint);font-style:italic;margin:9px 0 0;}
+  /* checkpoint */
+  .qz-ckpt{
+    border:1px solid rgba(226,178,74,0.34);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(226,178,74,0.085),rgba(226,178,74,0.02));
+    padding:19px 22px;margin:20px 0 2px;
+  }
+  .qz-ckpt .qz-ckh{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--yellow);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:11px;
+  }
+  .qz-verdict{font-size:15.5px;font-weight:700;line-height:1.35;margin:0 0 4px;}
+  .qz-verdict.v4{color:var(--green);}
+  .qz-verdict.v3{color:var(--ink);}
+  .qz-verdict.v2{color:var(--yellow);}
+  .qz-verdict.v1{color:var(--red-bright);}
+  .qz-ckpt .qz-sub{font-size:12.7px;line-height:1.6;color:var(--ink-dim);margin:0 0 12px;}
+  .qz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px;margin:12px 0 2px;}
+  .qz-cell{border:1px solid var(--hairline);border-radius:var(--radius);padding:9px 11px;background:rgba(0,0,0,0.16);}
+  .qz-cell .k{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.07em;text-transform:uppercase;
+    color:var(--ink-faint);display:block;margin-bottom:4px;
+  }
+  .qz-cell .v{font-size:16px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;}
+  .qz-cell .v small{font-size:11px;font-weight:400;color:var(--ink-dim);}
+  .qz-cell.good .v{color:var(--green);}
+  .qz-cell.mid  .v{color:var(--yellow);}
+  .qz-cell.bad  .v{color:var(--red-bright);}
+  .qz-ckpt .qz-line{font-size:12.6px;line-height:1.65;margin:11px 0 0;padding-top:11px;border-top:1px solid var(--hairline);}
   @media (max-width:640px){
     .sg-head{padding:13px 16px;}
+    .sg-tabs{padding:0 16px 11px;}
     .sg-body{padding:18px 16px 0;font-size:13px;}
+    .qz-card{padding:15px 16px;}
+    .qz-opt{padding:12px 13px;}
     .sg-body table{font-size:11.5px;}
     .sg-body th,.sg-body td{padding:5px 6px;}
   }
@@ -2868,6 +2965,7 @@ const QUIZ_BANKS = {
       "lev": "Operating leverage",
       "voc": "Vocabulary & definitions"
     },
+    exam: { iso: "2026-12-15T10:15:00", qs: 45, minutes: 120 },
     qs: [
       {
             "id": "cls1",
@@ -7567,12 +7665,47 @@ function sgRegister(courseId, mod){
     const bank = QUIZ_BANKS[courseId];
     let rec = blank();
     let S = null;
+    let tick = null;   // stopwatch interval
+    let keyh = null;   // active keyboard handler
+
+    /* ---- stopwatch ----------------------------------------------------
+       Starts when practice starts and runs until the sitting ends. It is
+       not a limit: it is there so the pace can be compared against the
+       real final, which gives 45 questions in two hours. */
+    function fmtT(ms){
+      const tot = Math.max(0, Math.round(ms / 1000));
+      const h = Math.floor(tot / 3600), m = Math.floor(tot / 60) % 60, sec = tot % 60;
+      const pad = v => (v < 10 ? "0" : "") + v;
+      return h ? h + ":" + pad(m) + ":" + pad(sec) : m + ":" + pad(sec);
+    }
+    function elapsed(){ return (S && S.t0) ? Date.now() - S.t0 : 0; }
+    function stopClock(){ if(tick){ clearInterval(tick); tick = null; } }
+    function startClock(){
+      stopClock();
+      tick = setInterval(() => {
+        const el = root.querySelector("#qzClock");
+        // The overlay can be closed or re-rendered out from under us.
+        // Stop if the overlay was closed or torn down: a closed guide is
+        // not practice time, and a stray interval should not outlive it.
+        const ov = root.closest ? root.closest(".sg-overlay") : null;
+        if(!el || !root.ownerDocument || !root.ownerDocument.body.contains(root)
+           || (ov && !ov.classList.contains("open"))){ stopClock(); return; }
+        el.textContent = fmtT(elapsed());
+      }, 1000);
+    }
+    function bindKeys(fn){
+      if(keyh && root.ownerDocument) root.ownerDocument.removeEventListener("keydown", keyh);
+      keyh = fn || null;
+      if(keyh && root.ownerDocument) root.ownerDocument.addEventListener("keydown", keyh);
+    }
 
     root.innerHTML = '<p class="sg-meta">Loading your practice record...</p>';
     loadRec(courseId).then(r => { rec = r; home(); });
 
     /* ---- home ---- */
     function home(){
+      stopClock();
+      bindKeys(null);
       const tried = Object.keys(rec.qs).length;
       const rows = Object.keys(bank.topics).map(k => {
         const t = rec.topics[k] || {r:0, w:0};
@@ -7593,9 +7726,10 @@ function sgRegister(courseId, mod){
           <div style="margin-top:12px">${rows}</div>
           <div class="sg-note" style="margin-top:10px">${tried} of ${bank.qs.length} distinct questions seen.</div>
         </div>
+        ${rec.answered >= 10 ? readinessBanner() : ""}
         ${weak.length ? `<div class="sg-box sg-fix"><b>Weakest right now:</b> ${weak.map(k => escHtml(bank.topics[k])).join(", ")}. Practice will lean on these until they come up.</div>` : ""}
         <div class="qz-row">
-          <button type="button" class="sg-btn" id="qzStart">Start practicing</button>
+          <button type="button" class="sg-btn pri" id="qzStart">Start practicing</button>
           ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak">Weak topics only</button>' : ""}
           ${tried ? '<button type="button" class="sg-btn" id="qzReset">Reset my record</button>' : ""}
         </div>
@@ -7607,6 +7741,25 @@ function sgRegister(courseId, mod){
       if(r) r.onclick = () => { rec = blank(); saveRec(courseId, rec); home(); };
     }
 
+    /* The same readiness read the checkpoint gives, shown on the home
+       screen so it is there before practice starts. */
+    function readinessBanner(){
+      const R = readiness();
+      const nQ = (bank.exam && bank.exam.qs) || 45;
+      const days = daysToExam();
+      return `<div class="qz-ckpt">
+          <div class="qz-ckh"><span>Where you stand</span><span>${rec.answered} answered all-time${days !== null && days >= 0 ? " &middot; " + (days === 0 ? "exam today" : days + (days === 1 ? " day" : " days") + " to go") : ""}</span></div>
+          <p class="qz-verdict v${R.level || 2}">${R.line}</p>
+          ${R.early ? `<p class="qz-sub">Only ${R.allN} questions on record so far. Practice more and this read gets sharper.</p>` : ""}
+          <div class="qz-grid">
+            <div class="qz-cell ${cellClass(R.allA)}"><span class="k">All-time</span><span class="v">${pctTxt(R.allA)}</span></div>
+            <div class="qz-cell ${cellClass(R.ptA)}"><span class="k">Exam-shaped</span><span class="v">${pctTxt(R.ptA)}<small> &middot; ${R.ptN} done</small></span></div>
+            <div class="qz-cell ${cellClass(R.blend)}"><span class="k">Projected ${nQ}q final</span><span class="v">${R.level === 0 ? "&mdash;" : Math.round(R.blend * nQ) + "<small>/" + nQ + "</small>"}</span></div>
+            <div class="qz-cell"><span class="k">Topics solid</span><span class="v">${R.solid.length}<small>/${R.keys.length}</small></span></div>
+          </div>
+        </div>`;
+    }
+
     function weakTopics(){
       return Object.keys(bank.topics).filter(k => {
         const t = rec.topics[k];
@@ -7616,10 +7769,12 @@ function sgRegister(courseId, mod){
     }
 
     function start(onlyTopics){
-      S = {n:0, right:0, ptN:0, streakR:0, streakW:0, best:0, band:2,
+      S = {n:0, right:0, ptN:0, ptRight:0, streakR:0, streakW:0, best:0, band:2,
            recent:[], recentT:[], queue:[], missed:[], seen:{}, requeued:{}, topics:{},
+           hist:[], t0:Date.now(),
            only:(onlyTopics && onlyTopics.length) ? onlyTopics : null};
       rec.sessions = (rec.sessions || 0) + 1;
+      startClock();
       next();
     }
 
@@ -7687,25 +7842,34 @@ function sgRegister(courseId, mod){
 
     function topLine(){
       const pct = S.n ? Math.round(S.right / S.n * 100) : 0;
-      const streak = S.streakR >= 2 ? " &middot; " + S.streakR + " in a row" : "";
-      return `<span>${S.n} answered</span>
-        <span class="qz-bar"><i style="width:${pct}%"></i></span>
-        <span>${S.right}/${S.n} right${streak}</span>`;
+      const cls = S.n < 3 ? "" : (pct >= 80 ? "good" : (pct >= 65 ? "mid" : "bad"));
+      const toCk = NUDGE_EVERY - (S.n % NUDGE_EVERY);
+      return `<span class="qz-chip"><b>${S.n}</b>&nbsp;answered</span>
+        <span class="qz-chip ${cls}"><i class="qz-dot"></i><b>${S.right}/${S.n}</b>${S.n ? "&nbsp;&middot;&nbsp;" + pct + "%" : ""}</span>
+        ${S.streakR >= 3 ? `<span class="qz-chip hot"><b>${S.streakR}</b>&nbsp;in a row</span>` : ""}
+        <span class="qz-chip clock"><i class="qz-dot"></i><b id="qzClock">${fmtT(elapsed())}</b></span>
+        <span class="qz-bar"><i class="${cls}" style="width:${pct}%"></i></span>
+        <span class="qz-chip">checkpoint in&nbsp;<b>${toCk}</b></span>`;
     }
 
     function ask(q){
       const band = ["", "warm-up", "standard", "exam-level"][S.band];
-      const tier = (q.tier === "pt")
+      const isPt = q.tier === "pt";
+      const tier = isPt
         ? "practice-exam pattern" + (q.pt ? " &middot; item " + q.pt : "")
         : "beyond the practice exam";
       root.innerHTML = `
         <div class="qz-top">${topLine()}</div>
-        <div class="qz-card">
-          <div class="qz-tag"><span>${escHtml(bank.topics[q.t] || "")} &middot; ${tier}</span><span>${band}</span></div>
+        <div class="qz-card live">
+          <div class="qz-tag">
+            <span class="qz-tier${isPt ? " pt" : ""}">${escHtml(bank.topics[q.t] || "")} &middot; ${tier}</span>
+            <span class="qz-band b${S.band}">${band}</span>
+          </div>
           <div class="qz-q">${escHtml(q.q)}</div>
           <div id="qzOpts">${q.c.map((o, i) =>
-            `<button type="button" class="qz-opt" data-i="${i}"><span class="qz-ltr">${"ABCD"[i]}</span>${escHtml(o)}</button>`
+            `<button type="button" class="qz-opt" data-i="${i}"><span class="qz-ltr">${"ABCD"[i]}</span><span>${escHtml(o)}</span></button>`
           ).join("")}</div>
+          <p class="qz-keyhint" id="qzHint">Press A, B, C or D to answer.</p>
           <div id="qzFb"></div>
         </div>
         <div class="qz-row">
@@ -7716,12 +7880,24 @@ function sgRegister(courseId, mod){
       root.querySelectorAll(".qz-opt").forEach(b => {
         b.onclick = () => answer(q, parseInt(b.dataset.i, 10));
       });
+      // A-D or 1-4 answers without reaching for the mouse.
+      bindKeys(e => {
+        if(e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = ((e.target && e.target.tagName) || "").toLowerCase();
+        if(tag === "input" || tag === "textarea" || (e.target && e.target.isContentEditable)) return;
+        const k = (e.key || "").toLowerCase();
+        let i = "abcd".indexOf(k);
+        if(i < 0) i = "1234".indexOf(k);
+        if(i > -1 && i < q.c.length){ e.preventDefault(); answer(q, i); }
+      });
     }
 
     function answer(q, choice){
       const ok = choice === q.a;
+      bindKeys(null);
       S.n++;
-      if((q.tier || "ext") === "pt") S.ptN++;
+      S.hist.push(ok ? 1 : 0);
+      if((q.tier || "ext") === "pt"){ S.ptN++; if(ok) S.ptRight++; }
       S.seen[q.id] = (S.seen[q.id] || 0) + 1;
       S.recent.push(q.id);
       while(S.recent.length > COOLDOWN) S.recent.shift();
@@ -7746,8 +7922,10 @@ function sgRegister(courseId, mod){
       const st = S.topics[q.t] = S.topics[q.t] || {r:0, w:0};
       const t  = rec.topics[q.t] = rec.topics[q.t] || {r:0, w:0};
       const h  = rec.qs[q.id] = rec.qs[q.id] || {r:0, w:0};
-      if(ok){ st.r++; t.r++; h.r++; rec.right = (rec.right || 0) + 1; }
-      else  { st.w++; t.w++; h.w++; }
+      const tierKey = (q.tier || "ext") === "pt" ? "pt" : "ext";
+      const tk = rec[tierKey] = rec[tierKey] || {r:0, w:0};
+      if(ok){ st.r++; t.r++; h.r++; tk.r++; rec.right = (rec.right || 0) + 1; }
+      else  { st.w++; t.w++; h.w++; tk.w++; }
       rec.answered = (rec.answered || 0) + 1;
       saveRec(courseId, rec);
 
@@ -7758,12 +7936,14 @@ function sgRegister(courseId, mod){
         else if(i === choice) b.classList.add("no");
         else b.classList.add("dim");
       });
-      const nudge = (S.n % NUDGE_EVERY === 0) ? sessionNudge() : "";
+      const hint = root.querySelector("#qzHint");
+      if(hint) hint.remove();
+      const nudge = (S.n % NUDGE_EVERY === 0) ? checkpoint() : "";
       const fb = root.querySelector("#qzFb");
       fb.innerHTML = `<div class="qz-exp${ok ? "" : " no"}">
           <b>${ok ? "Right." : "Not quite. The answer is " + "ABCD"[q.a] + "."}</b> ${escHtml(q.e)}
         </div>${nudge}
-        <div class="qz-row"><button type="button" class="sg-btn" id="qzNext">Next question</button></div>`;
+        <div class="qz-row"><button type="button" class="sg-btn pri" id="qzNext">Next question</button><span class="sg-note">or press Enter</span></div>`;
       const nb = fb.querySelector("#qzNext");
       nb.onclick = next;
       nb.focus();
@@ -7771,22 +7951,125 @@ function sgRegister(courseId, mod){
       if(top) top.innerHTML = topLine();
     }
 
-    /* Every tenth question, a one-line read on how the sitting is going and
-       what the engine is about to lean on. Cheap orientation without
-       interrupting the flow. */
-    function sessionNudge(){
-      const pct = Math.round(S.right / S.n * 100);
-      const ranked = Object.keys(S.topics)
-        .map(k => ({k, t:S.topics[k]}))
-        .filter(x => (x.t.r + x.t.w) >= 2 && rate(x.t) < 0.7)
-        .sort((a, b) => rate(a.t) - rate(b.t));
-      const worst = ranked.length
-        ? " Still shaky on " + ranked.slice(0, 2).map(x => escHtml(bank.topics[x.k])).join(" and ") + ", so expect more of it."
-        : " Nothing is dragging right now.";
-      return `<div class="sg-box" style="margin:12px 0 0"><b>${S.n} in, ${pct}% right${S.best >= 3 ? ", best run " + S.best : ""}.</b>${worst}</div>`;
+    /* ---- checkpoint ---------------------------------------------------
+       Every tenth question, a real read: how the sitting is going, how the
+       last ten compare, how the practice-exam-shaped questions specifically
+       are landing, what that projects to on a 45-question final, and how
+       the pace compares with the two hours the real exam allows. The
+       practice-exam tier is weighted heaviest because the final is said to
+       resemble that test. */
+
+    function acc(t){ const n = (t.r || 0) + (t.w || 0); return n ? t.r / n : null; }
+
+    function readiness(){
+      const ptT  = rec.pt  || {r:0, w:0};
+      const allN = rec.answered || 0;
+      const ptN  = ptT.r + ptT.w;
+      const ptA  = acc(ptT);
+      const allA = allN ? rec.right / allN : null;
+      // Lean on the practice-exam tier once there is enough of it to mean
+      // something; otherwise fall back to the whole record.
+      const blend = (ptN >= 8 && ptA !== null && allA !== null)
+        ? (0.7 * ptA + 0.3 * allA)
+        : (allA !== null ? allA : (S.n ? S.right / S.n : 0));
+      // Breadth matters as much as the percentage: a high score on three
+      // topics is not readiness for a cumulative final.
+      const keys = Object.keys(bank.topics);
+      const tested = keys.filter(k => { const t = rec.topics[k]; return t && (t.r + t.w) >= 3; });
+      const solid  = tested.filter(k => acc(rec.topics[k]) >= 0.75);
+      const cold   = keys.filter(k => { const t = rec.topics[k]; return t && (t.r + t.w) >= 3 && acc(t) < 0.6; });
+      const untested = keys.filter(k => tested.indexOf(k) === -1);
+      let level, line, early = false;
+      if(allN < 10){
+        level = 0; line = "Too early to call.";
+      }else if(allN < 25){
+        // Enough to show a number, nowhere near enough to call it readiness.
+        early = true;
+        level = blend >= 0.75 ? 3 : (blend >= 0.62 ? 2 : 1);
+        line = blend >= 0.75 ? "Early read: on track."
+             : (blend >= 0.62 ? "Early read: patchy so far."
+             : "Early read: this is not landing yet.");
+      }else if(blend >= 0.85 && untested.length <= 1){
+        level = 4; line = "You are in good shape for this final.";
+      }else if(blend >= 0.75){
+        level = 3; line = untested.length > 2
+          ? "Solid where you have practiced, but the coverage has gaps."
+          : "Close. A little more and this is comfortable.";
+      }else if(blend >= 0.62){
+        level = 2; line = "Getting there, not there yet.";
+      }else{
+        level = 1; line = "This needs real work before the final.";
+      }
+      return {blend, level, line, early, ptN, ptA, allA, allN, tested, solid, cold, untested, keys};
+    }
+
+    function daysToExam(){
+      if(!bank.exam || !bank.exam.iso) return null;
+      const t = new Date(bank.exam.iso).getTime();
+      if(isNaN(t)) return null;
+      const d = Math.ceil((t - Date.now()) / 86400000);
+      return d;
+    }
+
+    function cellClass(p){ return p === null ? "" : (p >= 0.8 ? "good" : (p >= 0.65 ? "mid" : "bad")); }
+    function pctTxt(p){ return p === null ? "&mdash;" : Math.round(p * 100) + "%"; }
+
+    function checkpoint(){
+      const R = readiness();
+      const sessA = S.n ? S.right / S.n : 0;
+      const last = S.hist.slice(-NUDGE_EVERY);
+      const lastA = last.length ? last.reduce((a, b) => a + b, 0) / last.length : null;
+      const prev = S.hist.slice(-2 * NUDGE_EVERY, -NUDGE_EVERY);
+      const prevA = prev.length >= NUDGE_EVERY ? prev.reduce((a, b) => a + b, 0) / prev.length : null;
+      const nQ = (bank.exam && bank.exam.qs) || 45;
+      const projected = Math.round(R.blend * nQ);
+      const secPer = S.n ? elapsed() / 1000 / S.n : 0;
+      const allowed = (bank.exam && bank.exam.minutes) ? bank.exam.minutes * 60 / nQ : null;
+      const days = daysToExam();
+
+      const trend = (lastA !== null && prevA !== null)
+        ? (lastA - prevA >= 0.1 ? " Last ten are up on the ten before them."
+          : (prevA - lastA >= 0.1 ? " Last ten slipped against the ten before them, so slow down." : " Steady against the previous ten."))
+        : "";
+      const paceTxt = (allowed && secPer >= 5)
+        ? (secPer <= allowed * 0.6
+            ? "You are averaging " + Math.round(secPer) + "s a question. The final gives you about " + Math.round(allowed) + "s each, so pace is not your problem."
+            : (secPer <= allowed
+                ? "You are averaging " + Math.round(secPer) + "s a question against the roughly " + Math.round(allowed) + "s the final allows. That fits, without much room spare."
+                : "You are averaging " + Math.round(secPer) + "s a question and the final allows about " + Math.round(allowed) + "s. At this pace you would run out of time."))
+        : "";
+      const coldTxt = R.cold.length
+        ? "<b>Would cost you points:</b> " + R.cold.map(k => escHtml(bank.topics[k])).join(", ") + ". Practice is already leaning here."
+        : (R.untested.length
+            ? "<b>Still untested:</b> " + R.untested.slice(0, 3).map(k => escHtml(bank.topics[k])).join(", ") + ". Keep going so these get a reading."
+            : "<b>Nothing is sitting under 60%.</b> Every topic has been tested at least three times.");
+
+      return `<div class="qz-ckpt">
+          <div class="qz-ckh">
+            <span>Checkpoint &middot; ${S.n} questions in</span>
+            <span>${fmtT(elapsed())} elapsed${days !== null && days >= 0 ? " &middot; " + (days === 0 ? "exam today" : days + (days === 1 ? " day" : " days") + " to the final") : ""}</span>
+          </div>
+          <p class="qz-verdict v${R.level || 2}">${R.line}</p>
+          <p class="qz-sub">${R.level === 0
+            ? "Answer a few more and this turns into a real readiness read."
+            : (R.early
+                ? "Only " + R.allN + " questions on record, so treat the projection as a direction and not a grade."
+                : "Weighted toward the practice-exam-shaped questions, since the final is said to resemble that test.")}${trend}</p>
+          <div class="qz-grid">
+            <div class="qz-cell ${cellClass(sessA)}"><span class="k">This sitting</span><span class="v">${Math.round(sessA * 100)}%<small> &middot; ${S.right}/${S.n}</small></span></div>
+            <div class="qz-cell ${cellClass(lastA)}"><span class="k">Last ${last.length}</span><span class="v">${pctTxt(lastA)}</span></div>
+            <div class="qz-cell ${cellClass(R.ptA)}"><span class="k">Exam-shaped</span><span class="v">${pctTxt(R.ptA)}<small> &middot; ${R.ptN} done</small></span></div>
+            <div class="qz-cell ${cellClass(R.blend)}"><span class="k">Projected ${nQ}q final</span><span class="v">${R.level === 0 ? "&mdash;" : projected + "<small>/" + nQ + "</small>"}</span></div>
+          </div>
+          <p class="qz-line">${coldTxt}${paceTxt ? " " + paceTxt : ""}</p>
+          <p class="qz-line" style="border:none;padding-top:4px;margin-top:6px">${R.tested.length} of ${R.keys.length} topics tested, ${R.solid.length} of them at 75% or better.</p>
+        </div>`;
     }
 
     function summary(){
+      stopClock();
+      bindKeys(null);
+      const took = elapsed();
       const pct = S.n ? Math.round(S.right / S.n * 100) : 0;
       saveRec(courseId, rec);
       const rows = Object.keys(bank.topics).map(k => {
@@ -7798,7 +8081,7 @@ function sgRegister(courseId, mod){
         <div class="qz-card">
           <div class="qz-tag"><span>Session ended</span><span>${rec.answered} answered all-time</span></div>
           <div class="qz-q" style="margin-bottom:6px">${S.right} of ${S.n} right &middot; ${pct}%${S.best >= 3 ? " &middot; best run " + S.best : ""}</div>
-          <div class="sg-note" style="margin-bottom:8px">${S.ptN} practice-exam patterns, ${S.n - S.ptN} beyond the practice exam.</div>
+          <div class="sg-note" style="margin-bottom:8px">${fmtT(took)} on the clock${S.n ? ", about " + Math.round(took / 1000 / S.n) + "s a question" : ""} &middot; ${S.ptN} practice-exam patterns, ${S.n - S.ptN} beyond the practice exam.</div>
           <span class="qz-bar" style="display:block"><i style="width:${pct}%"></i></span>
         </div>
         <h5>Where you stand, across everything you have answered</h5>
@@ -7815,7 +8098,7 @@ function sgRegister(courseId, mod){
             <div class="qz-exp"><b>${"ABCD"[q.a]}. ${escHtml(q.c[q.a])}</b><br>${escHtml(q.e)}</div>
           </div>`).join("")}` : ""}
         <div class="qz-row" style="margin-top:16px">
-          <button type="button" class="sg-btn" id="qzAgain">Keep practicing</button>
+          <button type="button" class="sg-btn pri" id="qzAgain">Keep practicing</button>
           ${weak.length ? '<button type="button" class="sg-btn" id="qzWeak2">Weak topics only</button>' : ""}
           <button type="button" class="sg-btn" id="qzHome">Back to my record</button>
         </div>`;
@@ -7823,7 +8106,7 @@ function sgRegister(courseId, mod){
       const w2 = root.querySelector("#qzWeak2");
       if(w2) w2.onclick = () => start(weak);
       root.querySelector("#qzHome").onclick = home;
-      root.parentNode.scrollTop = 0;
+      if(root.parentNode) root.parentNode.scrollTop = 0;
     }
   }
 
