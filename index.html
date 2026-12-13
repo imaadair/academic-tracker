@@ -2113,23 +2113,23 @@
    Do not remove or rename any fields — the page reads them directly.
    "position" is now just a focus label; it no longer limits what counts.
    ====================================================================== */
-const LAST_AUTO_CHECK = "2026-12-12";
+const LAST_AUTO_CHECK = "2026-12-13";
 
 const COMPANIES = [
-  {id:"netflix", company:"Netflix", position:"Summer Internship", expected:"2026-08-25", note:"Rolling, posts from late Aug", url:"https://explore.jobs.netflix.net/careers?query=intern", status:"open", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Netflix_ContentStrategy.docx", postings:[{title:"Software Engineer Intern - Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790318904468", found:"2026-10-20", loc:{"label":"Los Gatos, CA","nyc":false,"remote":false}}, {title:"Machine Learning/AI Scientist Intern (PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819645", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}, {title:"Machine Learning/AI Engineer Intern (Master's or PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819644", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}]},
-  {id:"nbcu", company:"NBCUniversal", position:"Summer Internship Program", expected:"2026-09-15", note:"APPLIED 2026-11-16 to all 4 roles via SmartRecruiters guest Easy Apply: Film Production & Development, Program Management & Operations, Universal TV Marketing/Comms/Brand Strategy, and Finance. Each got the universal resume, its own cover letter, and the Syracuse advising transcript. Confirmation emails go to [redacted]. ALSO already applied independently (confirmations seen 2026-11-16): The Tonight Show Starring Jimmy Fallon Internships, and Advertising & Program Standards Internships. Running total at NBCU: 6 applications. Do not re-apply to these.", url:"https://www.nbcunicareers.com", status:"applied", appliedDate:"2026-11-16", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_NBCUniversal.docx", coverFile:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Production.docx", altDocs:[{label:"Finance", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Finance.docx"}, {label:"Program Mgmt & Ops", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_ProgramManagementOps.docx"}, {label:"UTV Marketing & Brand Strategy", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_UTV_MarketingBrandStrategy.docx"}], postings:[{title:"Universal Studios Hollywood, Universal Creative, Placemaking Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165859829", found:"2026-12-07", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165802669", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Reporter Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165801504", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Audio & Video Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163605409", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Production Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604904", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Operations, Environmental Health & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604659", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Global Brand and Commercial, Owned Channels & Commerce Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604049", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163603019", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy, Business Analytics & Industrial Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163602429", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Quality & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163601600", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Distribution Center Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163600599", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Technical Services, Mechanical Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163583264", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut, CT LIVE! Lifestyle Program Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162317315", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162315360", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo CT Multiplatform Creative Services Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162316389", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312217", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Weather/Meteorology Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162314763", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312681", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBCU Chicago Digital Editorial Intern – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000160930370", found:"2026-11-11", loc:{"label":"Chicago, IL","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Sales & Digital Media Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159988539", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159950181", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Programming Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947792", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Production Assistant Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947900", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}]},
-  {id:"wbd_media", company:"Warner Bros. Discovery", position:"Development/Production Internship", expected:"2027-01-15", note:"Media/dev track opens later than tech track", url:"https://careers.wbd.com/global/en/internship-opportunities", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WBD_Development.docx", postings:[]},
-  {id:"paramount", company:"Paramount", position:"TV/Film Development Internship", expected:"2026-10-15", note:"Deadline typically late Dec/early Jan", url:"https://www.paramount.com/careers", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Paramount_TVFilmDevelopment.docx", postings:[]},
-  {id:"a24", company:"A24", position:"Development Internship", expected:"2027-02-15", note:"500–1,500 applicants per seat", url:"https://a24films.com", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_A24_Development.docx", postings:[]},
-  {id:"disney", company:"Disney", position:"Entertainment + Corp. Strategy focus — all departments scanned", expected:"2026-09-15", note:"Merged Entertainment & CSBDT rows. Summer 2027 reqs have started appearing — postings here sometimes come down inside a week.", url:"https://www.disneycareers.com/en/search-jobs/Summer%202027/", status:"open", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Disney_Entertainment.docx", altDocs:[{label:"Strategy / CSBDT", resume:"files/Ima_Kennerly_Resume_Strategy.docx", cover:"files/Ima_Kennerly_CoverLetter_Disney_CSBDT_Strategy.docx"}], postings:[{title:"Technical Product Management Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/orlando/technical-product-management-intern-summer-2027/391/104493830304", found:"2026-12-12", loc:{"label":"Orlando, FL","nyc":false,"remote":false}}, {title:"Product Management Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/orlando/product-management-intern-summer-2027/391/104489701280", found:"2026-12-12", loc:{"label":"Orlando, FL","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/new-york/finance-intern-summer-2027/391/104148139728", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/burbank/finance-intern-summer-2027/391/104148139776", found:"2026-12-04", loc:{"label":"Burbank, CA","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/bristol/finance-intern-summer-2027/391/104148136096", found:"2026-12-04", loc:{"label":"Bristol, CT","nyc":false,"remote":false}}]},
-  {id:"sony", company:"Sony Pictures", position:"Emerging Talent — Content Strategy & Acquisition", expected:"2026-10-01", note:"Fall, following NBCU/Netflix", url:"https://www.sonypicturesjobs.com/internships", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_Strategy.docx", coverFile:"files/Ima_Kennerly_CoverLetter_SonyPictures_ContentStrategy.docx", postings:[]},
-  {id:"uta", company:"UTA", position:"Summer Internship Program", expected:"2026-10-01", note:"Built for college juniors", url:"https://www.unitedtalent.com/careers", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_UTA_SummerInternship.docx", postings:[]},
-  {id:"caa", company:"CAA", position:"Summer Internship Program", expected:"2026-10-01", note:"Also targets juniors", url:"https://www.caa.com/careers/internships", status:"open", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_CAA_SummerInternship.docx", postings:[{title:"Summer 2027 Brand Management Internship", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Summer-2027-Brand-Management-Internship_JR9528", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"CAA ICON Strategic Advisory Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Strategic-Advisory-Intern---Summer-2027--Denver--CO-_JR9390-1", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Sports Data Analytics Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Data-Analytics-Intern---Summer-2027--Denver--CO-_JR9391", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Charlotte, NC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Charlotte--NC-_JR9394-1", found:"2026-10-20", loc:{"label":"Charlotte, NC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Washington DC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Washington-DC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Washington-DC-_JR9392-1", found:"2026-10-20", loc:{"label":"Washington, DC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Oklahoma City, OK)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Oklahoma-City-OK/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Oklahoma-City--OK-_JR9393-1", found:"2026-10-20", loc:{"label":"Oklahoma City, OK","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (San Jose, CA)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/San-Jose-CA/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--San-Jose--CA-_JR9396-1", found:"2026-10-20", loc:{"label":"San Jose, CA","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Salt Lake City, UT)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Salt-Lake-City-UT/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Salt-Lake-City--UT-_JR9395-1", found:"2026-10-20", loc:{"label":"Salt Lake City, UT","nyc":false,"remote":false}}]},
-  {id:"wme", company:"WME (Endeavor)", position:"Summer Internship Program", expected:"2026-10-01", note:"Rotational, ends in pitch", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP", status:"open", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WME_SummerInternship.docx", postings:[{title:"Intern, Comedy", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Comedy_JR29088-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Books", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Books_JR29086-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Theater", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Theater_JR29075-3", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Contemporary-Music_JR29079-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/CA-Beverly-Hills---9601-Wilshire/Intern--Contemporary-Music_JR29077", found:"2026-12-12", loc:{"label":"Beverly Hills, CA","nyc":false,"remote":false}}, {title:"Intern, Country Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/TN-Nashville---1201-Demonbreun/Intern--Country-Music_JR29073-4", found:"2026-12-12", loc:{"label":"Nashville, TN","nyc":false,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/FL-Coral-Gables/Intern--Contemporary-Music_JR29081-3", found:"2026-12-12", loc:{"label":"Coral Gables, FL","nyc":false,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/London---New-Oxford-Street/Intern--Contemporary-Music_JR29082-2", found:"2026-12-12", loc:{"label":"London, UK","nyc":false,"remote":false}}]},
-  {id:"blumhouse", company:"Blumhouse", position:"Development/Production Internship", expected:"2027-02-01", note:"Paid, in-person LA only", url:"https://www.blumhouse.com", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Blumhouse_DevelopmentProduction.docx", postings:[]},
-  {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
-  {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
-  {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
+  {id:"netflix", company:"Netflix", position:"Summer Internship", expected:"2026-08-25", note:"Rolling, posts from late Aug", url:"https://explore.jobs.netflix.net/careers?query=intern", status:"open", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Netflix_ContentStrategy.docx", postings:[{title:"Software Engineer Intern - Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790318904468", found:"2026-10-20", loc:{"label":"Los Gatos, CA","nyc":false,"remote":false}}, {title:"Machine Learning/AI Scientist Intern (PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819645", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}, {title:"Machine Learning/AI Engineer Intern (Master's or PhD), Summer 2027", url:"https://explore.jobs.netflix.net/careers/job/790319819644", found:"2026-12-02", loc:{"label":"Los Gatos, CA; Los Angeles, CA; New York, NY","nyc":true,"remote":false}}]},
+  {id:"nbcu", company:"NBCUniversal", position:"Summer Internship Program", expected:"2026-09-15", note:"APPLIED 2026-11-16 to all 4 roles via SmartRecruiters guest Easy Apply: Film Production & Development, Program Management & Operations, Universal TV Marketing/Comms/Brand Strategy, and Finance. Each got the universal resume, its own cover letter, and the Syracuse advising transcript. Confirmation emails go to [redacted]. ALSO already applied independently (confirmations seen 2026-11-16): The Tonight Show Starring Jimmy Fallon Internships, and Advertising & Program Standards Internships. Running total at NBCU: 6 applications. Do not re-apply to these.", url:"https://www.nbcunicareers.com", status:"applied", appliedDate:"2026-11-16", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_NBCUniversal.docx", coverFile:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Production.docx", altDocs:[{label:"Finance", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_Finance.docx"}, {label:"Program Mgmt & Ops", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_ProgramManagementOps.docx"}, {label:"UTV Marketing & Brand Strategy", resume:"files/Ima_Kennerly_Resume_NBCUniversal.docx", cover:"files/Ima_Kennerly_CoverLetter_NBCUniversal_UTV_MarketingBrandStrategy.docx"}], postings:[{title:"Universal Studios Hollywood, Universal Creative, Placemaking Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165859829", found:"2026-12-07", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165802669", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Reporter Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000165801504", found:"2026-12-07", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Audio & Video Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163605409", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Entertainment Creative Development, Production Design Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604904", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Operations, Environmental Health & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604659", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Global Brand and Commercial, Owned Channels & Commerce Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163604049", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163603019", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Finance & Strategy, Business Analytics & Industrial Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163602429", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Quality & Safety Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163601600", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Food & Beverage, Food Distribution Center Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163600599", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"Universal Studios Hollywood, Technical Services, Mechanical Engineering Internship – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000163583264", found:"2026-11-25", loc:{"label":"Universal City, CA","nyc":false,"remote":false}}, {title:"NBC Connecticut, CT LIVE! Lifestyle Program Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162317315", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162315360", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo CT Multiplatform Creative Services Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162316389", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Telemundo Connecticut Sales Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312217", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Weather/Meteorology Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162314763", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBC Connecticut Digital Producer Internships - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000162312681", found:"2026-11-19", loc:{"label":"Hartford, CT","nyc":false,"remote":false}}, {title:"NBCU Chicago Digital Editorial Intern – Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000160930370", found:"2026-11-11", loc:{"label":"Chicago, IL","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Sales & Digital Media Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159988539", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Marketing Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159950181", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Programming Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947792", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}, {title:"NBC Sports Bay Area & California - Production Assistant Intern - Summer 2027", url:"https://jobs.smartrecruiters.com/NBCUniversal3/744000159947900", found:"2026-11-06", loc:{"label":"San Francisco, CA","nyc":false,"remote":false}}]},
+  {id:"wbd_media", company:"Warner Bros. Discovery", position:"Development/Production Internship", expected:"2027-01-15", note:"Media/dev track opens later than tech track", url:"https://careers.wbd.com/global/en/internship-opportunities", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WBD_Development.docx", postings:[]},
+  {id:"paramount", company:"Paramount", position:"TV/Film Development Internship", expected:"2026-10-15", note:"Deadline typically late Dec/early Jan", url:"https://www.paramount.com/careers", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Paramount_TVFilmDevelopment.docx", postings:[]},
+  {id:"a24", company:"A24", position:"Development Internship", expected:"2027-02-15", note:"500–1,500 applicants per seat", url:"https://a24films.com", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_A24_Development.docx", postings:[]},
+  {id:"disney", company:"Disney", position:"Entertainment + Corp. Strategy focus — all departments scanned", expected:"2026-09-15", note:"Merged Entertainment & CSBDT rows. Summer 2027 reqs have started appearing — postings here sometimes come down inside a week.", url:"https://www.disneycareers.com/en/search-jobs/Summer%202027/", status:"open", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Disney_Entertainment.docx", altDocs:[{label:"Strategy / CSBDT", resume:"files/Ima_Kennerly_Resume_Strategy.docx", cover:"files/Ima_Kennerly_CoverLetter_Disney_CSBDT_Strategy.docx"}], postings:[{title:"Technical Product Management Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/orlando/technical-product-management-intern-summer-2027/391/104493830304", found:"2026-12-12", loc:{"label":"Orlando, FL","nyc":false,"remote":false}}, {title:"Product Management Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/orlando/product-management-intern-summer-2027/391/104489701280", found:"2026-12-12", loc:{"label":"Orlando, FL","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/new-york/finance-intern-summer-2027/391/104148139728", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/burbank/finance-intern-summer-2027/391/104148139776", found:"2026-12-04", loc:{"label":"Burbank, CA","nyc":false,"remote":false}}, {title:"Finance Intern, Summer 2027", url:"https://www.disneycareers.com/en/job/bristol/finance-intern-summer-2027/391/104148136096", found:"2026-12-04", loc:{"label":"Bristol, CT","nyc":false,"remote":false}}]},
+  {id:"sony", company:"Sony Pictures", position:"Emerging Talent — Content Strategy & Acquisition", expected:"2026-10-01", note:"Fall, following NBCU/Netflix", url:"https://www.sonypicturesjobs.com/internships", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_Strategy.docx", coverFile:"files/Ima_Kennerly_CoverLetter_SonyPictures_ContentStrategy.docx", postings:[]},
+  {id:"uta", company:"UTA", position:"Summer Internship Program", expected:"2026-10-01", note:"Built for college juniors", url:"https://www.unitedtalent.com/careers", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_UTA_SummerInternship.docx", postings:[]},
+  {id:"caa", company:"CAA", position:"Summer Internship Program", expected:"2026-10-01", note:"Also targets juniors", url:"https://www.caa.com/careers/internships", status:"open", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_CAA_SummerInternship.docx", postings:[{title:"Summer 2027 Brand Management Internship", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/New-York-NY/Summer-2027-Brand-Management-Internship_JR9528", found:"2026-12-04", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"CAA ICON Strategic Advisory Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Strategic-Advisory-Intern---Summer-2027--Denver--CO-_JR9390-1", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Sports Data Analytics Intern – Summer 2027 (Denver, CO)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Denver-CO/CAA-ICON-Data-Analytics-Intern---Summer-2027--Denver--CO-_JR9391", found:"2026-10-20", loc:{"label":"Denver, CO","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Charlotte, NC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Charlotte--NC-_JR9394-1", found:"2026-10-20", loc:{"label":"Charlotte, NC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Washington DC)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Washington-DC/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Washington-DC-_JR9392-1", found:"2026-10-20", loc:{"label":"Washington, DC","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Oklahoma City, OK)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Oklahoma-City-OK/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Oklahoma-City--OK-_JR9393-1", found:"2026-10-20", loc:{"label":"Oklahoma City, OK","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (San Jose, CA)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/San-Jose-CA/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--San-Jose--CA-_JR9396-1", found:"2026-10-20", loc:{"label":"San Jose, CA","nyc":false,"remote":false}}, {title:"CAA ICON Owner’s Representative / Construction Project Management Intern – Summer 2027 (Salt Lake City, UT)", url:"https://caa.wd1.myworkdayjobs.com/Careers/job/Salt-Lake-City-UT/CAA-ICON-Owner-s-Representative---Construction-Project-Management-Intern---Summer-2027--Salt-Lake-City--UT-_JR9395-1", found:"2026-10-20", loc:{"label":"Salt Lake City, UT","nyc":false,"remote":false}}]},
+  {id:"wme", company:"WME (Endeavor)", position:"Summer Internship Program", expected:"2026-10-01", note:"Rotational, ends in pitch", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP", status:"open", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_Agency.docx", coverFile:"files/Ima_Kennerly_CoverLetter_WME_SummerInternship.docx", postings:[{title:"Intern, Comedy", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Comedy_JR29088-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Books", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Books_JR29086-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Theater", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Theater_JR29075-3", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/NY-New-York---11-Madison/Intern--Contemporary-Music_JR29079-2", found:"2026-12-12", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/CA-Beverly-Hills---9601-Wilshire/Intern--Contemporary-Music_JR29077", found:"2026-12-12", loc:{"label":"Beverly Hills, CA","nyc":false,"remote":false}}, {title:"Intern, Country Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/TN-Nashville---1201-Demonbreun/Intern--Country-Music_JR29073-4", found:"2026-12-12", loc:{"label":"Nashville, TN","nyc":false,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/FL-Coral-Gables/Intern--Contemporary-Music_JR29081-3", found:"2026-12-12", loc:{"label":"Coral Gables, FL","nyc":false,"remote":false}}, {title:"Intern, Contemporary Music", url:"https://wmeimg.wd1.myworkdayjobs.com/WMEGRP/job/London---New-Oxford-Street/Intern--Contemporary-Music_JR29082-2", found:"2026-12-12", loc:{"label":"London, UK","nyc":false,"remote":false}}]},
+  {id:"blumhouse", company:"Blumhouse", position:"Development/Production Internship", expected:"2027-02-01", note:"Paid, in-person LA only", url:"https://www.blumhouse.com", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Blumhouse_DevelopmentProduction.docx", postings:[]},
+  {id:"anon", company:"Anonymous Content", position:"Development Internship", expected:null, note:"Rolling/seasonal — check monthly", url:"https://www.anonymouscontent.com/careers/", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_AnonymousContent_Development.docx", postings:[]},
+  {id:"dirty", company:"Dirty Films", position:"Development Internship", expected:null, note:"Rolling — check monthly. Site has no formal careers page; status unverifiable.", url:"https://dirtyfilms.com", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_DirtyFilms_Development.docx", postings:[]},
+  {id:"lionsgate", company:"Lionsgate", position:"TV Scripted Development Internship", expected:"2027-01-26", note:"Deadline mid–late Feb", url:"https://jobs.lionsgate.com/Lionsgate/go/Lionsgate-Internships/9552700/", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_ProductionDevelopment.docx", coverFile:"files/Ima_Kennerly_CoverLetter_Lionsgate_TVDevelopment.docx", postings:[]},
   /* FOX verified 2026-12-08 directly from her Workday Candidate Home (5 applications,
      Active). Status per req, straight off that page:
        R50034005  FOX Corporation, New York          Application Received  Oct 7 2026
@@ -2146,7 +2146,7 @@ const COMPANIES = [
      postings[] below rather than copied, so no role is listed in two places. */
   {id:"msg", company:"MSG Entertainment", position:"Summer 2027 Student Associate Program", expected:"2026-12-01", note:"APPLIED 2026-12-08 to three Student Associate roles through Greenhouse: Productions Talent Management (req 28114), Strategy and Partnerships Operations (req 28169), and Creative Operations (req 28122). Each got the Manley resume and its own cover letter. Confirmations came from no-reply@msg.com, so there is no human address to follow up with. MSG student associate hiring runs through the winter for a summer start.", url:"https://www.msgentertainment.com/jobs/?department=Student+Opportunities+%28Internships%29&location=", status:"applied", appliedDate:"2026-12-08", lastChecked:"2026-12-10", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_MSG_ProductionsTalentManagement.pdf", altDocs:[{label:"Strategy & Partnerships Ops", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_StrategyPartnershipsOperations.pdf"}, {label:"Creative Operations", resume:"files/Ima_Kennerly_Resume_Manley_2026.pdf", cover:"files/Ima_Kennerly_CoverLetter_MSG_CreativeOperations.pdf"}], postings:[{title:"Productions Talent Management \u2013 Summer 2027 Student Associate (applied)", url:"https://www.msgentertainment.com/jobs/productions-talent-management-summer-2027-student-associate-new-york-city-ny/", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Strategy and Partnerships Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5308884007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Creative Operations \u2013 Summer 2027 Student Associate (applied)", url:"https://job-boards.greenhouse.io/embed/job_app?for=msgentertainmentholdingsllc&token=5312461007", found:"2026-12-08", loc:{"label":"New York, NY","nyc":true,"remote":false}}]},
   {id:"amc", company:"AMC Networks", position:"Summer Intern Program \u2014 Programming & Production", expected:"2026-11-19", note:"APPLIED 2026-12-07 to Summer Intern, Programming & Production (req R-5059) through Workday; confirmation from amcn@myworkday.com at 9:52 PM, so no human address to follow up with. 10-week paid program, Jun 7 to Aug 13 2027, NYC with a Santa Monica option. The Marketing intern role below is still open and NOT applied to.", url:"https://amcn.wd5.myworkdayjobs.com/amcnetworks", status:"applied", appliedDate:"2026-12-07", lastChecked:"2026-12-10", resumeFile:"files/Ima_Kennerly_Resume_Manley_2026.pdf", coverFile:"files/Ima_Kennerly_CoverLetter_AMCNetworks_ProgrammingProduction.docx", postings:[]},
-  {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-12", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
+  {id:"laika", company:"LAIKA Studios", position:"Production Management Internship", expected:"2027-03-02", note:"You have an internal connection — highest-leverage lead", url:"https://www.laika.com/careers", status:"notopen", lastChecked:"2026-12-13", resumeFile:"files/Ima_Kennerly_Resume_LAIKA.docx", coverFile:"files/Ima_Kennerly_CoverLetter_LAIKA_ProductionManagement.docx", postings:[]},
 ];
 /* ==================== END AUTOMATED-CHECK DATA BLOCK ==================== */
 
@@ -2634,7 +2634,10 @@ const DISCOVERED = [
    why:"NYC film development desk reporting to the Director, Film Development; Jun 7 to Aug 13, 2027, $17 to $19.50/hr; applications close Jan 25, 2027. Verify the company first: its site claims The Witcher as a credit."},
   {id:"d-amazonmgm-creative-asst", company:"Amazon MGM Studios / Prime Video", title:"Creative Assistant Intern, Prime Video & Amazon MGM Studios – Summer 2027", url:"https://www.amazon.jobs/en/jobs/10627301/creative-assistant-intern-prime-video-amazon-mgm-studios-summer-2027",
    location:{"label":"Culver City, CA","nyc":false,"remote":false}, found:"2026-12-12",
-   why:"Studio creative-exec support across development, casting and production; 12 weeks from May 24 or Jun 7, 2027, for students graduating May to Sep 2028. Strong development fit but LA-local only."}
+   why:"Studio creative-exec support across development, casting and production; 12 weeks from May 24 or Jun 7, 2027, for students graduating May to Sep 2028. Strong development fit but LA-local only."},
+  {id:"d-jomboy-content-prod", company:"Jomboy Media", title:"Content Production Internship - Summer 2027", url:"https://job-boards.greenhouse.io/jomboymedia/jobs/4478128009",
+   location:{"label":"New York, NY","nyc":true,"remote":false}, found:"2026-12-13",
+   why:"NYC digital media studio; hands-on production support for producers and editors on shows, live events and social, May 24 to Aug 20, 2027. Unpaid for school credit and sports-comedy, so a production-reps backup rather than a development role."}
 ];
 
 const CLASS_SCHEDULE = [
@@ -2767,7 +2770,7 @@ const MESSAGE_ALERTS = [
    chapter, homework problem set, multi-part project) — not a scraped stat.
    The daily sync task assigns one to every new item it adds (see its
    SKILL.md), so this should stay populated going forward.
-   Last checked: 2026-12-12.
+   Last checked: 2026-12-13.
    source:"acc-schedule" marks entries taken from ACC 201's authoritative
    "Course Schedule updated 9/8/2026" document on Blackboard rather than from
    the Calendar feed — the professor has published these dates but hasn't
@@ -2778,7 +2781,7 @@ const MESSAGE_ALERTS = [
    Blackboard already uses; the Managerial ones ("Chapter M:N") are a
    reasoned guess at the same pattern and may need retitling on first sync.
    ====================================================================== */
-const LAST_BLACKBOARD_CHECK = "2026-12-12";
+const LAST_BLACKBOARD_CHECK = "2026-12-13";
 
 const BLACKBOARD_ASSIGNMENTS = [
   {id:"bb-hnr350-1", courseId:"hnr350", title:"Homework, week of Aug 23 — Reading: Visual Culture (Boylan); Writing: Personal Reflective (PR)", date:"2026-08-26", estimatedMinutes:60},
@@ -8468,7 +8471,7 @@ function sgRegister(courseId, mod){
   ];
   NOTES.forEach(r => {
     Q.push({id:Q.length, cat:NT, sec:r.sec, ln:1,
-      q:"Class / screening note: “" + r.t + "”. Give a short interpretation of this note (what it shows), and state the theme or how it connects to other events.",
+      q:"Class / screening note: " + wrapT(r.t) + ". Give a short interpretation of this note (what it shows), and state the theme or how it connects to other events.",
       a:"What it was: " + r.c + " Interpretation: " + r.i,
       keys:r.k.map(k => D(k, k)),
       src:"Notes § " + r.sec.split(".")[0]});
@@ -8591,7 +8594,7 @@ function sgRegister(courseId, mod){
       g.rows.push(r);
     });
     groups.forEach(g => {
-      const names = g.rows.map(r => "“" + r.t.replace(/\s+/g, " ").trim() + "”").join("; ");
+      const names = g.rows.map(r => wrapT(r.t.replace(/\s+/g, " ").trim())).join("; ");
       const q = "We screened and discussed these in class: " + names + ". Explain what each one showed, how they relate to each other, and what they tell us about the period (" + g.sec.replace(/^\d\.\s*/, "").replace(/\s*\(pp?\..*\)/, "") + ").";
       const a = g.rows.map(r => r.t.replace(/\s+/g, " ").trim() + " — " + r.c + " " + r.i).join("\n\n") + "\n\n" + theme[g.k];
       const keys = [];
@@ -8605,7 +8608,7 @@ function sgRegister(courseId, mod){
   NOTES.forEach(r => {
     const t = r.t.replace(/\s+/g, " ").trim();
     Q.push({id:Q.length, cat:XE, sec:r.sec, ln:1,
-      q:"From class and the screenings: “" + t + "”. Explain what it showed, how it connects to the other items in your notes, and what it says about the period.",
+      q:"From class and the screenings: " + wrapT(t) + ". Explain what it showed, how it connects to the other items in your notes, and what it says about the period.",
       a:"What it was: " + r.c + " Connection and meaning: " + r.i,
       keys:r.k.map(k => D(k, k)),
       src:"Notes § " + r.sec.split(".")[0]});
@@ -8786,7 +8789,19 @@ function sgRegister(courseId, mod){
     "led to","turned into","made possible","set up","paved the way","opened the door",
     "echo","echoes","mirror","mirrors","reversal","the reverse","runs the other way",
     "ties them","tie them together","connects them","connect them","the thread",
-    "one explains the other","the first made the second","because of the first");
+    "one explains the other","the first made the second","because of the first",
+    /* ordinary causal and consequential English: this is how a link is
+       actually written, and refusing to count it was marking style, not
+       understanding */
+    "reflect","reflective of","reflects","shows how","shows that","which is why","this is why",
+    "that is why","explains why","explains how","as it started","started to","began to",
+    "resulted in","results in","meant that","means that","caused","drove","pushed",
+    "forced","allowed","helped","contributed","gave way to","came out of","out of this",
+    "because of","as a result","consequently","so that","which let","which meant",
+    "part of a wider","part of the same","example of","case of","symptom of","sign of",
+    "putting","brought into","into the public","at the time of","around the time",
+    "during the same","at the same time","alongside","parallel","just as","much like",
+    "similar","similarly","compared");
 
   /* ---- flatten the book into one chapter list, tagged ---- */
   const CHAPS = [];
@@ -8830,6 +8845,40 @@ function sgRegister(courseId, mod){
 
   const G = [];   // generated questions
   const gid = () => 100000 + G.length;
+  /* Several notes are themselves quotations, so wrapping them in quotes
+     again produced ""One can only be angry..."". Strip what is already there. */
+  function qt(t){
+    const x = String(t).trim();
+    // Only strip quotes that wrap the WHOLE thing. "I Love Lucy": Lucy has
+    // her baby opens with a quote it never closes at the end, and chopping
+    // that would leave the show title unbalanced.
+    const m = x.match(/^["\u201C]([\s\S]*)["\u201D]$/);
+    return m ? m[1].trim() : x;
+  }
+  /* A note that is itself a quotation, or that carries a quoted show title,
+     should not be wrapped in another pair of quotes. */
+  function wrapT(t){
+    const x = qt(t);
+    return /["\u201C\u201D]/.test(x) ? x : "\u201C" + x + "\u201D";
+  }
+
+  /* The words the question actually showed her for this chapter. A question
+     that says the chapter is about "news documentaries" must give credit for
+     an answer about news documentaries, even when the key turns on a
+     sharper specific she was never shown. */
+  const MAINSTOP = {the:1,and:1,for:1,with:1,that:1,this:1,from:1,into:1,over:1,under:1,
+    their:1,there:1,were:1,was:1,but:1,not:1,its:1,his:1,her:1,had:1,have:1,has:1,
+    about:1,after:1,before:1,while:1,when:1,what:1,which:1,than:1,then:1,also:1,more:1,
+    most:1,some:1,such:1,very:1,new:1,now:1,one:1,two:1,television:1,tv:1,show:1,shows:1};
+  function mainTerms(main){
+    const seen = {}, out = [];
+    String(main || "").toLowerCase().split(/[^a-z0-9-]+/).forEach(w => {
+      if(w.length < 4 || MAINSTOP[w] || seen[w]) return;
+      seen[w] = 1; out.push(w);
+    });
+    return out;
+  }
+
   const GCH = "Chapter check", GNB = "Notes to the book", GNN = "Note to note",
         GBB = "Across the book", GTH = "Theme across the course", GNS = "Note in context";
 
@@ -8876,12 +8925,12 @@ function sgRegister(courseId, mod){
     choose(cands, nt.i, 2, 0.5).forEach(x => {
       const c = x.c;
       G.push({id:gid(), cat:GNB, gen:1, tags:hardOverlap(nt.tags, c.tags), chap:c.n, sec:nt.sec,
-        q:"In class you had “" + nt.t + "” (" + nt.c + "). Ch. " + c.n + " covers: " + c.main +
+        q:"In class you had " + wrapT(nt.t) + " (" + nt.c + "). Ch. " + c.n + " covers: " + c.main +
           " Connect the two: what does the screening show that the chapter explains, or the other way round?",
         a:"The note's point: " + nt.interp + " The chapter's point: " + c.main +
           linkBook(hardOverlap(nt.tags, c.tags)),
-        keys:[DH("the point of " + nt.t, nt.interp, ...nt.k),
-              Object.assign({}, c.ck[0]),
+        keys:[DH("the point of " + qt(nt.t), nt.interp, ...nt.k),
+              Object.assign({}, c.ck[0], {soft:mainTerms(c.main)}),
               LINK()],
         src:"Notes · " + nt.sec.split(".")[0] + " + Ch. " + c.n, pg:nt.t});
     });
@@ -8899,9 +8948,8 @@ function sgRegister(courseId, mod){
   }
   function linkBook(tags){
     const th = themeNames(tags);
-    return th
-      ? " What ties them: both sit under " + th + ". The screening is the case you can see; the chapter is the condition that made it possible."
-      : " What ties them: the screening is the case you can see, and the chapter is the condition that made it possible.";
+    return " What ties them: " + (th ? "both belong to " + th + ". " : "")
+      + "The screening is the single case you can watch; the chapter is the condition that let it happen, which is why the note reads as an example of the period rather than an oddity.";
   }
   function linkNotes(tags, secA, secB){
     const th = themeNames(tags);
@@ -8921,8 +8969,8 @@ function sgRegister(courseId, mod){
       if(seenNN[key]) return;
       seenNN[key] = 1;
       G.push({id:gid(), cat:GNN, gen:1, tags:hardOverlap(nt.tags, o.tags), sec:nt.sec,
-        q:"Two things from different parts of the semester: “" + nt.t + "” (" + nt.sec.replace(/^\d+\. /, "") +
-          ") and “" + o.t + "” (" + o.sec.replace(/^\d+\. /, "") +
+        q:"Two things from different parts of the semester: " + wrapT(nt.t) + " (" + nt.sec.replace(/^\d+\. /, "") +
+          ") and " + wrapT(o.t) + " (" + o.sec.replace(/^\d+\. /, "") +
           "). What do they have in common, and what changed between them?",
         a:"First: " + nt.interp + " Second: " + o.interp +
           linkNotes(hardOverlap(nt.tags, o.tags), nt.sec, o.sec),
@@ -8961,7 +9009,7 @@ function sgRegister(courseId, mod){
   NTAG.forEach(nt => {
     const ctx = ctxFor(nt.sec);
     G.push({id:gid(), cat:GNS, gen:1, tags:nt.tags, sec:nt.sec,
-      q:"Put \u201C" + nt.t + "\u201D in context. What was going on around it, and why does it matter?",
+      q:"Put " + wrapT(nt.t) + " in context. What was going on around it, and why does it matter?",
       a:"What it is: " + nt.c + " Why it matters: " + nt.interp +
         " Context: it belongs to " + ctx[0] + ".",
       keys:[DH("what it is, and the point of it", nt.interp, ...nt.k),
@@ -9221,6 +9269,19 @@ function sgRegister(courseId, mod){
     const alts = key.any.map(a => norm(a).trim()).filter(Boolean);
     // 1.0 — you used one of the words the key was written around
     if(alts.some(a => altHit(n, a))) return {v:1, how:"exact"};
+
+    let best = {v:0, how:"miss"};
+    const take = cand => { if(cand.v > best.v) best = cand; };
+
+    // 0.7 — you engaged with the chapter exactly as the question described
+    // it, but not with the sharper specific the key turns on. The question
+    // showed you one wording; marking that zero would be marking your answer
+    // against a question you were never asked.
+    const soft = (key.soft || []).map(a => norm(a).trim()).filter(Boolean);
+    const softHits = soft.filter(a => altHit(n, a)).length;
+    if(softHits >= 2) take({v:0.7, how:"partial"});
+    else if(softHits === 1) take({v:0.5, how:"partial"});
+
     // up to 0.8 — you said the same thing in different words
     const kc = keyConcepts(key);
     const shared = Object.keys(kc).filter(c => answerConcepts[c]);
@@ -9228,7 +9289,7 @@ function sgRegister(courseId, mod){
       let v = Math.max.apply(null, shared.map(conceptWeight));
       // Two independent concepts agreeing is better evidence than one.
       if(shared.length >= 2) v = Math.min(0.8, v + 0.08);
-      return {v, how:"concept", via:shared};
+      take({v, how:"concept", via:shared});
     }
     // 0.5 — same word family, or a typo away
     const nearStem = alts.some(a => {
@@ -9236,7 +9297,8 @@ function sgRegister(courseId, mod){
       const st = a.slice(0, 5);
       return words.some(w => w.length >= 5 && (w.slice(0, 5) === st || close(w, a)));
     });
-    return nearStem ? {v:0.5, how:"near"} : {v:0, how:"miss"};
+    if(nearStem) take({v:0.5, how:"near"});
+    return best;
   }
 
   const CONNECT_RX = /connect|in common|ties|tie them|link|trace|develop|what changed|the other way round|together/i;
@@ -9303,7 +9365,8 @@ function sgRegister(courseId, mod){
     let ceil = 1;
     if(wc < 10){ flags.push("short"); ceil = Math.min(ceil, 0.42); }
     else if(wc < 20 && isConnect){ flags.push("thin"); ceil = Math.min(ceil, 0.8); }
-    if(isConnect && linkRes && !linkRes.ok) flags.push("nolink");
+    if(isConnect && linkRes && linkRes.v <= 0) flags.push("nolink");
+    else if(isConnect && linkRes && !linkRes.ok) flags.push("weaklink");
     if(!specific && pct > 0.3){ flags.push("vague"); ceil = Math.min(ceil, 0.85); }
 
     /* A question that asks you to name something is not answered by talking
@@ -9356,6 +9419,8 @@ function sgRegister(courseId, mod){
       out.push("That is " + g.wc + " words. On this exam the reasoning is the mark, so write the because, not just the what.");
     if(g.flags.indexOf("nolink") > -1)
       out.push("You named the pieces but not the connection. The question is asking what ties them, which is the part worth the most.");
+    else if(g.flags.indexOf("weaklink") > -1)
+      out.push("You did connect them, but the connection is doing less work than the pieces are. Say in one sentence what the shared pressure is, and the link carries the answer instead of trailing it.");
     else if(g.flags.indexOf("thin") > -1)
       out.push("The link is there but compressed. One more sentence saying why it holds would carry it.");
     if(g.flags.indexOf("offtopic") > -1)
@@ -9363,8 +9428,15 @@ function sgRegister(courseId, mod){
     if(g.flags.indexOf("vague") > -1)
       out.push("Nothing in this is datable. Put in a year, a network or a name so it reads as knowledge rather than impression.");
     g.res.filter(r => !r.ok).forEach(r => {
-      if(r.hint) out.push((r.near ? "Nearly had " : "Missing ") + "“" + r.label + "”: " + r.hint);
-      else out.push((r.near ? "Nearly had " : "Missing ") + "“" + r.label + "” — say something concrete about that.");
+      // "partial" means you answered the chapter the way the question
+      // described it, so say that rather than calling it a miss.
+      const lead = r.how === "partial" ? "Half credit on "
+                 : r.how === "unearned" ? "Not yet earned: "
+                 : r.near ? "Nearly had " : "Missing ";
+      const tail = r.how === "partial"
+        ? "”: you answered the chapter as the question described it. The sharper point it turns on is this one, so name it and the mark is full."
+        : (r.hint ? "”: " + r.hint : "” — say something concrete about that.");
+      out.push(lead + "“" + r.label + tail);
     });
     if(!out.length) out.push("Nothing to add. Every point is in there and it reads like an exam answer.");
     return out;
