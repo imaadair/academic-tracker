@@ -908,6 +908,13 @@
   .qz-bar>i{display:block;height:100%;background:var(--yellow);transition:width .18s ease;}
   .qz-card{border:1px solid var(--hairline);border-radius:var(--radius);padding:15px 18px;margin:12px 0;background:rgba(255,255,255,0.02);}
   .qz-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .qz-data{width:100%;max-width:540px;border-collapse:collapse;margin:2px 0 16px;font-size:13.1px;}
+  .qz-data caption{caption-side:top;text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:0 0 7px;}
+  .qz-data th{text-align:left;font-weight:600;color:var(--dim);border-bottom:1px solid var(--line);padding:5px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  .qz-data th:not(:first-child){text-align:right;}
+  .qz-data td{padding:5px 10px;border-bottom:1px solid var(--line);}
+  .qz-data td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono,ui-monospace,monospace);white-space:nowrap;}
+  .qz-data tbody tr:last-child td{border-bottom:none;}
   .qz-q{font-size:14.5px;line-height:1.55;margin:9px 0 14px;}
   .qz-opt{
     display:block;width:100%;text-align:left;background:none;border:1px solid var(--hairline);
@@ -4620,6 +4627,549 @@ const QUIZ_BANKS = {
             "a": 0,
             "e": "The second half of practice-exam item 20, which handed you both figures. Applied above actual means you charged jobs MORE than you spent: overapplied. Say it as a sentence and the direction stops flipping."
       }
+    ,
+      {
+            "id": "tb1",
+            "t": "flow",
+            "d": 2,
+            "tier": "pt",
+            "q": "Using the Grayson data, what was the cost of the DIRECT materials used in production?",
+            "tbl": {
+                  "cap": "Grayson Manufacturing, year ended December 31",
+                  "rows": [
+                        [
+                              "Raw materials inventory, beginning",
+                              "$ 96,000"
+                        ],
+                        [
+                              "Purchases of raw materials",
+                              "254,000"
+                        ],
+                        [
+                              "Raw materials inventory, ending",
+                              "78,000"
+                        ],
+                        [
+                              "Indirect materials used in production",
+                              "26,000"
+                        ],
+                        [
+                              "Direct labor",
+                              "310,000"
+                        ],
+                        [
+                              "Manufacturing overhead applied",
+                              "372,000"
+                        ],
+                        [
+                              "Work in process inventory, beginning",
+                              "85,000"
+                        ],
+                        [
+                              "Work in process inventory, ending",
+                              "103,000"
+                        ],
+                        [
+                              "Finished goods inventory, beginning",
+                              "64,000"
+                        ],
+                        [
+                              "Finished goods inventory, ending",
+                              "91,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$272,000",
+                  "$246,000",
+                  "$254,000",
+                  "$228,000"
+            ],
+            "a": 1,
+            "e": "Two steps, and the second is the one that gets skipped. Raw materials used = 96,000 + 254,000 - 78,000 = 272,000. But that total includes the 26,000 of indirect materials, which go to overhead, not to direct materials. 272,000 - 26,000 = 246,000. Option A is the figure you stop at if you forget the indirect piece."
+      },
+      {
+            "id": "tb2",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Grayson data, what is the cost of goods MANUFACTURED for the year?",
+            "tbl": {
+                  "cap": "Grayson Manufacturing, year ended December 31",
+                  "rows": [
+                        [
+                              "Raw materials inventory, beginning",
+                              "$ 96,000"
+                        ],
+                        [
+                              "Purchases of raw materials",
+                              "254,000"
+                        ],
+                        [
+                              "Raw materials inventory, ending",
+                              "78,000"
+                        ],
+                        [
+                              "Indirect materials used in production",
+                              "26,000"
+                        ],
+                        [
+                              "Direct labor",
+                              "310,000"
+                        ],
+                        [
+                              "Manufacturing overhead applied",
+                              "372,000"
+                        ],
+                        [
+                              "Work in process inventory, beginning",
+                              "85,000"
+                        ],
+                        [
+                              "Work in process inventory, ending",
+                              "103,000"
+                        ],
+                        [
+                              "Finished goods inventory, beginning",
+                              "64,000"
+                        ],
+                        [
+                              "Finished goods inventory, ending",
+                              "91,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$946,000",
+                  "$928,000",
+                  "$910,000",
+                  "$892,000"
+            ],
+            "a": 2,
+            "e": "Direct materials used 246,000 + direct labor 310,000 + overhead applied 372,000 = 928,000 of total manufacturing costs. Then add BEGINNING work in process and subtract ENDING: 928,000 + 85,000 - 103,000 = 910,000. Option A (946,000) is what you get running the work-in-process adjustment backwards, which is the most common slip on this one."
+      },
+      {
+            "id": "tb3",
+            "t": "flow",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Grayson data, what is the cost of goods SOLD for the year?",
+            "tbl": {
+                  "cap": "Grayson Manufacturing, year ended December 31",
+                  "rows": [
+                        [
+                              "Raw materials inventory, beginning",
+                              "$ 96,000"
+                        ],
+                        [
+                              "Purchases of raw materials",
+                              "254,000"
+                        ],
+                        [
+                              "Raw materials inventory, ending",
+                              "78,000"
+                        ],
+                        [
+                              "Indirect materials used in production",
+                              "26,000"
+                        ],
+                        [
+                              "Direct labor",
+                              "310,000"
+                        ],
+                        [
+                              "Manufacturing overhead applied",
+                              "372,000"
+                        ],
+                        [
+                              "Work in process inventory, beginning",
+                              "85,000"
+                        ],
+                        [
+                              "Work in process inventory, ending",
+                              "103,000"
+                        ],
+                        [
+                              "Finished goods inventory, beginning",
+                              "64,000"
+                        ],
+                        [
+                              "Finished goods inventory, ending",
+                              "91,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$937,000",
+                  "$883,000",
+                  "$910,000",
+                  "$865,000"
+            ],
+            "a": 1,
+            "e": "Cost of goods manufactured is 910,000. Finished goods works the same way as work in process: add beginning, subtract ending. 910,000 + 64,000 - 91,000 = 883,000. Option C is cost of goods manufactured itself, which is the answer to the previous step, not this one."
+      },
+      {
+            "id": "tb4",
+            "t": "job",
+            "d": 2,
+            "tier": "pt",
+            "q": "Using the Wendell data, what predetermined overhead rate did the company use?",
+            "tbl": {
+                  "cap": "Wendell Products, manufacturing overhead",
+                  "rows": [
+                        [
+                              "Estimated total manufacturing overhead",
+                              "$ 1,215,000"
+                        ],
+                        [
+                              "Estimated direct labor hours",
+                              "54,000"
+                        ],
+                        [
+                              "Actual total manufacturing overhead",
+                              "1,274,000"
+                        ],
+                        [
+                              "Actual direct labor hours",
+                              "56,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$22.75 per DLH",
+                  "$23.59 per DLH",
+                  "$22.50 per DLH",
+                  "$21.70 per DLH"
+            ],
+            "a": 2,
+            "e": "The predetermined rate is set BEFORE the year starts, so it uses estimates on both the top and the bottom: 1,215,000 / 54,000 = $22.50 per direct labor hour. Every wrong option here mixes an actual figure into the rate. Actual over actual gives 22.75, actual over estimated gives 23.59, estimated over actual gives 21.70."
+      },
+      {
+            "id": "tb5",
+            "t": "oua",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Wendell data, how much overhead was applied, and was overhead over- or underapplied?",
+            "tbl": {
+                  "cap": "Wendell Products, manufacturing overhead",
+                  "rows": [
+                        [
+                              "Estimated total manufacturing overhead",
+                              "$ 1,215,000"
+                        ],
+                        [
+                              "Estimated direct labor hours",
+                              "54,000"
+                        ],
+                        [
+                              "Actual total manufacturing overhead",
+                              "1,274,000"
+                        ],
+                        [
+                              "Actual direct labor hours",
+                              "56,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$1,260,000 applied; underapplied by $14,000",
+                  "$1,260,000 applied; overapplied by $14,000",
+                  "$1,215,000 applied; underapplied by $59,000",
+                  "$1,260,000 applied; overapplied by $45,000"
+            ],
+            "a": 0,
+            "e": "Applied overhead uses the predetermined rate and the ACTUAL hours: 22.50 x 56,000 = 1,260,000. Compare with actual overhead incurred of 1,274,000. Actual is higher than applied, so not enough was applied: underapplied by 14,000. Underapplied always means the cost was higher than the amount you charged to jobs."
+      },
+      {
+            "id": "tb6",
+            "t": "beh",
+            "d": 2,
+            "tier": "pt",
+            "q": "Using the maintenance data and the high-low method, what is the variable cost per unit handled?",
+            "tbl": {
+                  "cap": "Delivery department, maintenance cost",
+                  "head": [
+                        "Month",
+                        "Units handled",
+                        "Total cost"
+                  ],
+                  "rows": [
+                        [
+                              "January",
+                              "3,200",
+                              "$ 41,600"
+                        ],
+                        [
+                              "February",
+                              "2,400",
+                              "34,400"
+                        ],
+                        [
+                              "March",
+                              "4,100",
+                              "49,700"
+                        ],
+                        [
+                              "April",
+                              "2,900",
+                              "38,900"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$12.12",
+                  "$9.00",
+                  "$14.33",
+                  "$10.50"
+            ],
+            "a": 1,
+            "e": "High-low uses the highest and lowest ACTIVITY months, not the highest and lowest cost. March is the high (4,100 units) and February the low (2,400). Change in cost / change in activity = (49,700 - 34,400) / (4,100 - 2,400) = 15,300 / 1,700 = $9.00. Option A divides the high month's total cost by its units, which mixes fixed cost into a variable rate."
+      },
+      {
+            "id": "tb7",
+            "t": "beh",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the maintenance data, what is the total monthly fixed cost?",
+            "tbl": {
+                  "cap": "Delivery department, maintenance cost",
+                  "head": [
+                        "Month",
+                        "Units handled",
+                        "Total cost"
+                  ],
+                  "rows": [
+                        [
+                              "January",
+                              "3,200",
+                              "$ 41,600"
+                        ],
+                        [
+                              "February",
+                              "2,400",
+                              "34,400"
+                        ],
+                        [
+                              "March",
+                              "4,100",
+                              "49,700"
+                        ],
+                        [
+                              "April",
+                              "2,900",
+                              "38,900"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$36,900",
+                  "$12,800",
+                  "$21,600",
+                  "$15,300"
+            ],
+            "a": 1,
+            "e": "Once the variable rate is $9.00, take either endpoint and strip the variable part out. High month: 49,700 - (9.00 x 4,100) = 49,700 - 36,900 = 12,800. Check it on the low month: 34,400 - (9.00 x 2,400) = 12,800. Matching on both is how you know the rate is right."
+      },
+      {
+            "id": "tb8",
+            "t": "cvp",
+            "d": 2,
+            "tier": "pt",
+            "q": "Using the Lundquist statement, what is the contribution margin ratio?",
+            "tbl": {
+                  "cap": "Lundquist Co., contribution-margin income statement",
+                  "rows": [
+                        [
+                              "Sales (28,000 units)",
+                              "$ 840,000"
+                        ],
+                        [
+                              "Variable expenses",
+                              "504,000"
+                        ],
+                        [
+                              "Contribution margin",
+                              "336,000"
+                        ],
+                        [
+                              "Fixed expenses",
+                              "252,000"
+                        ],
+                        [
+                              "Net operating income",
+                              "$ 84,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "60%",
+                  "40%",
+                  "30%",
+                  "25%"
+            ],
+            "a": 1,
+            "e": "Contribution margin ratio is contribution margin divided by SALES: 336,000 / 840,000 = 40%. Option A is the variable expense ratio (504,000 / 840,000), which is the complement and the usual wrong pick. The two always add to 100%."
+      },
+      {
+            "id": "tb9",
+            "t": "cvp",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Lundquist statement, what are the breakeven sales IN DOLLARS?",
+            "tbl": {
+                  "cap": "Lundquist Co., contribution-margin income statement",
+                  "rows": [
+                        [
+                              "Sales (28,000 units)",
+                              "$ 840,000"
+                        ],
+                        [
+                              "Variable expenses",
+                              "504,000"
+                        ],
+                        [
+                              "Contribution margin",
+                              "336,000"
+                        ],
+                        [
+                              "Fixed expenses",
+                              "252,000"
+                        ],
+                        [
+                              "Net operating income",
+                              "$ 84,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$420,000",
+                  "$630,000",
+                  "$588,000",
+                  "$1,008,000"
+            ],
+            "a": 1,
+            "e": "Breakeven in dollars is fixed expenses divided by the CM RATIO: 252,000 / 0.40 = 630,000. Option A divides by the variable expense ratio of 0.60 instead. Sanity check it: at 630,000 of sales the contribution margin is 630,000 x 0.40 = 252,000, exactly covering fixed costs and leaving zero."
+      },
+      {
+            "id": "tb10",
+            "t": "tgt",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Lundquist statement, what is the margin of safety in dollars?",
+            "tbl": {
+                  "cap": "Lundquist Co., contribution-margin income statement",
+                  "rows": [
+                        [
+                              "Sales (28,000 units)",
+                              "$ 840,000"
+                        ],
+                        [
+                              "Variable expenses",
+                              "504,000"
+                        ],
+                        [
+                              "Contribution margin",
+                              "336,000"
+                        ],
+                        [
+                              "Fixed expenses",
+                              "252,000"
+                        ],
+                        [
+                              "Net operating income",
+                              "$ 84,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$630,000",
+                  "$210,000",
+                  "$336,000",
+                  "$84,000"
+            ],
+            "a": 1,
+            "e": "Margin of safety is how far sales can fall before you hit breakeven: actual sales minus breakeven sales. 840,000 - 630,000 = 210,000, which is 25% of current sales. Option D is net operating income, a different number that happens to sit nearby on the statement."
+      },
+      {
+            "id": "tb11",
+            "t": "lev",
+            "d": 3,
+            "tier": "pt",
+            "q": "Using the Lundquist statement, what is the degree of operating leverage?",
+            "tbl": {
+                  "cap": "Lundquist Co., contribution-margin income statement",
+                  "rows": [
+                        [
+                              "Sales (28,000 units)",
+                              "$ 840,000"
+                        ],
+                        [
+                              "Variable expenses",
+                              "504,000"
+                        ],
+                        [
+                              "Contribution margin",
+                              "336,000"
+                        ],
+                        [
+                              "Fixed expenses",
+                              "252,000"
+                        ],
+                        [
+                              "Net operating income",
+                              "$ 84,000"
+                        ]
+                  ]
+            },
+            "c": [
+                  "4.0",
+                  "2.5",
+                  "0.25",
+                  "10.0"
+            ],
+            "a": 0,
+            "e": "Degree of operating leverage is contribution margin divided by net operating income: 336,000 / 84,000 = 4.0. It is a multiplier, so read it as: a 10% rise in sales produces a 40% rise in net operating income. Option C is the same two numbers divided the wrong way round."
+      },
+      {
+            "id": "tb12",
+            "t": "job",
+            "d": 2,
+            "tier": "pt",
+            "q": "Using the Job 212 cost sheet, what is the total cost of the job?",
+            "tbl": {
+                  "cap": "Job 212, cost sheet",
+                  "rows": [
+                        [
+                              "Direct materials requisitioned",
+                              "$ 14,600"
+                        ],
+                        [
+                              "Direct labor hours worked",
+                              "240"
+                        ],
+                        [
+                              "Direct labor rate per hour",
+                              "$ 21.00"
+                        ],
+                        [
+                              "Predetermined overhead rate, per direct labor hour",
+                              "$ 18.00"
+                        ],
+                        [
+                              "Units completed",
+                              "400"
+                        ]
+                  ]
+            },
+            "c": [
+                  "$19,640",
+                  "$23,960",
+                  "$28,280",
+                  "$24,920"
+            ],
+            "a": 1,
+            "e": "Three pieces. Direct materials 14,600. Direct labor 240 x 21.00 = 5,040. Overhead APPLIED at the predetermined rate on the same hours, 240 x 18.00 = 4,320. Total 23,960, which is $59.90 a unit across 400 units. Option A is prime cost only, leaving overhead off the job entirely."
+      }
     ]
   },
 };
@@ -7985,6 +8535,21 @@ function sgRegister(courseId, mod){
 
     function ask(q){
       const band = ["", "warm-up", "standard", "exam-level"][S.band];
+      /* Several practice-exam items hand you a block of account balances
+         and ask you to pull one figure out of it. Those have to be read as
+         a table, not as a paragraph, so the numbers line up the way they
+         do on the paper. */
+      const qzTable = t => {
+        if(!t || !t.rows || !t.rows.length) return "";
+        const head = t.head
+          ? '<thead><tr>' + t.head.map(h => '<th>' + escHtml(h) + '</th>').join("") + '</tr></thead>'
+          : "";
+        const body = t.rows.map(r => '<tr>' + r.map((cell, i) =>
+          '<td' + (i ? ' class="num"' : '') + '>' + escHtml(cell) + '</td>').join("") + '</tr>').join("");
+        return '<table class="qz-data">'
+          + (t.cap ? '<caption>' + escHtml(t.cap) + '</caption>' : "")
+          + head + '<tbody>' + body + '</tbody></table>';
+      };
       const isPt = q.tier === "pt";
       const tier = isPt
         ? "practice-exam pattern" + (q.pt ? " &middot; item " + q.pt : "")
@@ -7997,6 +8562,7 @@ function sgRegister(courseId, mod){
             <span class="qz-band b${S.band}">${band}</span>
           </div>
           <div class="qz-q">${escHtml(q.q)}</div>
+          ${qzTable(q.tbl)}
           <div id="qzOpts">${q.c.map((o, i) =>
             `<button type="button" class="qz-opt" data-i="${i}"><span class="qz-ltr">${"ABCD"[i]}</span><span>${escHtml(o)}</span></button>`
           ).join("")}</div>
@@ -8255,6 +8821,7 @@ function sgRegister(courseId, mod){
           <div class="qz-card">
             <div class="qz-tag"><span>${escHtml(bank.topics[q.t] || "")}</span></div>
             <div class="qz-q" style="font-size:13.4px;margin:8px 0 8px">${escHtml(q.q)}</div>
+            ${q.tbl ? `<table class="qz-data">${q.tbl.cap ? `<caption>${escHtml(q.tbl.cap)}</caption>` : ""}${q.tbl.head ? `<thead><tr>${q.tbl.head.map(h => `<th>${escHtml(h)}</th>`).join("")}</tr></thead>` : ""}<tbody>${q.tbl.rows.map(r => `<tr>${r.map((cell, i) => `<td${i ? ' class="num"' : ""}>${escHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
             <div class="qz-exp"><b>${"ABCD"[q.a]}. ${escHtml(q.c[q.a])}</b><br>${escHtml(q.e)}</div>
           </div>`).join("")}` : ""}
         <div class="qz-row" style="margin-top:16px">
@@ -8821,6 +9388,8 @@ function sgRegister(courseId, mod){
     for(let i = Q.length - 1; i >= 0; i--){
       if(Q[i].cat === XS && mid.some(m => Q[i].q.startsWith(m))) Q.splice(i, 1);
     }
+    // Renumber so later pushes cannot reuse the ids the splice freed.
+    Q.forEach((q, k) => { q.id = k; });
   }
 
   xs("Name three Ernie Kovacs characters or bits and, in a sentence each, say what they show about the era (think of the Space Race and what TV audiences accepted).","The Nairobi Trio (masked musicians, humanized monkeys) appeared when space chimps were being made into heroes; Percy Dovetonsils leaned on a stereotype of gay men that was acceptable then; his low-budget practical effects (about $20,000 an episode) show limits driving creativity; his Dali-style surrealism treated TV as an art form.",[D("Nairobi Trio / space chimps","nairobi","chimp","monkey","space"),D("Percy Dovetonsils / stereotype","percy","stereotype","gay"),D("low budget creativity","budget","creativ","effects"),D("surrealism / art form","surreal","dali","art")]);
@@ -8831,6 +9400,63 @@ function sgRegister(courseId, mod){
   xs("Which Ole Miss and Little Rock presidents sent troops, and what pattern does that show?","Eisenhower sent troops to Little Rock; JFK called in troops for Ole Miss: both parties used federal force to enforce integration against state governments, and TV carried it.",[D("Eisenhower Little Rock","eisenhower","little rock"),D("JFK Ole Miss","jfk","kennedy","ole miss"),D("federal force vs. state","federal","state","troops")]);
   xs("A sketch showed a raised hand and a bald head with the line that one can only be angry with those he respects. What event does it point to and why does it fit?","Watergate and the end of Nixon: the public's anger reflected lost trust in a president who had once been respected and who rose through TV (Checkers, the Kitchen Debate) before TV exposed him.",[D("Watergate / Nixon","watergate","nixon"),D("lost trust / anger","trust","anger","respect"),D("TV exposure","tv","televis","hearing")]);
   xs("Describe the last days of Vietnam on TV (planes meant for women and children) and compare it with the earlier Zippo footage.","The war's final days showed rescue planes meant for women and children as Saigon fell, a bookend to the Zippo lighter footage a decade earlier: early coverage cracked the official story, the end showed its collapse.",[D("rescue planes / women and children","rescue","plane","women","children"),D("Saigon fell / end of war","saigon","end","fall"),D("Zippo bookend","zippo","earlier","decade")]);
+
+
+  // ---- Expanded exam-style set: every chapter and every note section.
+  xb("How did broadcasters first learn they could sell the air, and what measured the audience?","KDKA Pittsburgh (Westinghouse, Nov. 2, 1920) aired the Harding-Cox election returns to sell radio sets, and WEAF ran the first radio commercial on Aug. 28, 1922. The BBC (Nov. 1922) chose a license fee instead. Archibald Crossley's telephone ratings began in the late 1920s, so audiences became a number that could be sold.",[D("KDKA / Harding-Cox returns","kdka","harding","returns","1920"),D("WEAF first commercial 1922","weaf","commercial","1922"),D("BBC license fee","bbc","license fee","britain"),D("Crossley ratings","crossley","rating")],[[1, 4]],"Ch. 1");
+  xb("Who actually invented working television, and what did the 1929 crash do to it?","Independent inventors beat the giants: John Logie Baird had working mechanical TV on Jan. 26, 1926 and Philo T. Farnsworth had an all-electronic system in 1927, while Zworykin developed the iconoscope at RCA. The 1929 crash ended mechanical TV, and only NBC and CBS could keep TV alive, funded by radio profits, which is why early TV was literally visual radio.",[D("Baird / Farnsworth","baird","farnsworth"),D("Zworykin / iconoscope at RCA","zworykin","iconoscope","rca"),D("1929 crash ended mechanical TV","1929","crash","depression","mechanical"),D("radio profits kept TV alive / visual radio","radio profit","visual radio","nbc","cbs")],[[5, 8]],"Ch. 2");
+  xb("What was on television during the war years, and what was the first long-lasting commercial network series?","Gillette Cavalcade of Sports (Sept. 29, 1944) was the first long-lasting commercial network TV series. Radio still dominated, with Ozzie and Harriet, Arthur Godfrey, Queen for a Day and Beulah, where a Black maid was played by a White man. The Blue network was renamed ABC on June 15, 1945, and NBC set up its TV news film department in May 1945.",[D("Gillette Cavalcade of Sports 1944","gillette","cavalcade","1944"),D("radio still dominant / Godfrey, Beulah","godfrey","beulah","ozzie","queen for a day","radio"),D("Blue network becomes ABC 1945","blue","abc","1945"),D("NBC news film department","news film","nbc","1945")],[[15, 19]],"Ch. 4");
+  xb("Name three firsts from 1945-46 that showed TV entering public life.","Truman made the first live presidential TV appearance on Oct. 27, 1945; NBC introduced the image orthicon camera in Oct. 1945; Eisenhower appeared on TV in Washington in Feb. 1946; the DuMont network was inaugurated Apr. 15, 1946; and Joe Louis beat Billy Conn on June 19, 1946 in TV's first sports extravaganza.",[D("Truman first live TV appearance","truman","1945","live"),D("image orthicon camera","orthicon","camera"),D("DuMont network inaugurated","dumont","1946"),D("Louis-Conn fight","louis","conn","fight","sports")],[[20, 23]],"Ch. 5");
+  xb("What happened in 1946-47 that put TV into Washington and into daily habits, and what went backwards?","TV covered Congress for the first time on Jan. 3, 1947, including Truman's State of the Union. Faraway Hill (DuMont, Oct. 1946) was the first regular soap, Kraft Television Theater began in May 1947, and News from Washington (DuMont, June 1947) was the first nightly network news. At the same time ABC and CBS cut back their TV spending to save money, with ABC pausing in Jan. 1947.",[D("Congress covered Jan. 1947","congress","1947","state of the union"),D("Faraway Hill first regular soap","faraway","soap"),D("Kraft Television Theater","kraft"),D("News from Washington / first nightly network news","news from washington","nightly","dumont"),D("ABC and CBS cut back","cut","abc","save money","paused")],[[24, 29]],"Ch. 6");
+  xb("What did sports and the Paramount case do for TV in 1947-48, and who started nightly news?","The first televised World Series (Yankees over Dodgers, 4-3) used pooled coverage and reached about 3.8 million viewers, and sports remotes sold sets. Camel Newsreel Theater (NBC, Feb. 1948) and then Douglas Edwards on CBS (Apr. 1948, with 25-year-old Don Hewitt producing) started nightly news. The Supreme Court upheld the Paramount Case on May 3, 1948, forcing the studios to separate production from theaters.",[D("first televised World Series","world series","yankees","dodgers","pooled"),D("Camel Newsreel Theater / Douglas Edwards","camel","newsreel","edwards","hewitt"),D("Paramount Case 1948","paramount","1948","theaters","divest")],[[30, 36]],"Ch. 7");
+  xb("Besides Berle and the freeze, name four things that made 1948-49 the season TV became an institution.","Break the Bank was ABC's first top-ten show; the first Emmy awards were given Jan. 25, 1949; the first daytime soap, These Are My Children, began in Jan. 1949; Berle's first telethon (Apr. 1949) raised $1.1 million; Kukla, Fran and Ollie and Crusade in Europe, the first documentary series, arrived; and NFL coverage began on ABC in Oct. 1948.",[D("first Emmy awards 1949","emmy","1949"),D("first daytime soap","these are my children","daytime","soap"),D("telethon","telethon","1.1 million"),D("Kukla, Fran and Ollie / Crusade in Europe","kukla","crusade","documentary"),D("NFL on ABC","nfl","football","abc")],[[37, 44]],"Ch. 8");
+  xb("Who were Pat Weaver and Robert Kintner, and what did the 1949-50 decency fight involve?","Pat Weaver became NBC's programming chief on Sept. 5, 1949 and Robert Kintner became ABC's president in Jan. 1950, the youngest network president. RCA unveiled a compatible color system in Oct. 1949. TV was being blamed for juvenile delinquency and warned of making a nation of morons, there was an on-air suicide at KLEE-TV on June 11, 1950, and glamour girls such as Faye Emerson and Ilka Chase sparked a decency fight.",[D("Pat Weaver at NBC","weaver","nbc"),D("Kintner at ABC","kintner","abc"),D("compatible color system","color","compatible","rca"),D("glamour girls / decency fight","glamour","emerson","ilka","decency"),D("delinquency / nation of morons","delinquen","morons","scapegoat")],[[45, 52]],"Ch. 9");
+  xb("Apart from Jean Muir, what else began in the 1950-51 season?","Afternoon TV began with The Kate Smith Show in Sept. 1950; Murrow and Fred Friendly started Hear It Now in Dec. 1950; Disney's first TV special aired Dec. 25, 1950; Steve Allen got his first show; and the first syndicated Cisco Kid was made in color.",[D("Kate Smith / afternoon TV","kate smith","afternoon","daytime"),D("Hear It Now / Murrow and Friendly","hear it now","murrow","friendly"),D("Disney's first special","disney","christmas","1950"),D("Steve Allen","steve allen"),D("Cisco Kid in color","cisco","color","syndicat")],[[53, 62]],"Ch. 10");
+  xb("How did news mature in 1952-53, and what did TV Guide's first national cover show?","Murrow's Christmas in Korea documentary focused on ordinary soldiers rather than strategy, and Eisenhower made a much-covered trip to Korea. ABC resumed news in Oct. 1952, NBC ran Victory at Sea, Cronkite hosted You Are There from Feb. 1953, and ABC began the baseball Game of the Week in May 1953. TV Guide went national on Apr. 3, 1953 with Lucy's baby on the cover, which shows how completely TV's own stars had become the news.",[D("Christmas in Korea / ordinary soldiers","christmas in korea","korea","soldier","murrow"),D("You Are There / Victory at Sea","you are there","victory at sea","cronkite"),D("TV Guide national 1953","tv guide","1953","national"),D("Lucy's baby on the cover","lucy","baby","cover")],[[73, 80]],"Ch. 12");
+  xb("What did ABC gain in 1953 and why did it stay weak? What else changed that season?","ABC merged with United Paramount in 1953 and got money, but UHF affiliates without converters kept it weak. I Led Three Lives, an anti-Communist syndicated series, began in Sept. 1953, and Murrow's Person to Person began Oct. 2, 1953. Weaver became NBC's president in Dec. 1953, the first compatible color sets went on sale (Admiral, $1,175, Dec. 30, 1953), Today was NBC's biggest moneymaker alongside Weaver's Home, and CBS imitated it with The Morning Show hosted by Cronkite.",[D("ABC merged with United Paramount","united paramount","merge","abc"),D("UHF weakness","uhf","converter","weak","affiliate"),D("I Led Three Lives / Person to Person","i led three lives","person to person"),D("Admiral color sets $1,175","admiral","color","1,175","1953"),D("Today / Home / The Morning Show","today","home","morning show")],[[81, 89]],"Ch. 13");
+  xb("What was Peter Pan, and what did Face the Nation and Eisenhower's press conferences add in 1954-55?","Peter Pan drew 21 million TV homes, about 65 to 75 million viewers, and proved a spectacular could be a national event. Face the Nation began Nov. 7, 1954 with Senator Joseph McCarthy as its first guest, and Eisenhower allowed TV to film his press conferences from Jan. 19, 1955. Chet Huntley defected from ABC to NBC in the same stretch.",[D("Peter Pan / 21 million homes","peter pan","21 million","spectacular"),D("Face the Nation with McCarthy","face the nation","mccarthy","first guest"),D("Eisenhower filmed press conferences","eisenhower","press conference","1955","film"),D("Huntley to NBC","huntley","nbc","defect")],[[90, 98]],"Ch. 14");
+  xb("What arrived in the 1955-56 season in color, in Weaver's experiments and from abroad?","The first color World Series game was Sept. 28, 1955. Weaver's experiments included Wide Wide World and Matinee Theater. Ed Sullivan's show was renamed, Perry Como defected to NBC, ITV began commercial TV in Britain on Sept. 22, 1955, Elvis appeared on TV in 1956, and syndication produced hits like Highway Patrol.",[D("first color World Series","color","world series","1955"),D("Wide Wide World / Matinee Theater","wide wide world","matinee","weaver"),D("ITV / commercial TV in Britain","itv","britain","commercial"),D("Highway Patrol / syndication","highway patrol","syndicat")],[[99, 107]],"Ch. 15");
+  xb("Why did Kintner start buying programs from outside NBC, and what else happened in 1956-57?","Kintner replaced Weaver at NBC and bought from outside producers partly to ease the Justice Department's case over the Westinghouse-Philadelphia station swap. The first network use of videotape came Oct. 23, 1956; Huntley and Brinkley took over NBC's news Oct. 29, 1956; The Wizard of Oz first aired Nov. 3, 1956; Mike Wallace Interviews ran on ABC; DuMont died and CBS picked up the NFL; and WCBS radio fired John Henry Faulk under blacklist pressure on Sept. 13, 1957.",[D("Kintner buys outside / Justice Department pressure","kintner","outside","justice","antitrust","westinghouse"),D("videotape Oct. 1956","videotape","1956"),D("Huntley-Brinkley take over NBC news","huntley","brinkley","1956"),D("Faulk fired 1957","faulk","wcbs","blacklist","1957")],[[108, 114]],"Ch. 16");
+  xb("Name the main quiz shows of the 1957-58 craze and the politician who appeared on Navy Log.","The quiz craze included The $64,000 Question (Gino Prato, Dr. Joyce Brothers), Twenty-One (Charles Van Doren), Name That Tune (where John Glenn appeared) and bingo shows, with Dotto starting in Jan. 1958 for Colgate. Navy Log showed Senator John F. Kennedy discussing PT-109 on Oct. 17, 1957. Warner Bros. gave ABC action-adventure, Ziv syndicated Sea Hunt, and CBS dropped The Jimmy Dean Show because sponsors were indifferent despite its ratings.",[D("$64,000 Question / Twenty-One / Van Doren","64,000","twenty-one","twenty one","van doren"),D("Name That Tune / John Glenn","name that tune","glenn"),D("Navy Log / JFK and PT-109","navy log","kennedy","pt-109","pt 109"),D("Jimmy Dean dropped despite ratings","jimmy dean","sponsor","indifferent","ratings")],[[115, 121]],"Ch. 17");
+  xb("Who ran the networks in 1958-59, and what ended that season?","Ollie Treyz became ABC's president in Feb. 1958 and Louis G. Cowan became CBS-TV's president on Mar. 12, 1958, with CBS killing See It Now in July 1958 and pulling Dotto on Aug. 18, 1958. Kintner became NBC's president in July 1958, the DuMont network died in Aug. 1958, and Kraft Television Theater ended Oct. 1, 1958. Fidel Castro appeared on Person to Person in pajamas in Feb. 1959, Reagan hosted GE Theater, and Playhouse 90 aired Days of Wine and Roses in Oct. 1958.",[D("Treyz at ABC / Cowan at CBS","treyz","cowan"),D("See It Now killed / Dotto pulled","see it now","dotto","killed","pulled"),D("DuMont died / Kraft Theater ended","dumont","kraft","ended","died"),D("Castro on Person to Person","castro","person to person","pajamas"),D("Reagan and GE Theater / Playhouse 90","reagan","ge theater","playhouse 90","wine and roses")],[[122, 127]],"Ch. 18");
+  xb("What did CBS start in Oct. 1959 to repair its reputation, and what ended in 1960?","CBS Reports began Oct. 26, 1959 to restore prestige after the quiz scandal. In 1960 Lucy and Desi's last show aired (Apr. 1960), Elvis returned on Sinatra's special (May 1960), and Howdy Doody ended Sept. 24, 1960. Network series copied syndication's safe, exotic style.",[D("CBS Reports 1959 / prestige","cbs reports","prestige","1959","restore"),D("Lucy and Desi's last show","lucy","desi","last"),D("Howdy Doody ends 1960","howdy doody","1960","ended"),D("networks copy syndication's safe style","syndicat","safe","exotic","copy")],[[128, 135]],"Ch. 19");
+  xb("What happened to Benny Paret on television, and why does the book include it?","The boxing death of Benny Paret was replayed on ABC on Mar. 17, 1962. It belongs with Telstar and Glenn's orbit in the same chapter because the season showed TV's new reach in both directions: live global spectacle on one hand, and a death shown and repeated to a mass audience on the other.",[D("Benny Paret / boxing death","paret","boxing","death"),D("replayed on ABC 1962","abc","replay","1962"),D("same chapter as Glenn and Telstar","glenn","telstar","reach","live")],[[143, 149]],"Ch. 21");
+  xb("Name three 1962-63 events involving race, censorship and NASA.","Mal Goode became the first Black network correspondent on Sept. 10, 1962, reporting for ABC at the UN. CBS banned Bob Dylan's Talkin' John Birch Society Blues from Ed Sullivan on May 12, 1963. NASA refused to allow live pictures from Gordon Cooper's orbit on May 15, 1963. Hugh Downs replaced John Chancellor at Today, The Jetsons was ABC's first color show, Fred Silverman joined CBS in Apr. 1963, and Newton Minow resigned May 14, 1963.",[D("Mal Goode first Black network correspondent","mal goode","goode","first black","correspondent"),D("Dylan banned from Sullivan","dylan","john birch","banned","sullivan"),D("NASA refused live pictures from Cooper","nasa","cooper","refused","live"),D("Minow resigned 1963","minow","resign")],[[150, 157]],"Ch. 22");
+  xb("What was ABC's sneak preview week, and name two technical landmarks of 1963-64.","ABC ran a sneak preview week Sept. 15-21, 1963 launching 100 Grand, The Outer Limits and The Fugitive. Live trans-Pacific TV came via Relay II on Mar. 25, 1964, and UHF Day was Apr. 30, 1964, when new sets were required to receive UHF. Fred Friendly became CBS News president Mar. 2, 1964 and Murrow resigned from the USIA in Jan. 1964.",[D("sneak preview week / The Fugitive, Outer Limits","sneak preview","fugitive","outer limits","100 grand"),D("Relay II / trans-Pacific","relay","pacific","satellite"),D("UHF Day 1964","uhf","1964","new sets"),D("Friendly heads CBS News","friendly","cbs news","president")],[[158, 165]],"Ch. 23");
+  xb("What were the format experiments of 1964-65, and who died that season?","NBC and Universal made the first two-hour made-for-TV movie, See How They Run (Oct. 7, 1964); Shindig and Hullabaloo brought rock to TV; Peter Jennings became ABC's anchor at 26 on Feb. 1, 1965; Edward R. Murrow died Apr. 27, 1965; and Sony introduced the first home videotape recorder in June 1965 at $995.",[D("See How They Run / first made-for-TV movie","see how they run","made-for-tv","made for tv","movie"),D("Shindig / Hullabaloo","shindig","hullabaloo","rock"),D("Jennings anchors ABC at 26","jennings","26","abc"),D("Murrow died 1965","murrow","died","1965"),D("Sony home videotape recorder","sony","recorder","995","home")],[[166, 174]],"Ch. 24");
+  xb("What changed in 1965-66 with movies, color and NBC's leadership, and which British show matters later?","CBS added prime-time movies in Sept. 1965; Huntley-Brinkley and Cronkite's news went to color between Nov. 1965 and Jan. 1966; A Charlie Brown Christmas aired Dec. 9, 1965; The Dating Game began; and Robert Kintner was forced out of NBC on Jan. 1, 1966. Till Death Us Do Part on the BBC introduced a humorous bigot, which is the model All in the Family came from.",[D("prime-time movies on CBS","movies","prime time","1965"),D("network news goes to color","color","news","huntley","cronkite"),D("A Charlie Brown Christmas","charlie brown","christmas"),D("Kintner forced out of NBC","kintner","forced","out","1966"),D("Till Death Us Do Part / model for All in the Family","till death","bbc","bigot","all in the family")],[[175, 183]],"Ch. 25");
+  xb("What was Super Bowl I, and what did Star Trek do that the formula shows did not?","Super Bowl I was Jan. 15, 1967 and was simulcast on CBS and NBC. ABC extended its news to 30 minutes and color on Jan. 9, 1967. The season was otherwise built on formula, with Mission: Impossible and a Honeymooners revival. Gene Roddenberry's Star Trek used science fiction to examine racism, war and free will, was canceled after 79 episodes, and then became a syndication success.",[D("Super Bowl I simulcast on CBS and NBC","super bowl","1967","simulcast"),D("ABC news to 30 minutes and color","abc","30 minutes","color","news"),D("Mission: Impossible / formula","mission","formula","honeymooners"),D("Star Trek / allegory, 79 episodes, syndication","star trek","roddenberry","79","syndicat","racism","allegor")],[[184, 191]],"Ch. 26");
+  xb("How did the networks handle the 1968 conventions, and what edgy shows proved there was demand?","Laugh-In was a hit by May 1968 and The Smothers Brothers proved there was an audience for edgier material. At the Republican convention in Aug. 1968 ABC opted for selected coverage rather than gavel-to-gavel, which was a cost decision that also changed what viewers saw. The Prisoner aired on CBS in summer 1968.",[D("Laugh-In / Smothers Brothers demand for edgy","laugh-in","laugh in","smothers","edgy","demand"),D("ABC selected coverage at the Republican convention","selected coverage","abc","convention","republican","gavel"),D("The Prisoner on CBS","prisoner","cbs")],[[192, 199]],"Ch. 27");
+  xb("What did Nixon do on Laugh-In, and what else marked the 1968-69 season?","Nixon said “Sock it to me?” on Laugh-In on Sept. 16, 1968, putting a candidate inside an entertainment show. Mod Squad arrived with its one Black, one White, one blonde formula; Elvis's '68 Comeback special aired Dec. 3, 1968; Robert Wood became CBS-TV president Feb. 17, 1969; CBS launched the first hour-long network morning news in Mar. 1969; and Senator John Pastore renewed the push against TV violence.",[D("Nixon on Laugh-In","nixon","laugh-in","laugh in","sock it to me"),D("Mod Squad","mod squad","one black","blonde"),D("Elvis '68 Comeback","elvis","comeback","68"),D("Robert Wood at CBS","wood","cbs","president"),D("Pastore / TV violence push","pastore","violence")],[[200, 206]],"Ch. 28");
+  xb("What was Agnew's attack on the networks, and what else shifted in 1969-70?","Vice President Agnew attacked the networks, which is where the chapter's title about effete and impudent snobs comes from, and it put political pressure on news divisions directly rather than through sponsors. The Brady Bunch arrived, Fred Silverman became CBS's top programmer June 22, 1970, Huntley-Brinkley ended July 31, 1970, the Smothers Brothers returned in summer 1970, and Martin Carr's Migrants revisited Harvest of Shame.",[D("Agnew attacks the networks","agnew","attack","snobs","vice president"),D("Silverman top programmer at CBS","silverman","cbs","programmer"),D("Huntley-Brinkley ends 1970","huntley","brinkley","ended"),D("Migrants / Harvest of Shame revisited","migrants","harvest","carr")],[[207, 214]],"Ch. 29");
+  xb("Where did M*A*S*H come from, and what began on Nov. 8, 1972?","M*A*S*H came from Robert Altman's 1970 film and launched alongside Maude in the 1972-73 season. HBO began Nov. 8, 1972, which is the start of cable as a programming force. Bridget Loves Bernie also ran that season, and CBS sold the Yankees in Jan. 1973.",[D("M*A*S*H from Altman's 1970 film","mash","m*a*s*h","altman","film","1970"),D("HBO began Nov. 1972","hbo","1972","cable"),D("Bridget Loves Bernie","bridget","bernie"),D("CBS sold the Yankees","yankees","sold","cbs")],[[231, 238]],"Ch. 32");
+  xb("What dominated the 1973-74 schedule, and which prestige drama does the book name?","Kojak with Telly Savalas led a wave of ten new crime shows, so the relevance sitcom was being joined by law-and-order drama. The Autobiography of Miss Jane Pittman aired Jan. 31, 1974 as the prestige counterweight. Tom Snyder's Tomorrow began in Oct. 1973, the Bicentennial Minute started, and Frank McGee died in Apr. 1974.",[D("Kojak / Savalas / ten new crime shows","kojak","savalas","crime","ten"),D("Miss Jane Pittman Jan. 1974","jane pittman","pittman","1974"),D("Tomorrow / Tom Snyder","tomorrow","snyder"),D("Bicentennial Minute","bicentennial")],[[239, 245]],"Ch. 33");
+  xb("Besides the fall of Saigon and the end of Gunsmoke, what else marked 1974-75?","Another World became the first hour-long soap, extending daytime's commercial weight. Norman Lear's Hot l Baltimore was his first major flop, which shows that the relevance formula had limits even for the producer who defined it.",[D("Another World / first hour-long soap","another world","hour-long","hour long","soap"),D("Hot l Baltimore / Lear's first major flop","hot l","baltimore","lear","flop")],[[246, 252]],"Ch. 34");
+  xb("What happened to cable and to ABC's news in 1975-76?","HBO went national by satellite on Sept. 30, 1975 and Showtime followed in July 1976, which is the beginning of cable's rise against the three networks. Good Morning America began, Harry Reasoner became ABC's sole anchor, and Robert Sarnoff was deposed at RCA in Nov. 1975.",[D("HBO national by satellite 1975","hbo","satellite","1975","national"),D("Showtime 1976","showtime","1976"),D("Good Morning America","good morning america","gma"),D("Reasoner sole ABC anchor","reasoner","abc","anchor"),D("Robert Sarnoff deposed at RCA","sarnoff","rca","deposed")],[[253, 259]],"Ch. 35");
+  xs("Censorship in TV and Red Nightmare: who policed content in the 1950s, and what did writers do to get around it?","Sponsors, networks and standards departments policed content, so controversy had to be disguised as allegory. Red Nightmare (1962, Jack Webb) went the other way and made entertainment into open anti-communist propaganda, the fearful flip side of the cozy family sitcom. The allegory route links The Twilight Zone, Star Trek and later M*A*S*H.",[D("sponsors / networks / standards departments","sponsor","network","standards","police"),D("allegory / disguised controversy","allegor","disguis","coded","indirect"),D("Red Nightmare as open propaganda","red nightmare","propaganda","webb","communist"),D("Twilight Zone / Star Trek / M*A*S*H","twilight zone","star trek","mash","m*a*s*h")]);
+  xs("What does the course mean by good news coverage in the broadcast era, and why could one broadcast move the country?","A few trusted networks and anchors shared one version of events. Few channels meant shared authority, so one broadcast could move the country, which is why Murrow against McCarthy and Cronkite on Vietnam carried the weight they did.",[D("few networks and anchors / one version","few","trusted","anchor","one version","shared"),D("few channels meant shared authority","channels","authority","scarcity","shared"),D("one broadcast could move the country","move","country","weight","cronkite","murrow")]);
+  xs("Father Knows Best and the nuclear family: what was the idealized suburban household doing in a Cold War schedule?","These shows presented idealized suburban households where the father is calm and authoritative. The family worked as a shelter from nuclear fear, an image that sold both products and politics, which is why the same schedule that carried this carried Red Nightmare and the anti-communist series.",[D("idealized suburban household","idealiz","suburban","household","nuclear family"),D("shelter from nuclear fear","shelter","fear","nuclear","anxiety","safe"),D("sold products and politics","sold","product","politic","advertis","american way")]);
+  xs("Guiding Light and Dallas: what do these two soaps show about how formats and places carry over in TV history?","Guiding Light began on radio in 1937 and the TV version ran until 2009, one of the longest-running dramas ever, which shows that the serial form carried from radio to TV and that durable formats outlast media. Dallas (1978) is the oil-family soap of 1980s wealth and Texas politics, and it also carries the name of the city tied to the Kennedy assassination.",[D("Guiding Light from radio 1937 to 2009","guiding light","1937","2009","radio"),D("durable formats outlast media","durable","format","outlast","serial","carried over"),D("Dallas 1978 / oil family / wealth","dallas","1978","oil","wealth","texas"),D("Dallas the city / Kennedy","assassination","kennedy","city")]);
+  xs("Susan Harris, Irna Phillips and Agnes Nixon: trace women's creative authority in TV and where it was allowed.","Irna Phillips and Agnes Nixon held real creative power in soaps, so daytime was TV's early path to female authority. Susan Harris later wrote Soap and The Golden Girls, an example of women writing satire and sexuality on network TV. The pattern is that authority came first where prestige was lowest, and only later reached prime time with The Mary Tyler Moore Show.",[D("Irna Phillips / Agnes Nixon in soaps","irna","phillips","agnes nixon","soap"),D("daytime as the early path to authority","daytime","early","path","authority","power"),D("Susan Harris / Soap / Golden Girls","susan harris","golden girls"),D("prime time came later / MTM","prime time","mary tyler moore","mtm","later")]);
+  xs("During the assassination coverage, stations held up newspapers and leaned on Dallas affiliates. What does that improvising show?","Stations held up newspapers and photographs on air and relied on Dallas affiliates for footage because there was no method yet for breaking news, so they improvised. Early reporting also named suspects that turned out to be wrong, because TV broadcast before the facts were confirmed, which is a problem that never went away.",[D("newspapers and photos held up on air","newspaper","photo","held up","images"),D("relied on Dallas affiliates","dallas","affiliate","local","footage"),D("no method for breaking news / improvised","no method","improvis","breaking news","first time"),D("broadcast before facts confirmed","before","facts","confirm","wrong","suspect")]);
+  xs("Name the technological breakthroughs in live TV that came out of the assassination coverage, and what the event proved.","Instant replay, live remote feeds and satellite relay all developed around this period. The event proved TV's authority in a crisis and pushed its technology forward, and the Oswald shooting was replayed using sports slow-motion tape, which is the clearest sign of sports technique crossing into news.",[D("instant replay","replay","instant","slow motion","slow-motion"),D("live remote feeds","remote","feed","live"),D("satellite relay","satellite","relay"),D("proved TV's authority in a crisis","authority","crisis","proved","trusted")]);
+  xs("What did Geraldo Rivera do in 1975 with the Kennedy footage, and why does it matter?","In 1975 Rivera showed the Zapruder film on national TV for the first time. TV pressure then helped reopen the official story, which shows that broadcast could drive a government inquiry rather than only report one.",[D("showed the Zapruder film in 1975","zapruder","1975","film","showed"),D("first time on national TV","first time","national","nationwide"),D("helped reopen the official story","reopen","official","inquiry","investigation","pressure")]);
+  xs("The notes say pictures came before the contingency sample. What does that claim say about the moon landing?","The TV pictures were probably prioritized ahead of Armstrong collecting the emergency soil sample. If so, the mission was staged for the broadcast as much as for the science, which fits the Space Race pattern of news acting as a patriotic cheerleader rather than an observer.",[D("pictures prioritized over the sample","pictures","priorit","before","sample","camera first"),D("staged for the broadcast","staged","broadcast","for tv","show"),D("fits the patriotic Space Race framing","patriot","cheerlead","space race","propaganda")]);
+  xs("Why does the course define the 1960s by the eleven months between the March on Washington and Vietnam?","The stretch runs from the March on Washington in Aug. 1963 through the assassination and the Beatles to the escalation of Vietnam at the Gulf of Tonkin in Aug. 1964. The decade's mood turned in about a year, from hope to shock to war, and TV carried each stage of it.",[D("March on Washington Aug. 1963","march on washington","1963","august"),D("assassination and the Beatles in between","assassination","beatles","sullivan"),D("Gulf of Tonkin Aug. 1964","tonkin","1964","vietnam","escalat"),D("hope to shock to war","hope","shock","war","mood","turned")]);
+  xs("Beulah, Bob Howard, Mal Goode and Mod Squad: trace how Black performers and journalists appear across the course.","Beulah was a radio hit in which a Black maid was played by a White man. Bob Howard hosted the first network series by a Black performer in July 1948. Mal Goode became the first Black network correspondent on Sept. 10, 1962, reporting for ABC at the UN. Mod Squad put a Black lead into a prime-time crime format at the end of the 1960s, and The Jeffersons later put a Black family at the top. The line runs from a White actor playing a Black character to Black performers and reporters being hired, but each step arrived only once a network thought it was safe to sell.",[D("Beulah / a White man playing a Black maid","beulah","white man","maid","radio"),D("Bob Howard, first network series by a Black performer","bob howard","howard","1948","first network series"),D("Mal Goode, first Black network correspondent 1962","mal goode","goode","correspondent","1962","abc"),D("Mod Squad / The Jeffersons","mod squad","jeffersons"),D("each step came when it looked safe to sell","safe","sell","advertis","slow","gradual","commercial")])
+  xs("Kovacs' low budgets, the Dali eye and Steve Martin: what is the through-line?","Kovacs worked at about $20,000 an episode, and the limited budget drove the creativity, so limits shaped early TV style. He borrowed Salvador Dali's surrealism, including the eye, and treated TV as an art form rather than only a vehicle for ads. Steve Martin's odd comedy is a later example of the same anti-comedy style.",[D("low budget / about $20,000 an episode","budget","20k","20,000","cheap","limit"),D("limits drove creativity","creativ","limit","shaped","style"),D("Dali surrealism / the eye","dali","surreal","eye"),D("Steve Martin as a later example","steve martin","anti-comedy","later","descendant")]);
+  xs("The Flying Nun, My Favorite Martian and Mister Ed: what formula were they following, and what was it avoiding?","They were light fantasy series built on one impossible premise played straight, the same escapist formula as Bewitched and The Munsters. The formula let prime time stay funny and uncontroversial while the news carried civil rights and the escalating war, and The Flying Nun was also an early role for Sally Field, a future serious actress.",[D("light fantasy / one impossible premise","fantasy","premise","magic","light"),D("same escapist formula as Bewitched and the Munsters","escap","bewitched","munsters","jeannie","formula"),D("avoided civil rights and Vietnam","civil rights","vietnam","avoid","news","controvers"),D("Sally Field","sally field","field")]);
+  xs("How was the enemy framed in early Vietnam coverage, and what changed?","At first the enemy was clearly defined as the Viet Cong and North Vietnam, matching the Cold War framing of a communist adversary. That framing broke down when the Zippo lighter footage at Cam Ne, then Hue and the Saigon embassy, showed American forces and official claims in a way the simple framing could not hold.",[D("Viet Cong / North Vietnam as a clear enemy","viet cong","north vietnam","enemy","clear"),D("Cold War framing of a communist adversary","cold war","communist","framing","adversary"),D("Cam Ne / Zippo broke the framing","cam ne","zippo","hue","saigon","broke","undercut")]);
+  xs("The USS Pueblo and the Soviet seizure of Czechoslovakia: what do these two add to 1968?","North Korea seized the USS Pueblo in Jan. 1968, in the same month as Tet, which added to the sense of a world out of control. The Soviet invasion of Czechoslovakia in August ended Prague Spring and showed that the Cold War still defined foreign policy even while Vietnam was dividing the United States.",[D("Pueblo seized by North Korea, Jan. 1968","pueblo","north korea","january","seized"),D("same month as Tet / world out of control","tet","same month","out of control","chaos"),D("Czechoslovakia invaded in August / Prague Spring","czech","prague","august","invasion","soviet"),D("Cold War still framed foreign policy","cold war","foreign policy","still","framed")]);
+  xs("My Lai: when did it happen, when did the public learn of it, and what did the gap do?","The My Lai massacre took place in March 1968 but became public in late 1969. The delay matters because each revelation of this kind undercut official optimism, and the gap between what had happened and what had been said is what drove trust in the government down.",[D("March 1968","my lai","march","1968","massacre"),D("public in late 1969","1969","late","public","revealed","delay"),D("undercut official optimism / trust fell","official","optimis","trust","credibil","gap")]);
+  xs("Trace the blacklist from the Hollywood Ten to Fear on Trial. What does the span show?","HUAC's ten unfriendlies were blacklisted around 1949-50, Red Channels got Jean Muir dropped from The Aldrich Family in Aug. 1950, and WCBS radio fired John Henry Faulk under blacklist pressure on Sept. 13, 1957. CBS then dramatized Faulk's case in Fear on Trial on Oct. 2, 1975, about twenty years later. The span shows that the industry only told the story once no one still had anything to lose by telling it.",[D("HUAC's ten unfriendlies","huac","hollywood ten","ten","unfriend"),D("Red Channels / Jean Muir 1950","red channels","muir","general foods","1950"),D("Faulk fired by WCBS in 1957","faulk","wcbs","1957","fired"),D("Fear on Trial, CBS, 1975","fear on trial","1975","cbs","dramatiz"),D("the reckoning came only when it was safe","twenty years","safe","later","reckoning","no longer risky")])
+  xs("Eugene McCarthy's campaign and the young people's movement: why is the name confusing, and what did New Hampshire do?","This is Senator Eugene McCarthy's antiwar campaign, which drew student volunteers and shocked Lyndon Johnson with its New Hampshire showing. It carries the same name as the 1950s senator but a very different politics, and it is worth checking against the slide. The New Hampshire result is part of why Johnson refused renomination on Mar. 31.",[D("Eugene McCarthy, antiwar campaign","eugene","mccarthy","antiwar","campaign"),D("student volunteers / young people","student","volunteer","young","youth"),D("same name, opposite politics from the 1950s senator","same name","1950s","different","opposite","confus"),D("New Hampshire shocked LBJ","new hampshire","johnson","lbj","shock","renominat")]);
+  xs("Johnson's domestic record against the war: what is the tension the notes point to?","Johnson's Great Society record included work-study, the Higher Education Act and the Voting Rights Act of 1965, a domestic record most presidents would run on. He chose not to run, because the achievements were overshadowed by the war, which is the sharpest single example of how Vietnam consumed the politics of the decade.",[D("Great Society / work-study, Higher Education Act","great society","work-study","work study","higher education"),D("Voting Rights Act of 1965","voting rights","1965"),D("chose not to run","not to run","refused","renominat","declined"),D("overshadowed by the war","overshadow","war","vietnam","consumed")]);
+  xs("The Columbia protests: what were students protesting, and why is it in the 1968 list?","Students protested a gym planned for a park that served the neighboring Black community, and the line about a wedding on campus probably refers to a wedding held inside the occupied buildings. It belongs in the list because campus protest tied the antiwar and racial-justice movements together and became a counterculture spectacle for TV.",[D("gym planned on a park serving the Black community","gym","park","black","community","neighbor"),D("occupied buildings","occup","building","sit-in","took over"),D("tied antiwar and racial justice together","antiwar","racial","tied","both","linked"),D("became a TV spectacle","spectacle","counterculture","televis","camera")]);
+  xs("The Miss America protests in Atlantic City: what did they show, and when?","Feminists protested the pageant in Atlantic City in September 1968. It was an early public moment of the women's movement on television, and it sits in the same year as Chicago and the Olympic fist as one more case of a protest staged where the cameras already were.",[D("feminists protested the pageant","feminist","pageant","protest","women"),D("Atlantic City, September 1968","atlantic city","september","1968"),D("early public moment of the women's movement on TV","early","women's movement","womens movement","first","televis"),D("staged where the cameras were","camera","staged","coverage","same year")]);
+  xs("Telstar, Relay II and Apollo 15's camera: trace how TV got off the ground.","Telstar I made live transatlantic TV possible on July 10, 1962, and Relay II carried live trans-Pacific TV on Mar. 25, 1964, so a broadcast stopped being limited by how far a cable or a relay tower could reach. Apollo 15 sent the first color TV from space in July 1971. Each step widened what could be shown live, which is why the moon landing and the Munich Olympics could be watched as they happened rather than reported afterwards.",[D("Telstar I 1962 / live transatlantic","telstar","1962","transatlantic","atlantic"),D("Relay II 1964 / trans-Pacific","relay","1964","pacific"),D("Apollo 15 first color TV from space, 1971","apollo 15","color","space","1971"),D("live global events became possible","live","global","moon","munich","as it happened","simultaneous")])
+  xs("Mod Squad's one Black, one White, one blonde: what was the show doing, and what are its limits?","Mod Squad put young outsiders, including a Black lead, into a network crime format at the end of the 1960s, so it brought the counterculture and integration into prime time in a form advertisers could sell. The limit is the formula itself: the characters were a balanced set assembled to be acceptable, which is a different thing from the show taking a position.",[D("one Black, one White, one blonde","one black","one white","blonde","formula","trio"),D("counterculture and integration in a network format","counterculture","integrat","young","outsider","crime","prime time"),D("the formula was built to be acceptable / did not take a position","acceptable","safe","balanced","no position","limit","formula")]);
+  xs("Howdy Doody ended in Sept. 1960 and the Beatles arrived in Feb. 1964. What changed about TV's young audience in between?","Howdy Doody had been built for a studio full of children, with Buffalo Bob talking to them directly, and it ended Sept. 24, 1960. The Beatles on Ed Sullivan on Feb. 9, 1964 made youth culture itself a TV audience with buying power. The change is from children as an audience to be entertained to teenagers as an audience to be sold to, which is the same logic that produced Shindig and Hullabaloo.",[D("Howdy Doody ended Sept. 1960","howdy doody","1960","ended"),D("Beatles on Sullivan Feb. 1964","beatles","sullivan","1964"),D("children to teenagers / youth as a market","children","teen","youth","market","buying","sold"),D("Shindig / Hullabaloo followed","shindig","hullabaloo","rock")]);
 
   // ---- Notes clustered by period: every note, related to its neighbours
   const XN = "Notes: connect & period";
