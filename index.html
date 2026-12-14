@@ -4978,8 +4978,9 @@ Total cost: T = v(x) + f
 
 <h4>3 &middot; How the grading works</h4>
 <p>Nothing here is right or wrong. Every answer gets a percentage for how complete it is, built from the key points the question is looking for. You do not have to use the book’s words: a point counts in full if you use one of them, and most of the way if you make the same point in your own words, which it recognises by the idea behind it rather than the wording. How much a shared idea is worth depends on how particular it is, so “sponsors” counts for less than “payola”, because half the course is about sponsors. A word from the right family that does not land still earns something.</p><p>Then it reads the answer as a whole. Under ten words is capped however many keywords are in it, because on this exam the reasoning is the mark. An answer with no year, network or name is told it reads as impression rather than knowledge. An answer that confidently names a different set of events is marked down hard rather than given credit for the words it happens to share. On a connecting question the link is only credited once you have actually identified the two things being linked, so relational phrasing on its own earns nothing. Writing past the keys helps a little: explaining a mechanism, or pulling in more of the course, adds a small amount once the points are mostly there, and it can never rescue a guess.</p>
+<p>It also checks the facts it is able to check. Right ideas with the wrong name or the wrong decade is a real error and it is marked as one, with the correction given: the president named against the years the question sits in, the network a show was actually on, and the date the course gives for an event or a run. One slip caps the answer at 75 per cent, two or more at 55, so a well argued answer still loses marks for being wrong, which is what would happen on the paper. What it cannot check it says nothing about, so silence on a claim means it was not checked, never that it was verified.</p>
 <p>Every point you missed comes back with the sentence you should have written, which is the actual advice. The model answer is still there underneath, folded away, so you can mark yourself against it.</p>
-<p class="sg-note">Keyword matching is still keyword matching: it can miss a good answer phrased unusually, and it can reward a lucky word. Read the advice, not just the number.</p>
+<p class="sg-note">Keyword matching is still keyword matching: it can miss a good answer phrased unusually, and it can reward a lucky word. The fact checking is deliberately cautious, so it would rather miss a wrong fact than accuse you of one: it knows the presidents and about seventy of the course’s dated shows and events, and anything outside that it leaves alone. Read the advice, not just the number.</p>
 
 <div class="sg-box">
   <b>A sensible run at it:</b> read one era in Textbook review, then switch to Practice and work the book questions that fall in it. When those are steady, move to the screening bank, which is the one that rewards having actually watched. Save the notes banks for the night before: they are recall, and they are the part that fades fastest.
@@ -9315,6 +9316,330 @@ function sgRegister(courseId, mod){
     return out;
   }
 
+  /* ===== fact checking ==================================================
+     An answer can hit every idea and still say something that is not true.
+     The grader cannot know history, but it does know what the book data
+     says, so it checks the bindings it can actually verify: which years a
+     chapter covers, which part of the course an entity belongs to, and
+     when each president was in office. Anything it cannot check it leaves
+     alone, so a true statement the data never mentions is never punished. */
+
+  // Chapters 4-35 are TV seasons and carry their years in the title.
+  const CSPAN = {};
+  function cBlob(c){
+    return c.title + " " + c.main + " " + (c.facts || []).join(" ") + " " + (c.tie || "");
+  }
+  CHAPS.forEach(c => {
+    const m = String(c.title).match(/^(\d{4})\s*[\u2013\u2014-]\s*(\d{2,4})/);
+    if(m){
+      const a = parseInt(m[1], 10);
+      const b = m[2].length === 2 ? Math.floor(a / 100) * 100 + parseInt(m[2], 10) : parseInt(m[2], 10);
+      CSPAN[c.n] = [a, b];
+      return;
+    }
+    const ys = (cBlob(c).match(/\b(1[89]\d\d|20\d\d)\b/g) || []).map(Number);
+    if(ys.length) CSPAN[c.n] = [Math.min.apply(null, ys), Math.max.apply(null, ys)];
+  });
+
+  // The note sections are the other era anchor: they are named by period.
+  const SECERA = {"1":[1950,1959],"2":[1957,1963],"3":[1960,1966],
+                  "4":[1962,1968],"5":[1965,1969],"6":[1970,1975]};
+  function secSpan(sec){
+    const t = String(sec || "");
+    if(/1968 list/.test(t)) return [1968, 1968];
+    const m = t.match(/^(\d)\./);
+    return (m && SECERA[m[1]]) ? SECERA[m[1]] : null;
+  }
+
+  const PRES = [["harding",1921,1923],["coolidge",1923,1929],["hoover",1929,1933],
+    ["roosevelt",1933,1945],["truman",1945,1953],["eisenhower",1953,1961],
+    ["kennedy",1961,1963],["johnson",1963,1969],["nixon",1969,1974],
+    ["ford",1974,1977],["carter",1977,1981],["reagan",1981,1989],
+    ["bush",1989,1993],["clinton",1993,2001],["obama",2009,2017]];
+  const PRESNAME = {harding:"Harding",coolidge:"Coolidge",hoover:"Hoover",
+    roosevelt:"Roosevelt",truman:"Truman",eisenhower:"Eisenhower",kennedy:"Kennedy",
+    johnson:"Johnson",nixon:"Nixon",ford:"Ford",carter:"Carter",reagan:"Reagan",
+    bush:"Bush",clinton:"Clinton",obama:"Obama"};
+
+  /* ---- which part of the course does each named thing belong to? ---- */
+  const ESTOP = {};
+  ("the and for with that this from into over under their there were was but not its his her had have has about " +
+   "after before while when what which than then also more most some such very new now one two tv television show " +
+   "shows american america it in on at by to as of is be he she they we you chapter ch early late first second " +
+   "third big season network networks sept oct nov dec jan feb mar apr jun jul aug september october november " +
+   "december january february march april june july august p pp vol no yes").split(" ").forEach(w => { ESTOP[w] = 1; });
+
+  let EIDX = null;
+  function entsOf(text){
+    const out = {};
+    const runs = String(text).match(/\b[A-Z][A-Za-z'&.]*(?:\s+[A-Z][A-Za-z'&.]*)*/g) || [];
+    runs.forEach(r => {
+      const parts = r.replace(/\./g, "").split(/\s+/)
+        .filter(p => p.length >= 3 && !ESTOP[p.toLowerCase()]);
+      if(!parts.length) return;
+      if(parts.length >= 2) out[parts.join(" ").toLowerCase()] = 1;
+      parts.forEach(p => { out[p.toLowerCase()] = 1; });
+    });
+    return out;
+  }
+  function widen(rec, sp){
+    if(!sp) return;
+    rec.lo = rec.lo === null ? sp[0] : Math.min(rec.lo, sp[0]);
+    rec.hi = rec.hi === null ? sp[1] : Math.max(rec.hi, sp[1]);
+  }
+  function entIndex(){
+    if(EIDX) return EIDX;
+    EIDX = {};
+    const put = (text, chap, sp) => {
+      const es = entsOf(text);
+      Object.keys(es).forEach(e => {
+        const rec = EIDX[e] || (EIDX[e] = {ch:{}, n:0, lo:null, hi:null});
+        if(chap && !rec.ch[chap]){ rec.ch[chap] = 1; rec.n++; }
+        widen(rec, sp);
+      });
+    };
+    CHAPS.forEach(c => put(cBlob(c), c.n, CSPAN[c.n] || null));
+    NTAG.forEach(nt => put(nt.t + " " + nt.c + " " + nt.interp, 0, secSpan(nt.sec)));
+    return EIDX;
+  }
+
+  /* ---- where in the course does this question sit? ---- */
+  function qSpan(q){
+    const sp = [];
+    const add = x => { if(x) sp.push(x); };
+    if(q.chap) add(CSPAN[q.chap]);
+    const chs = String(q.src || "").match(/Ch\. (\d+)/);
+    if(chs) add(CSPAN[parseInt(chs[1], 10)]);
+    const inq = String(q.q || "").match(/Ch\. (\d+)/);
+    if(inq) add(CSPAN[parseInt(inq[1], 10)]);
+    if(q.sec) add(secSpan(q.sec));
+    const sm = String(q.src || "").match(/Notes \u00a7 (\d)/);
+    if(sm) add(SECERA[sm[1]] || null);
+    if(!sp.length) return null;
+    return [Math.min.apply(null, sp.map(x => x[0])), Math.max.apply(null, sp.map(x => x[1]))];
+  }
+
+  const DECW = {twenties:1920, thirties:1930, forties:1940, fifties:1950,
+                sixties:1960, seventies:1970, eighties:1980, nineties:1990};
+  const COMPARE_RX = /\b(earlier|later|back in|before|after|by contrast|unlike|whereas|used to|had been|would later|a decade|years earlier|years later|since the|ever since|going back|as far back|originally|at first|in the end|eventually)\b/i;
+
+  function overlaps(a, b, pad){
+    return a[0] - pad <= b[1] && b[0] - pad <= a[1];
+  }
+  function spanTxt(sp){ return sp[0] === sp[1] ? String(sp[0]) : sp[0] + "\u2013" + sp[1]; }
+
+  const NETW = [["nbc","NBC"],["cbs","CBS"],["abc","ABC"],["dumont","DuMont"],
+                ["pbs","PBS"],["fox","Fox"]];
+
+  /* Each line is something the notes or the chapter facts state outright.
+     y is the span the thing actually occupies, deliberately generous, so
+     only a clear contradiction is ever called one. */
+  const FACTBOOK = [
+    {n:["radio act"], y:[1927,1927], t:"The Radio Act", s:"the Radio Act is 1927"},
+    {n:["communications act"], y:[1934,1934], t:"The Communications Act", s:"the Communications Act is 1934"},
+    {n:["kdka"], y:[1920,1920], t:"KDKA", s:"KDKA's Harding\u2013Cox broadcast is 1920"},
+    {n:["fcc freeze"], y:[1948,1952], t:"The Freeze", s:"the FCC freeze ran 1948\u201352"},
+    {n:["paramount case","paramount decision"], y:[1948,1948], t:"The Paramount case", s:"the Paramount case is 1948"},
+    {n:["hollywood ten"], y:[1947,1947], t:"The Hollywood Ten", s:"the Hollywood Ten hearings are 1947"},
+    {n:["checkers speech"], y:[1952,1952], t:"The Checkers speech", s:"the Checkers speech is 1952"},
+    {n:["see it now"], y:[1951,1958], k:"run", net:"CBS", t:"See It Now", s:"See It Now ran 1951\u201358"},
+    {n:["murrow vs mccarthy","murrow s see it now report"], y:[1954,1954], net:"CBS", t:"Murrow's McCarthy report", s:"Murrow's See It Now report on McCarthy is March 1954"},
+    {n:["army mccarthy","mccarthy vs army","army hearings"], y:[1954,1954], t:"The Army\u2013McCarthy hearings", s:"the Army\u2013McCarthy hearings are 1954"},
+    {n:["i love lucy"], y:[1951,1957], k:"run", net:"CBS", t:"I Love Lucy", s:"I Love Lucy ran 1951\u201357, and the baby episode is January 1953"},
+    {n:["marty"], y:[1953,1953], t:"Marty", s:"the Marty teleplay is 1953"},
+    {n:["texaco star theater","milton berle"], y:[1948,1956], k:"run", t:"Texaco Star Theater", s:"Texaco Star Theater ran 1948\u201356"},
+    {n:["elvis"], y:[1956,1957], k:"run", t:"Elvis's TV appearances", s:"Elvis's TV appearances are 1956\u201357"},
+    {n:["quiz show scandal","twenty one","van doren","dotto"], y:[1958,1959], t:"The quiz scandal", s:"the quiz show scandal broke in 1958\u201359"},
+    {n:["kitchen debate","american national exhibition"], y:[1959,1959], t:"The Kitchen Debate", s:"the Kitchen Debate is 1959"},
+    {n:["vast wasteland"], y:[1961,1961], t:"Minow's speech", s:"Minow's \u201Cvast wasteland\u201D speech is 1961"},
+    {n:["kennedy nixon debates","great debates"], y:[1960,1960], t:"The Kennedy\u2013Nixon debates", s:"the Kennedy\u2013Nixon debates are 1960"},
+    {n:["cuban missile crisis"], y:[1962,1962], t:"The Cuban Missile Crisis", s:"the Cuban Missile Crisis is October 1962"},
+    {n:["red nightmare"], y:[1962,1962], t:"Red Nightmare", s:"Red Nightmare is 1962"},
+    {n:["star trek"], y:[1966,1969], k:"run", net:"NBC", t:"Star Trek", s:"Star Trek ran 1966\u201369"},
+    {n:["twilight zone"], y:[1959,1964], k:"run", net:"CBS", t:"The Twilight Zone", s:"The Twilight Zone ran 1959\u201364"},
+    {n:["untouchables"], y:[1959,1963], k:"run", net:"ABC", t:"The Untouchables", s:"The Untouchables ran 1959\u201363"},
+    {n:["leave it to beaver"], y:[1957,1963], k:"run", t:"Leave It to Beaver", s:"Leave It to Beaver ran 1957\u201363"},
+    {n:["gunsmoke"], y:[1955,1975], k:"run", net:"CBS", t:"Gunsmoke", s:"Gunsmoke ran 1955\u201375"},
+    {n:["andy griffith"], y:[1960,1968], k:"run", net:"CBS", t:"The Andy Griffith Show", s:"The Andy Griffith Show ran 1960\u201368"},
+    {n:["beverly hillbillies"], y:[1962,1971], k:"run", net:"CBS", t:"The Beverly Hillbillies", s:"The Beverly Hillbillies ran 1962\u201371"},
+    {n:["green acres"], y:[1965,1971], k:"run", net:"CBS", t:"Green Acres", s:"Green Acres ran 1965\u201371"},
+    {n:["petticoat junction"], y:[1963,1970], k:"run", net:"CBS", t:"Petticoat Junction", s:"Petticoat Junction ran 1963\u201370"},
+    {n:["gilligan s island","gilligans island"], y:[1964,1967], k:"run", net:"CBS", t:"Gilligan's Island", s:"Gilligan's Island ran 1964\u201367"},
+    {n:["hogan s heroes","hogans heroes"], y:[1965,1971], k:"run", net:"CBS", t:"Hogan's Heroes", s:"Hogan's Heroes ran 1965\u201371"},
+    {n:["i dream of jeannie"], y:[1965,1970], k:"run", net:"NBC", t:"I Dream of Jeannie", s:"I Dream of Jeannie ran 1965\u201370"},
+    {n:["flying nun"], y:[1967,1970], k:"run", net:"ABC", t:"The Flying Nun", s:"The Flying Nun ran 1967\u201370"},
+    {n:["gomer pyle"], y:[1964,1969], k:"run", net:"CBS", t:"Gomer Pyle, U.S.M.C.", s:"Gomer Pyle ran 1964\u201369"},
+    {n:["ed sullivan"], y:[1948,1971], k:"run", net:"CBS", t:"The Ed Sullivan Show", s:"The Ed Sullivan Show ran 1948\u201371"},
+    {n:["beatles"], y:[1964,1964], k:"run", t:"The Beatles on Sullivan", s:"the Beatles on Ed Sullivan is February 1964"},
+    {n:["little rock","central high"], y:[1957,1958], k:"run", t:"Little Rock", s:"the Little Rock crisis is 1957"},
+    {n:["ole miss","meredith"], y:[1962,1962], t:"The Ole Miss integration", s:"James Meredith at Ole Miss is 1962"},
+    {n:["march on washington","i have a dream"], y:[1963,1963], t:"The March on Washington", s:"the March on Washington is August 1963"},
+    {n:["voting rights act"], y:[1965,1965], t:"The Voting Rights Act", s:"the Voting Rights Act is 1965"},
+    {n:["kennedy assassination","oswald","jack ruby"], y:[1963,1963], t:"The Kennedy assassination", s:"the Kennedy assassination is November 1963"},
+    {n:["geraldo rivera"], y:[1975,1975], t:"Rivera's Zapruder broadcast", s:"Geraldo Rivera showed the Zapruder film in 1975"},
+    {n:["gagarin"], y:[1961,1961], t:"Gagarin's flight", s:"Gagarin's flight is 1961"},
+    {n:["moon landing","apollo 11"], y:[1969,1969], t:"The moon landing", s:"the moon landing is July 1969"},
+    {n:["apollo 8"], y:[1968,1968], t:"Apollo 8", s:"Apollo 8 orbited the moon in December 1968"},
+    {n:["wonderful world of color"], y:[1961,1961], k:"run", net:"NBC", t:"The Wonderful World of Color", s:"Disney's colour showcase starts in 1961"},
+    {n:["eyes on the prize"], y:[1987,1990], k:"run", net:"PBS", t:"Eyes on the Prize", s:"Eyes on the Prize is 1987"},
+    {n:["guiding light"], y:[1937,2009], k:"run", net:"CBS", t:"Guiding Light", s:"Guiding Light ran from 1937 on radio to 2009"},
+    {n:["as the world turns"], y:[1956,2010], k:"run", net:"CBS", t:"As the World Turns", s:"As the World Turns began in 1956"},
+    {n:["cam ne","zippo"], y:[1965,1965], net:"CBS", t:"The Cam Ne report", s:"Safer's Cam Ne report is 1965"},
+    {n:["tet offensive"], y:[1968,1968], t:"Tet", s:"the Tet Offensive is 1968"},
+    {n:["my lai"], y:[1968,1969], t:"My Lai", s:"the My Lai massacre is 1968"},
+    {n:["uss pueblo"], y:[1968,1968], t:"The Pueblo seizure", s:"the USS Pueblo seizure is January 1968"},
+    {n:["vietnamization"], y:[1969,1969], t:"Vietnamization", s:"Vietnamization is Nixon's 1969 plan"},
+    {n:["operation babylift","babylift"], y:[1975,1975], t:"Operation Babylift", s:"Operation Babylift is April 1975"},
+    {n:["smith and carlos","tommie smith","john carlos"], y:[1968,1968], t:"The Olympic salute", s:"the raised-fist salute is the 1968 Olympics"},
+    {n:["age of aquarius"], y:[1968,1968], t:"Hair", s:"Hair opened in 1968"},
+    {n:["chicago riots","democratic convention"], y:[1968,1968], t:"The Chicago convention", s:"the Chicago convention riots are 1968"},
+    {n:["czechoslovakia","prague spring"], y:[1968,1968], t:"The Czechoslovakia invasion", s:"the invasion of Czechoslovakia is August 1968"},
+    {n:["miss america protest"], y:[1968,1968], t:"The Miss America protest", s:"the Miss America protest is September 1968"},
+    {n:["heidi"], y:[1968,1968], net:"NBC", t:"The Heidi game", s:"the Heidi incident is November 1968"},
+    {n:["laugh in","rowan and martin"], y:[1967,1973], k:"run", net:"NBC", t:"Laugh-In", s:"Laugh-In ran 1967\u201373"},
+    {n:["smothers brothers"], y:[1967,1969], k:"run", net:"CBS", t:"The Smothers Brothers Comedy Hour", s:"the Smothers Brothers ran 1967\u201369"},
+    {n:["waist deep in the big muddy","big muddy"], y:[1967,1968], net:"CBS", t:"\u201CWaist Deep in the Big Muddy\u201D", s:"the Seeger song fight is 1967\u201368"},
+    {n:["monday night football"], y:[1970,1990], k:"run", net:"ABC", t:"Monday Night Football", s:"Monday Night Football starts in 1970"},
+    {n:["cigarette ad ban","cigarette ads"], y:[1971,1971], t:"The cigarette ad ban", s:"the cigarette ad ban is January 1971"},
+    {n:["rural purge"], y:[1970,1972], k:"run", net:"CBS", t:"The rural purge", s:"the rural purge is 1970\u201371"},
+    {n:["all in the family","archie bunker"], y:[1971,1979], k:"run", net:"CBS", t:"All in the Family", s:"All in the Family began in January 1971"},
+    {n:["mary tyler moore"], y:[1970,1977], k:"run", net:"CBS", t:"The Mary Tyler Moore Show", s:"The Mary Tyler Moore Show ran 1970\u201377"},
+    {n:["crying indian"], y:[1971,1971], t:"The Crying Indian ad", s:"the Crying Indian PSA is 1971"},
+    {n:["m a s h","mash"], y:[1972,1983], k:"run", net:"CBS", t:"M*A*S*H", s:"M*A*S*H ran 1972\u201383"},
+    {n:["munich olympics"], y:[1972,1972], net:"ABC", t:"The Munich Olympics", s:"the Munich Olympics are 1972"},
+    {n:["watergate"], y:[1972,1974], k:"run", t:"Watergate", s:"the Watergate hearings are 1973 and the resignation 1974"},
+    {n:["jeffersons"], y:[1975,1985], k:"run", net:"CBS", t:"The Jeffersons", s:"The Jeffersons began in 1975"},
+    {n:["roots miniseries"], y:[1977,1977], net:"ABC", t:"Roots", s:"Roots is 1977"},
+    {n:["fugitive"], y:[1963,1967], k:"run", net:"ABC", t:"The Fugitive", s:"The Fugitive ran 1963\u201367"}
+  ];
+
+  /* Returns a list of checkable contradictions. Empty when the grader has
+     nothing to check against, which is the common case: silence here means
+     "not checked", never "verified true". */
+  function factCheck(q, txt){
+    const out = [];
+    const qsp = qSpan(q);
+    const raw = String(txt);
+    const idx = entIndex();
+    const onTopic = entsOf(String(q.q) + " " + String(q.a || ""));
+
+    /* --- 1. presidents, where the term dates are knowable --- */
+    if(qsp){
+      const low = raw.toLowerCase();
+      PRES.forEach(p => {
+        const name = p[0];
+        if(low.indexOf(name) === -1) return;
+        if(onTopic[name]) return;                       // the question raised them
+        if(overlaps([p[1], p[2]], qsp, 2)) return;      // in office at the time
+        /* The book mentions Reagan in the 1950s as a host, not a president,
+           so a mention near this period is allowed - unless the answer is
+           actually calling them the president, which is a dated claim and
+           checkable whatever else they were doing at the time. */
+        const asPres = new RegExp(name + "[^.;!?]{0,40}(president|presidency|white house|administration|in office|re-?elect)|"
+          + "(president|presidency|white house|administration)[^.;!?]{0,60}" + name, "i")
+          .test(low.replace(/\bvice[\s-]?president/g, "veep"));
+        const rec = idx[name];
+        if(!asPres && rec && rec.lo !== null && overlaps([rec.lo, rec.hi], qsp, 2)) return;
+        const right = PRES.filter(x => overlaps([x[1], x[2]], qsp, 0))
+          .map(x => PRESNAME[x[0]]);
+        let msg = "Factual slip: " + PRESNAME[name] + " was president " + p[1] + "\u2013" + p[2]
+          + ", and this question sits in " + spanTxt(qsp) + ".";
+        if(rec && rec.lo !== null) msg += " The course does mention " + PRESNAME[name]
+          + ", but around " + spanTxt([rec.lo, rec.hi]) + ".";
+        if(right.length) msg += " The president here is " + right.join(", then ") + ".";
+        out.push({kind:"pres", msg});
+      });
+    }
+
+    /* --- 2. dates and networks the course states outright ---
+       Inferring an entity's era from the chapters that discuss it does not
+       work: a show can run for thirty years and a chapter mention it once.
+       So this checks only what the notes and chapter facts say in so many
+       words, and stays silent about everything else.
+
+       A date or a network is read as belonging to the nearest known thing
+       in the sentence, not to every known thing in it. "Laugh-In (NBC) and
+       the Smothers Brothers (CBS)" is one sentence with two shows and two
+       networks, and pairing all four ways would invent errors that are not
+       there. Where even that is ambiguous, the check declines to fire. */
+    const sents = raw.split(/[.;!?]+\s+/);
+    const seen = {};
+    sents.forEach(sp0 => {
+      const toks = sp0.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+      if(!toks.length) return;
+      const comparing = COMPARE_RX.test(sp0);
+
+      const spots = [];
+      FACTBOOK.forEach((fb, fi) => {
+        fb.n.forEach(nm => {
+          const nw = nm.split(" ");
+          for(let i = 0; i + nw.length <= toks.length; i++){
+            let ok = true;
+            for(let j = 0; j < nw.length; j++){ if(toks[i + j] !== nw[j]){ ok = false; break; } }
+            if(ok) spots.push({fi, fb, s:i, e:i + nw.length - 1});
+          }
+        });
+      });
+      if(!spots.length) return;
+
+      const marks = [];
+      toks.forEach((t, i) => {
+        let m = t.match(/^(1[89]\d0)s$/);
+        if(m){ marks.push({i, lo:+m[1], hi:+m[1] + 9, txt:m[1] + "s", kind:"y"}); return; }
+        m = t.match(/^(1[89]\d\d)$/);
+        if(m){ marks.push({i, lo:+m[1], hi:+m[1], txt:m[1], kind:"y"}); return; }
+        if(DECW[t]){ marks.push({i, lo:DECW[t], hi:DECW[t] + 9, txt:"the " + t, kind:"y"}); return; }
+        for(let k = 0; k < NETW.length; k++){
+          if(NETW[k][0] === t){ marks.push({i, net:NETW[k][1], kind:"n"}); return; }
+        }
+      });
+      if(!marks.length) return;
+
+      // Too many candidates on both sides and the pairing is guesswork.
+      const nEnt = {}; spots.forEach(sp => { nEnt[sp.fi] = 1; });
+      const entCount = Object.keys(nEnt).length;
+      const netCount = marks.filter(m2 => m2.kind === "n").length;
+      const netAmbiguous = entCount > 1 && netCount > 1;
+
+      marks.forEach(mk => {
+        if(mk.kind === "n" && netAmbiguous) return;
+        let best = null, bd = 99;
+        spots.forEach(sp => {
+          const d = mk.i < sp.s ? sp.s - mk.i : (mk.i > sp.e ? mk.i - sp.e : 0);
+          if(d < bd){ bd = d; best = sp; }
+        });
+        if(!best) return;
+        if(bd > (mk.kind === "n" ? 6 : 8)) return;
+        const fb = best.fb;
+        if(mk.kind === "y"){
+          if(comparing) return;
+          /* A series is a span of years and collects dates all along it
+             (a premiere, a cancellation, a famous episode), so it is given
+             room. A one-off event is checked tightly. And a decade is a
+             claim about which decade, so it has to actually contain the
+             thing: "the quiz scandal of the 1960s" is wrong even though
+             1959 is one year away. */
+          const isDec = mk.hi > mk.lo;
+          const pad = fb.k === "run" ? (isDec ? 6 : 3) : (isDec ? 0 : 1);
+          if(overlaps([mk.lo, mk.hi], fb.y, pad)) return;
+          const key = fb.n[0] + "|y|" + mk.txt;
+          if(seen[key]) return;
+          seen[key] = 1;
+          out.push({kind:"date", msg:"Factual slip: " + fb.s + ", not " + mk.txt + "."});
+        } else {
+          if(!fb.net || fb.net === mk.net) return;
+          const key = fb.n[0] + "|n|" + mk.net;
+          if(seen[key]) return;
+          seen[key] = 1;
+          out.push({kind:"net", msg:"Factual slip: " + fb.t + " was on " + fb.net
+            + ", not " + mk.net + "."});
+        }
+      });
+    });
+
+    return out.slice(0, 3);
+  }
+
   function grade(q, txt){
     const n = norm(txt);
     const words = n.trim().split(" ").filter(w => w.length > 2);
@@ -9390,6 +9715,16 @@ function sgRegister(courseId, mod){
     // Credit for an answer that does more than hit the keys: explains a
     // mechanism and brings in the surrounding course. Capped small, and
     // only once the keys are mostly there, so it can never rescue a guess.
+    /* Facts the grader can actually verify. Right ideas with the wrong
+       names or the wrong decade is a real error, and an exam marker would
+       take marks for it, so this is a deduction and a cap, not a nudge. */
+    const facts = factCheck(q, txt);
+    if(facts.length){
+      flags.push("wrongfact");
+      pct = Math.max(0, pct - 0.10 * facts.length);
+      ceil = Math.min(ceil, facts.length >= 2 ? 0.55 : 0.75);
+    }
+
     if(pct >= 0.5){
       let bonus = 0;
       if(mechanism) bonus += 0.05;
@@ -9400,7 +9735,7 @@ function sgRegister(courseId, mod){
       if(bonus >= 0.08) flags.push("rich");
     }
     pct = Math.max(0, Math.min(ceil, pct));
-    return {res, pct, wc, flags, isConnect, concepts:conceptList, reach, mechanism};
+    return {res, pct, wc, flags, isConnect, concepts:conceptList, reach, mechanism, facts};
   }
 
   function band(p){
@@ -9415,6 +9750,9 @@ function sgRegister(courseId, mod){
      words" is more useful to hear than "you missed point two". */
   function advice(q, g){
     const out = [];
+    /* A wrong fact is the first thing to say. Everything else is about how
+       the answer is built; this is about whether it is true. */
+    (g.facts || []).forEach(f => out.push(f.msg));
     if(g.flags.indexOf("short") > -1)
       out.push("That is " + g.wc + " words. On this exam the reasoning is the mark, so write the because, not just the what.");
     if(g.flags.indexOf("nolink") > -1)
