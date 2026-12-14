@@ -943,6 +943,13 @@
   .qz-pill.y{background:rgba(95,169,120,0.15);border-color:transparent;color:var(--green);}
   .qz-pill.p{background:rgba(226,178,74,0.15);border-color:transparent;color:var(--yellow);}
   .qz-pill.n{background:rgba(232,96,63,0.13);border-color:transparent;color:var(--red-bright);}
+  .qz-selfbox{margin:14px 0 2px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,0.02);}
+  .qz-slider{display:flex;align-items:center;gap:13px;margin:10px 0 2px;}
+  .qz-slider input[type=range]{flex:1;accent-color:var(--yellow);height:22px;cursor:pointer;}
+  .qz-scoreval{font-family:var(--mono,monospace);font-size:19px;font-weight:700;color:var(--yellow);min-width:58px;text-align:right;}
+  .qz-ticks{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 2px;}
+  .qz-ticks span:nth-child(2){text-align:center;}
+  .qz-ticks span:last-child{text-align:right;}
   .qz-model{border-left:3px solid var(--yellow);padding:4px 14px;margin:13px 0 2px;font-size:12.9px;line-height:1.7;white-space:pre-wrap;}
   .qz-fold{border:1px solid var(--hairline);border-radius:var(--radius);margin:10px 0;padding:0 15px;background:rgba(255,255,255,0.02);}
   .qz-fold>summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:600;}
@@ -4976,11 +4983,11 @@ Total cost: T = v(x) + f
   <li><b>Theme across the course</b> (12) &mdash; sponsors, regulation, news, politics, race, war, technology, the business, censorship, genre, youth culture and the national audience. Name three moments and tie them together.</li>
 </ul>
 
-<h4>3 &middot; How the grading works</h4>
-<p>Nothing here is right or wrong. Every answer gets a percentage for how complete it is, built from the key points the question is looking for. You do not have to use the book’s words: a point counts in full if you use one of them, and most of the way if you make the same point in your own words, which it recognises by the idea behind it rather than the wording. How much a shared idea is worth depends on how particular it is, so “sponsors” counts for less than “payola”, because half the course is about sponsors. A word from the right family that does not land still earns something.</p><p>Then it reads the answer as a whole. Under ten words is capped however many keywords are in it, because on this exam the reasoning is the mark. An answer with no year, network or name is told it reads as impression rather than knowledge. An answer that confidently names a different set of events is marked down hard rather than given credit for the words it happens to share. On a connecting question the link is only credited once you have actually identified the two things being linked, so relational phrasing on its own earns nothing. Writing past the keys helps a little: explaining a mechanism, or pulling in more of the course, adds a small amount once the points are mostly there, and it can never rescue a guess.</p>
-<p>It also checks the facts it is able to check. Right ideas with the wrong name or the wrong decade is a real error and it is marked as one, with the correction given: the president named against the years the question sits in, the network a show was actually on, and the date the course gives for an event or a run. One slip caps the answer at 75 per cent, two or more at 55, so a well argued answer still loses marks for being wrong, which is what would happen on the paper. What it cannot check it says nothing about, so silence on a claim means it was not checked, never that it was verified.</p>
-<p>Every point you missed comes back with the sentence you should have written, which is the actual advice. The model answer is still there underneath, folded away, so you can mark yourself against it.</p>
-<p class="sg-note">Keyword matching is still keyword matching: it can miss a good answer phrased unusually, and it can reward a lucky word. The fact checking is deliberately cautious, so it would rather miss a wrong fact than accuse you of one: it knows the presidents and about seventy of the course’s dated shows and events, and anything outside that it leaves alone. Read the advice, not just the number.</p>
+<h4>3 &middot; What happens after you answer</h4>
+<p>You write your answer, and then you get the model answer: three to five sentences that would actually earn the marks on this paper, not a list of keywords. Read yours against it. That comparison is the whole point of the exercise, so the model answer is the first thing on the screen rather than something folded away at the bottom.</p>
+<p>Underneath it is a slider. It starts wherever the keyword grader put you, and you drag it to where you think you actually were. Your figure is the one that gets recorded, and everything downstream follows it: the coverage percentages, the weak topics, the projected mark, and which questions come back at you. The grader stays visible beside it so there is something to argue with, but it does not have the last word, because it is matching words and you can tell whether you made the argument.</p>
+<p>Two things are still flagged for you rather than left to judgement. Factual slips come up as corrections where the tracker can actually check them: the president named against the years the question covers, the network a show was on, and the date the course gives for an event or a run. And the points the answer turns on are listed, so you have something concrete to check yourself against before you set the slider.</p>
+<p class="sg-note">The grader is keyword matching and it is often wrong in both directions. That is exactly why the number is yours to set. Where it stays useful is in the factual corrections and the list of points, which are drawn from the book and your notes rather than guessed at.</p>
 
 <div class="sg-box">
   <b>A sensible run at it:</b> read one era in Textbook review, then switch to Practice and work the book questions that fall in it. When those are steady, move to the screening bank, which is the one that rewards having actually watched. Save the notes banks for the night before: they are recall, and they are the part that fades fastest.
@@ -8285,6 +8292,255 @@ function sgRegister(courseId, mod){
    rather than discarded.
    ====================================================================== */
 (function(){
+
+  const THEMES = {
+    spon:"Sponsors & advertisers",
+    reg:"Regulation & government",
+    news:"News & documentary",
+    pol:"Politics & presidents",
+    race:"Race & civil rights",
+    war:"War & the Cold War",
+    tech:"Technology & distribution",
+    biz:"Network business & ratings",
+    cens:"Censorship, blacklist & control",
+    gen:"Genre & program form",
+    cult:"Youth & popular culture",
+    aud:"Audience & national experience"
+  };
+
+  /* The pairings are not arbitrary: a note is matched to a chapter, or to
+     another note, because they share a theme. Saying so out loud is the
+     link, so the model answer states it instead of telling her to find it. */
+  function themeNames(tags){
+    // "Sponsors & advertisers" is a filing label; inside a sentence it has
+    // to read as English.
+    const named = (tags || []).filter(t => t !== "gen" && THEMES[t])
+      .map(t => THEMES[t].toLowerCase().replace(/\s*&\s*/g, " and "));
+    if(!named.length) return "";
+    if(named.length === 1) return named[0];
+    // Both halves may already contain "and", so join with a comma or the
+    // result reads "technology and distribution and sponsors and advertisers".
+    const join = (named[0] + named[1]).indexOf(" and ") > -1 ? ", and " : " and ";
+    return named[0] + join + named[1];
+  }
+  function linkBook(tags){
+    const th = themeNames(tags);
+    return " What ties them: " + (th ? "both belong to " + th + ". " : "")
+      + "The screening is the single case you can watch; the chapter is the condition that let it happen, which is why the note reads as an example of the period rather than an oddity.";
+  }
+  /* A note title carries its own quotes and a full stop, so splicing it
+     straight into a label gives you: the point of "The Ed Sullivan Show."" */
+  function plainT(t){
+    return String(qt(t)).replace(/\s+/g, " ").replace(/[.,;:\s]+$/, "").trim();
+  }
+  function sent(x){
+    const t = String(x || "").trim();
+    if(!t) return "";
+    return /[.!?\u201D"]$/.test(t) ? t + " " : t + ". ";
+  }
+
+  /* The raw section headings are filing labels, page numbers and all, so
+     they read terribly inside a sentence. These are the same sections said
+     the way you would say them out loud. */
+  const SECDESC = {
+    "1":"the 1950s, the Cold War and TV growing up",
+    "2":"the late 1950s to 1963, family, scandal and the assassination",
+    "3":"the 1960s, space, civil rights footage and the Beatles",
+    "4":"civil rights and the escapist sitcom boom",
+    "5":"Vietnam and 1968",
+    "6":"relevance TV, the CBS rebrand and Watergate"
+  };
+  function secDesc(sec){
+    const t = String(sec || "");
+    if(/1968 list/.test(t)) return "the 1968 list";
+    const m = t.match(/^(\d)\./);
+    if(m && SECDESC[m[1]]) return SECDESC[m[1]];
+    return t.replace(/^\d+\.\s*/, "").replace(/\s*\(pp?\..*?\)/g, "").trim();
+  }
+  // The sections are numbered in the order the semester ran, so this is
+  // also the chronology: a pair reads forwards, never backwards.
+  function secRank(sec){
+    const t = String(sec || "");
+    if(/1968 list/.test(t)) return 5.5;
+    const m = t.match(/^(\d)\./);
+    return m ? parseFloat(m[1]) : 9;
+  }
+
+  /* The old version wrote "First: ... Second: ... What moved: the setting
+     shifted from <heading> to <heading>", which is not a sentence anyone
+     would write and told her nothing. This answers the question that was
+     actually asked: the thing they share first, then each item with what it
+     was and what it showed, then what moved between them. */
+  function pairAnswer(a, b, tags){
+    const th = themeNames(tags);
+    const open = th
+      ? "What they have in common is " + th + ", and that is the thread to name first. "
+      : "What they have in common is the pressure running under both, and that is the thread to name first. ";
+    const side = x => shortSubj(x.t) + ", from " + secDesc(x.sec) + ": "
+      + capSents(firstSents(x.c || x.interp, 1)) + " "
+      + (x.interp ? capSents(sent(x.interp).trim()) + " " : "");
+    const chg = "What changed between them is the situation they were made in, from "
+      + secDesc(a.sec) + " to " + secDesc(b.sec) + ", so the same concern meets a "
+      + "different audience and a different set of limits.";
+    return open + side(a) + side(b) + chg;
+  }
+
+
+  /* ---- model answers that read like answers ------------------------
+     These used to be field names glued together: "What it was: ...
+     Interpretation: ...", "The note's point: ... The chapter's point:
+     ...". That is a record card, not an answer, and it is no use as
+     something to measure your own writing against. Each builder below
+     writes three to five sentences that would actually earn the marks. */
+
+  /* The source notes are handwritten, so a field often holds two or three
+     sentences and some of them start lowercase. Fix the casing rather than
+     printing "...could not be said. mass reach plus censorship." */
+  function capSents(x){
+    return String(x || "").replace(/(^|[.!?]\s+)([a-z])/g,
+      (m, p, ch) => p + ch.toUpperCase());
+  }
+  function firstSents(x, n){
+    const parts = String(x || "").split(/([.!?]+\s+)/);
+    let out = "", c = 0;
+    for(let k = 0; k < parts.length && c < n; k++){
+      out += parts[k];
+      if(/[.!?]+\s+$/.test(parts[k])) c++;
+    }
+    return capSents(out.trim());
+  }
+  /* A note title can be a whole list of programmes. That is fine in the
+     question, where she has to recognise it, but unusable as the subject
+     of a sentence. */
+  function shortSubj(t){
+    const full = plainT(t);
+    const quoted = full.match(/[\u201C"]([^\u201D"]{2,60})[\u201D"]/g) || [];
+    if(quoted.length >= 3){
+      return plainT(quoted[0]) + " and the rest of that group of shows";
+    }
+    if(full.length > 62){
+      const cut = full.slice(0, 58);
+      const sp = cut.lastIndexOf(" ");
+      return (sp > 28 ? cut.slice(0, sp) : cut).replace(/[\s,;:]+$/, "") + "...";
+    }
+    return full;
+  }
+
+  /* Pairing a screening with a chapter only teaches you anything if the
+     two are from the same moment. Theme overlap alone put a mid-1960s
+     fantasy sitcom against the 1945-46 chapter on postwar CBS. */
+  const SECYEARS = {"1":[1950,1959],"2":[1957,1963],"3":[1960,1966],
+                    "4":[1962,1968],"5":[1965,1969],"6":[1970,1975]};
+  function secYears(sec){
+    const t = String(sec || "");
+    if(/1968 list/.test(t)) return [1968, 1968];
+    const m = t.match(/^(\d)\./);
+    return (m && SECYEARS[m[1]]) ? SECYEARS[m[1]] : null;
+  }
+  function chapYears(c){
+    const m = String(c.title || "").match(/^(\d{4})\s*[\u2013\u2014-]\s*(\d{2,4})/);
+    if(!m) return null;
+    const a = +m[1];
+    const b = m[2].length === 2 ? Math.floor(a / 100) * 100 + (+m[2]) : +m[2];
+    return [a, b];
+  }
+  function eraGap(sec, c){
+    const s2 = secYears(sec), c2 = chapYears(c);
+    if(!s2 || !c2) return 99;
+    if(s2[0] <= c2[1] && c2[0] <= s2[1]) return 0;
+    return s2[0] > c2[1] ? s2[0] - c2[1] : c2[0] - s2[1];
+  }
+
+  /* One note or screening on its own. */
+  function noteAnswer(nt){
+    const th = themeNames(nt.tags);
+    const out = [];
+    out.push(shortSubj(nt.t) + ".");
+    if(nt.c) out.push(capSents(sent(nt.c).trim()));
+    if(nt.interp) out.push(capSents(sent(nt.interp).trim()));
+    out.push("It sits in " + secDesc(nt.sec) + ", which is the stretch of the course to place it in.");
+    if(th) out.push("The thread it belongs to is " + th + ", and naming that is what turns a description into an answer.");
+    return out.join(" ");
+  }
+
+  /* A screening set against the chapter that explains it. */
+  function nbAnswer(nt, c, tags){
+    const th = themeNames(tags);
+    const out = [];
+    out.push(shortSubj(nt.t) + " is the case you can actually watch.");
+    if(nt.c) out.push(capSents(firstSents(nt.c, 2)));
+    if(nt.interp) out.push(capSents(sent(nt.interp).trim()));
+    out.push("Chapter " + c.n + " supplies the condition behind it: " + capSents(sent(c.main).trim()));
+    out.push("The two fit together as instance and explanation"
+      + (th ? ", both sitting under " + th : "") + ": the chapter says why a programme like this "
+      + "could exist when it did, and the screening is what that looked like once it was on air.");
+    return out.join(" ");
+  }
+
+  /* One chapter: the development, then the specifics that show it. */
+  function chAnswer(c){
+    const out = [capSents(sent(c.main).trim())];
+    const f = c.facts || [];
+    if(f[0]) out.push("Specifics to cite: " + firstSents(f[0], 2));
+    if(f[1]) out.push(firstSents(f[1], 1));
+    out.push("In an answer, lead with the development and use the dates and names as the evidence for it.");
+    return out.join(" ");
+  }
+
+  /* Two chapters from different eras, read as one development. */
+  function bbAnswer(lo, hi, tags){
+    const th = themeNames(tags);
+    const out = [];
+    out.push("Chapter " + lo.n + ": " + capSents(firstSents(lo.main, 2)));
+    out.push("Chapter " + hi.n + ": " + capSents(firstSents(hi.main, 2)));
+    out.push("The line running between them is " + (th || "the same commercial pressure") + ".");
+    out.push("What moves the story is the book's recurring mover: money, regulation, the audience and the technology shift first, and the programmes follow.");
+    out.push("Name that mover explicitly rather than setting the two chapters side by side and leaving the link implied.");
+    return out.join(" ");
+  }
+
+
+
+  /* Themes are derived from the text rather than hand-tagged one by one,
+     so the tagging stays consistent across 119 notes and 35 chapters and
+     cannot drift as the data is edited. */
+  const TAGRX = [
+    /* Every alternative is anchored with \b. Without it "king" matched
+       "joking", "amos" matched "famous", "hip" matched "relationship" and
+       "war" matched "Warner", which is how a fantasy sitcom ended up
+       tagged race & civil rights. Trailing \b where the word must not be
+       read as a prefix; \w* where a prefix is the point. */
+    ["spon", /\b(?:sponsor\w*|advertis\w*|agenc(?:y|ies)|texaco|general foods|cigarette\w*|payola|commercial\w*|j\. walter|rubicam|sell the air|buy time)/i],
+    ["reg",  /\b(?:fcc|frc|federal (?:radio|communications)|radio act|congress\w*|senat\w*|hearing\w*|justice department|regulat\w*|licens\w*|license\w*|fin-syn|access rule|paramount case|public interest|antitrust|minow|pastore)/i],
+    ["news", /\b(?:news\b|newscast\w*|documentar\w*|murrow|cronkite|huntley|brinkley|see it now|cbs reports|anchor\w*|correspond\w*|douglas edwards|reasoner|dan rather|harvest of shame|hunger in america|friendly)/i],
+    ["pol",  /\b(?:president\w*|white house|nixon|kennedy|jfk|truman|eisenhower|roosevelt|agnew|campaign\w*|debate\w*|convention\w*|election\w*|johnson|watergate|senator\w*|politic\w*)/i],
+    ["race", /\b(?:black\b|blacks\b|negro\w*|civil rights|integrat\w*|desegregat\w*|segregat\w*|martin luther king|dr\. king|king\b|mlk\b|watts\b|little rock|march on washington|beulah|mod squad|racis\w*|ole miss|meredith|ernest green|minnie jean|poor people)/i],
+    ["war",  /\b(?:war\b|wars\b|wartime\b|korea\w*|vietnam\w*|tet\b|saigon|cold war|mccarthy\w*|communis\w*|hcua|huac|army-mccarthy|red channels|blacklist\w*|soviet\w*|cuban|missile\w*|my lai|pueblo)/i],
+    ["tech", /\b(?:color\w*|videotape|satellite\w*|telstar|cable\b|hbo|uhf|vhf|transmi\w*|camera\w*|orthicon|iconoscope|electronic\w*|mechanical|farnsworth|baird|zworykin|telegraph\w*|telephone\w*|wireless|marconi|recorder|vtr|broadcast technolog\w*)/i],
+    ["biz",  /\b(?:ratings|profit\w*|demograph\w*|syndicat\w*|rerun\w*|affiliate\w*|o&o|owned.and.operated|revenue\w*|money\b|advertis\w*|sold out|share\b|shares\b|market\w*|purge\w*|network president|merger\w*|sell\b|sold\b|bought\b|dollar\w*|\$)/i],
+    ["cens", /\b(?:blacklist\w*|censor\w*|banned\b|ban\b|red channels|huac|loyalty|fired\b|dropped\b|controvers\w*|pressure\w*|refus\w*|suppress\w*|faulk|muir)/i],
+    ["gen",  /\b(?:sitcom\w*|western\w*|quiz\b|soap\b|soaps\b|variety|drama\w*|anthology|crime\b|detective\w*|action-adventure|game show|teleplay\w*|format\w*|genre\w*|spectacular|movie\w*|series\b|comedy\b|comedies\b|talk show)/i],
+    ["cult", /\b(?:youth\b|young\b|teen\w*|rock\b|rock and roll|elvis|beatles|satire\w*|laugh-in|smothers|counterculture|generation\w*|music\w*|dance\w*|bandstand|fashion\w*|hippie\w*)/i],
+    ["aud",  /\b(?:audience\w*|viewer\w*|national\w*|shared\b|living room|mass\b|households|homes\b|together\b|grief\b|mourn\w*|watched\b|habit\w*|everyone\b|set sales)/i]
+  ];
+  function tagsOf(text){
+    const t = String(text || "");
+    // Count how much evidence there is for each theme rather than taking
+    // the first stray word. One mention of "money" should not make a
+    // chapter about the business; two or three should.
+    const scored = TAGRX.map(x => {
+      const rx = new RegExp(x[1].source, "gi");
+      const m = t.match(rx);
+      return {tag:x[0], n:m ? m.length : 0};
+    }).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    if(!scored.length) return ["gen"];
+    const strong = scored.filter(x => x.n >= 2).map(x => x.tag);
+    // Keep the well-evidenced themes, at most four, and never let the
+    // catch-all crowd out a real one.
+    const out = (strong.length ? strong : scored.slice(0, 2).map(x => x.tag)).slice(0, 4);
+    return out.length ? out : ["gen"];
+  }
+
   const Q = [];
   const D = (l, ...a) => ({label:l, any:a});
   const add = (cat, q, a, keys, src, pg) => Q.push({id:Q.length, cat, q, a, keys, src, pg});
@@ -8473,7 +8729,8 @@ function sgRegister(courseId, mod){
   NOTES.forEach(r => {
     Q.push({id:Q.length, cat:NT, sec:r.sec, ln:1,
       q:"Class / screening note: " + wrapT(r.t) + ". Give a short interpretation of this note (what it shows), and state the theme or how it connects to other events.",
-      a:"What it was: " + r.c + " Interpretation: " + r.i,
+      a:noteAnswer({t:r.t, c:r.c, interp:r.i, sec:r.sec,
+                      tags:tagsOf(r.t + " " + r.c + " " + r.i)}),
       keys:r.k.map(k => D(k, k)),
       src:"Notes § " + r.sec.split(".")[0]});
   });
@@ -8610,7 +8867,8 @@ function sgRegister(courseId, mod){
     const t = r.t.replace(/\s+/g, " ").trim();
     Q.push({id:Q.length, cat:XE, sec:r.sec, ln:1,
       q:"From class and the screenings: " + wrapT(t) + ". Explain what it showed, how it connects to the other items in your notes, and what it says about the period.",
-      a:"What it was: " + r.c + " Connection and meaning: " + r.i,
+      a:noteAnswer({t:r.t, c:r.c, interp:r.i, sec:r.sec,
+                      tags:tagsOf(r.t + " " + r.c + " " + r.i)}),
       keys:r.k.map(k => D(k, k)),
       src:"Notes § " + r.sec.split(".")[0]});
   });
@@ -8683,55 +8941,7 @@ function sgRegister(courseId, mod){
        TH  a theme, asked across the whole course
      ===================================================================== */
 
-  const THEMES = {
-    spon:"Sponsors & advertisers",
-    reg:"Regulation & government",
-    news:"News & documentary",
-    pol:"Politics & presidents",
-    race:"Race & civil rights",
-    war:"War & the Cold War",
-    tech:"Technology & distribution",
-    biz:"Network business & ratings",
-    cens:"Censorship, blacklist & control",
-    gen:"Genre & program form",
-    cult:"Youth & popular culture",
-    aud:"Audience & national experience"
-  };
 
-  /* Themes are derived from the text rather than hand-tagged one by one,
-     so the tagging stays consistent across 119 notes and 35 chapters and
-     cannot drift as the data is edited. */
-  const TAGRX = [
-    ["spon", /sponsor|advertis|agenc(y|ies)|texaco|general foods|cigarette|payola|commercial|j\. walter|rubicam|sell the air|buy time/i],
-    ["reg",  /fcc|frc|federal (radio|communications)|radio act|congress|senat|hearing|justice department|regulat|license|licens|fin-syn|access rule|paramount case|public interest|antitrust|minow|pastore/i],
-    ["news", /news|documentar|murrow|cronkite|huntley|brinkley|see it now|cbs reports|anchor|correspond|edwards|reasoner|rather|harvest of shame|hunger in america|friendly/i],
-    ["pol",  /president|white house|nixon|kennedy|jfk|truman|eisenhower|roosevelt|agnew|campaign|debate|convention|election|johnson|watergate|senator|politic/i],
-    ["race", /black|negro|civil rights|integrat|segregat|king|mlk|watts|little rock|march on washington|beulah|mod squad|amos|goode|racis/i],
-    ["war",  /war|korea|vietnam|tet|saigon|cold war|mccarthy|communis|hcua|huac|army-mccarthy|red channels|blacklist|soviet|cuban|missile/i],
-    ["tech", /color|videotape|satellite|telstar|cable|hbo|uhf|vhf|transmi|camera|orthicon|iconoscope|electronic|mechanical|farnsworth|baird|zworykin|telegraph|telephone|wireless|marconi|recorder|vtr|broadcast technolog/i],
-    ["biz",  /ratings|profit|demograph|syndicat|rerun|affiliate|o&o|owned.and.operated|revenue|money|advertis|sold out|share|market|purge|network president|merger|sell|bought|dollar|\$/i],
-    ["cens", /blacklist|censor|banned|ban |red channels|huac|loyalty|fired|dropped|controversial|pressure|refus|cut |suppress|faulk|muir/i],
-    ["gen",  /sitcom|western|quiz|soap|variety|drama|anthology|crime|detective|action-adventure|game show|teleplay|format|genre|spectacular|movie|series|comedy|talk show/i],
-    ["cult", /youth|young|teen|rock|elvis|beatles|hip|satire|laugh-in|smothers|counterculture|generation|music|dance|bandstand|fashion/i],
-    ["aud",  /audience|viewer|national|shared|living room|mass|households|homes|together|grief|mourn|watched|habit|everyone|america watched|set sales/i]
-  ];
-  function tagsOf(text){
-    const t = String(text || "");
-    // Count how much evidence there is for each theme rather than taking
-    // the first stray word. One mention of "money" should not make a
-    // chapter about the business; two or three should.
-    const scored = TAGRX.map(x => {
-      const rx = new RegExp(x[1].source, "gi");
-      const m = t.match(rx);
-      return {tag:x[0], n:m ? m.length : 0};
-    }).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
-    if(!scored.length) return ["gen"];
-    const strong = scored.filter(x => x.n >= 2).map(x => x.tag);
-    // Keep the well-evidenced themes, at most four, and never let the
-    // catch-all crowd out a real one.
-    const out = (strong.length ? strong : scored.slice(0, 2).map(x => x.tag)).slice(0, 4);
-    return out.length ? out : ["gen"];
-  }
   // "gen" matches almost any programme, so it is not evidence that two
   // things belong together. Pairings ignore it when measuring overlap.
   const SOFT = ["gen"];
@@ -8821,10 +9031,17 @@ function sgRegister(courseId, mod){
   }));
 
   /* ---- tag the notes ---- */
-  const NTAG = NOTES.map((nn, i) => ({
-    i, sec:nn.sec, t:nn.t, c:nn.c, interp:nn.i, k:nn.k || [],
-    tags:tagsOf(nn.sec + " " + nn.t + " " + nn.c + " " + nn.i)
-  }));
+  /* Tag a note by what it says, not by the heading it is filed under.
+     Section 4 is called "Civil rights and the escapist sitcom boom", and
+     feeding that heading to the tagger put a civil-rights tag on every
+     fantasy sitcom in it, so "I Dream of Jeannie" came back themed as
+     race & civil rights. The heading is a fallback only, for notes whose
+     own words are too thin to tag at all. */
+  const NTAG = NOTES.map((nn, i) => {
+    const own = tagsOf(nn.t + " " + nn.c + " " + nn.i);
+    return {i, sec:nn.sec, t:nn.t, c:nn.c, interp:nn.i, k:nn.k || [],
+            tags:own.length ? own : tagsOf(nn.sec)};
+  });
 
   const overlap = (a, b) => a.filter(x => b.indexOf(x) > -1);
   /* Deterministic spread: the same pairings every session (so progress
@@ -8850,12 +9067,16 @@ function sgRegister(courseId, mod){
      again produced ""One can only be angry..."". Strip what is already there. */
   function qt(t){
     const x = String(t).trim();
-    // Only strip quotes that wrap the WHOLE thing. "I Love Lucy": Lucy has
-    // her baby opens with a quote it never closes at the end, and chopping
-    // that would leave the show title unbalanced.
+    /* Only unwrap quotes that wrap the WHOLE thing. Two titles that need
+       this to be careful: "I Love Lucy": Lucy has her baby opens with a
+       quote it never closes, and "I Dream of Jeannie," ... "Bewitched."
+       starts and ends with a quote without being wrapped in one. Chopping
+       the outer pair in either case leaves every quote in it unbalanced. */
     const m = x.match(/^["\u201C]([\s\S]*)["\u201D]$/);
-    return m ? m[1].trim() : x;
+    if(m && !/["\u201C\u201D]/.test(m[1])) return m[1].trim();
+    return x;
   }
+
   /* A note that is itself a quotation, or that carries a quoted show title,
      should not be wrapped in another pair of quotes. */
   function wrapT(t){
@@ -8909,55 +9130,36 @@ function sgRegister(courseId, mod){
     G.push({id:gid(), cat:GCH, gen:1, tags:c.tags, chap:c.n,
       q:"Ch. " + c.n + ", " + c.title.replace(/ \(p\. \d+\)$/, "") +
         ". What is the main development in this chapter, and name two specifics that show it?",
-      a:c.main + " Specifics: " + (c.facts[0] || "").slice(0, 300),
+      a:chAnswer(c),
       keys:c.ck, src:"Ch. " + c.n, pg:c.title});
   });
 
   /* --- NB: a note (usually a screening) against a chapter --- */
   NTAG.forEach(nt => {
-    const rank = c => ({c, o:hardOverlap(nt.tags, c.tags).length,
-                        tie:(c.tie || "").indexOf(nt.sec.slice(0, 1)) > -1 ? 1 : 0});
+    const rank = c => {
+      const g = eraGap(nt.sec, c);
+      return {c, o:hardOverlap(nt.tags, c.tags).length,
+              g:g <= 0 ? 0 : (g <= 4 ? 1 : 2),
+              tie:(c.tie || "").indexOf(nt.sec.slice(0, 1)) > -1 ? 1 : 0};
+    };
     let cands = CHAPS.map(rank).filter(x => x.o >= 2);
     if(!cands.length) cands = CHAPS.map(rank).filter(x => x.o >= 1);
     // A note too short to carry two themes still belongs to a week of the
     // course, so fall back to the chapters that name its section.
     if(!cands.length) cands = CHAPS.map(rank);
-    cands.sort((a, b) => (b.tie - a.tie) || (b.o - a.o) || (a.c.n - b.c.n));
+    cands.sort((a, b) => (a.g - b.g) || (b.tie - a.tie) || (b.o - a.o) || (a.c.n - b.c.n));
     choose(cands, nt.i, 2, 0.5).forEach(x => {
       const c = x.c;
       G.push({id:gid(), cat:GNB, gen:1, tags:hardOverlap(nt.tags, c.tags), chap:c.n, sec:nt.sec,
         q:"In class you had " + wrapT(nt.t) + " (" + nt.c + "). Ch. " + c.n + " covers: " + c.main +
           " Connect the two: what does the screening show that the chapter explains, or the other way round?",
-        a:"The note's point: " + nt.interp + " The chapter's point: " + c.main +
-          linkBook(hardOverlap(nt.tags, c.tags)),
-        keys:[DH("the point of " + qt(nt.t), nt.interp, ...nt.k),
+        a:nbAnswer(nt, c, hardOverlap(nt.tags, c.tags)),
+        keys:[DH("the point of " + plainT(nt.t), nt.interp, ...nt.k),
               Object.assign({}, c.ck[0], {soft:mainTerms(c.main)}),
               LINK()],
         src:"Notes · " + nt.sec.split(".")[0] + " + Ch. " + c.n, pg:nt.t});
     });
   });
-
-  /* The pairings are not arbitrary: a note is matched to a chapter, or to
-     another note, because they share a theme. Saying so out loud is the
-     link, so the model answer states it instead of telling her to find it. */
-  function themeNames(tags){
-    const named = (tags || []).filter(t => t !== "gen" && THEMES[t])
-      .map(t => THEMES[t].toLowerCase());
-    if(!named.length) return "";
-    if(named.length === 1) return named[0];
-    return named[0] + " and " + named[1];
-  }
-  function linkBook(tags){
-    const th = themeNames(tags);
-    return " What ties them: " + (th ? "both belong to " + th + ". " : "")
-      + "The screening is the single case you can watch; the chapter is the condition that let it happen, which is why the note reads as an example of the period rather than an oddity.";
-  }
-  function linkNotes(tags, secA, secB){
-    const th = themeNames(tags);
-    const a = secA.replace(/^\d+\. /, ""), b = secB.replace(/^\d+\. /, "");
-    return (th ? " What stayed the same: both turn on " + th + "." : " What stayed the same: the same pressure runs through both.")
-      + " What moved: the setting shifted from " + a + " to " + b + ", so the same pressure shows up in a different form.";
-  }
 
   /* --- NN: two notes from DIFFERENT sections of the semester --- */
   const seenNN = {};
@@ -8969,16 +9171,20 @@ function sgRegister(courseId, mod){
       const key = Math.min(nt.i, o.i) + "-" + Math.max(nt.i, o.i);
       if(seenNN[key]) return;
       seenNN[key] = 1;
-      G.push({id:gid(), cat:GNN, gen:1, tags:hardOverlap(nt.tags, o.tags), sec:nt.sec,
-        q:"Two things from different parts of the semester: " + wrapT(nt.t) + " (" + nt.sec.replace(/^\d+\. /, "") +
-          ") and " + wrapT(o.t) + " (" + o.sec.replace(/^\d+\. /, "") +
-          "). What do they have in common, and what changed between them?",
-        a:"First: " + nt.interp + " Second: " + o.interp +
-          linkNotes(hardOverlap(nt.tags, o.tags), nt.sec, o.sec),
-        keys:[DH("the point of " + nt.t, nt.interp, ...nt.k),
-              DH("the point of " + o.t, o.interp, ...o.k),
+      // Earlier part of the semester first, so "what changed between them"
+      // runs forwards in time instead of backwards.
+      const fst = secRank(nt.sec) <= secRank(o.sec) ? nt : o;
+      const snd = fst === nt ? o : nt;
+      const sh = hardOverlap(nt.tags, o.tags);
+      G.push({id:gid(), cat:GNN, gen:1, tags:sh, sec:fst.sec,
+        q:"Two things from different parts of the semester: " + wrapT(fst.t) +
+          " (" + secDesc(fst.sec) + ") and " + wrapT(snd.t) +
+          " (" + secDesc(snd.sec) + "). What do they have in common, and what changed between them?",
+        a:pairAnswer(fst, snd, sh),
+        keys:[DH("the point of " + plainT(fst.t), fst.interp, ...fst.k),
+              DH("the point of " + plainT(snd.t), snd.interp, ...snd.k),
               LINK()],
-        src:"Notes · two sections", pg:nt.t + " + " + o.t});
+        src:"Notes \u00b7 two sections", pg:fst.t + " + " + snd.t});
     });
   });
 
@@ -8996,8 +9202,7 @@ function sgRegister(courseId, mod){
       G.push({id:gid(), cat:GBB, gen:1, tags:hardOverlap(c.tags, o.tags), chap:lo.n,
         q:"Trace one line through the book: Ch. " + lo.n + " (" + lo.main + ") and Ch. " + hi.n +
           " (" + hi.main + "). What develops from the first to the second, and what drives the change?",
-        a:"Ch. " + lo.n + ": " + lo.main + " Ch. " + hi.n + ": " + hi.main +
-          " Name the pressure (money, regulation, audience, technology) that moves the story between them.",
+        a:bbAnswer(lo, hi, hardOverlap(c.tags, o.tags)),
         keys:[Object.assign({}, lo.ck[0]), Object.assign({}, hi.ck[0]), LINK()],
         src:"Ch. " + lo.n + " + Ch. " + hi.n, pg:"Across eras"});
     });
@@ -9513,13 +9718,21 @@ function sgRegister(courseId, mod){
     {n:["fugitive"], y:[1963,1967], k:"run", net:"ABC", t:"The Fugitive", s:"The Fugitive ran 1963\u201367"}
   ];
 
+  const SECLABRX = new RegExp("(?:the )?(?:" + Object.keys(SECDESC)
+    .map(k => SECDESC[k].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+
   /* Returns a list of checkable contradictions. Empty when the grader has
      nothing to check against, which is the common case: silence here means
      "not checked", never "verified true". */
   function factCheck(q, txt){
     const out = [];
     const qsp = qSpan(q);
-    const raw = String(txt);
+    /* "from the 1950s, the Cold War and TV growing up" is the name of a
+       section of the course, not a claim that whatever was just mentioned
+       happened in the 1950s. Take those labels out before reading dates,
+       or the nearest-entity rule pairs the label's decade with whichever
+       show happens to sit beside it. */
+    const raw = String(txt).replace(SECLABRX, " that part of the course ");
     const idx = entIndex();
     const onTopic = entsOf(String(q.q) + " " + String(q.a || ""));
 
@@ -9780,21 +9993,56 @@ function sgRegister(courseId, mod){
     return out;
   }
 
+  /* The number is a starting point, not a verdict. She reads the model
+     answer first, then says how close she actually was; that figure is
+     what gets recorded, because she can tell and the keyword matcher
+     cannot. The grader's own guess is shown beside it so there is still
+     something to push against. */
   function fbHtml(q, g){
-    const b = band(g.pct);
-    const pills = g.res.map(r =>
-      '<span class="qz-pill ' + (r.ok ? "y" : (r.near ? "p" : "n")) + '">' +
-      (r.ok ? "✓ " : (r.near ? "~ " : "× ")) + escHtml(r.label) + '</span>').join("");
+    const pct = Math.round(g.pct * 100);
+    const slips = (g.facts || []).map(f => '<li>' + escHtml(f.msg) + '</li>').join("");
+    const pts = g.res.map(r => '<span class="qz-pill">' + escHtml(r.label)
+      + (r.hint ? ' \u00b7 ' + escHtml(r.hint) : "") + '</span>').join("");
     return '<div class="qz-ckpt" style="margin:14px 0 2px">'
-      + '<div class="qz-ckh"><span>How close you were</span><span>' + Math.round(g.pct * 100) + '% · ' + g.wc + ' words</span></div>'
-      + '<p class="qz-verdict v' + (b.i >= 4 ? 4 : (b.i === 3 ? 3 : (b.i === 2 ? 2 : 1))) + '">' + b.t + '</p>'
-      + '<div style="margin:10px 0 4px">' + pills + '</div>'
-      + '<p class="qz-line"><b>To make this better</b></p>'
-      + '<ul class="qz-adv">' + advice(q, g).map(x => '<li>' + escHtml(x) + '</li>').join("") + '</ul>'
-      + '<details class="qz-fold" style="margin:10px 0 0"><summary>Model answer</summary><div class="qz-model">'
-      + escHtml(q.a) + '</div><div class="qz-note" style="margin:0 0 12px">Source: ' + escHtml(q.src || "") + '</div></details>'
-      + '</div>';
+      + '<div class="qz-ckh"><span>Model answer</span><span>' + escHtml(q.src || "") + '</span></div>'
+      + '<div class="qz-model">' + escHtml(q.a) + '</div>'
+      + (slips ? '<p class="qz-line" style="margin-top:14px"><b>Worth correcting</b></p>'
+                 + '<ul class="qz-adv">' + slips + '</ul>' : "")
+      + (pts ? '<p class="qz-line" style="margin-top:14px"><b>What the answer turns on</b></p>'
+               + '<div style="margin:7px 0 2px">' + pts + '</div>' : "")
+      + '<div class="qz-selfbox">'
+      + '<p class="qz-line" style="margin:0"><b>How close were you?</b></p>'
+      + '<p class="sg-note" style="margin:3px 0 0">Compare your answer with the model and set this yourself. '
+      + 'It starts where the grader put you, and your figure is the one that counts.</p>'
+      + '<div class="qz-slider"><input type="range" id="tpScore" min="0" max="100" step="5" value="' + pct + '" '
+      + 'aria-label="How close your answer was"><span class="qz-scoreval" id="tpScoreVal">' + pct + '%</span></div>'
+      + '<div class="qz-ticks"><span>missed it</span><span>half there</span><span>complete</span></div>'
+      + '<p class="sg-note" id="tpScoreNote" style="margin:7px 0 0">The grader read it as ' + pct + '%.</p>'
+      + '</div></div>';
   }
+
+  /* Moving the slider re-points every running average this answer fed,
+     so the coverage and readiness numbers follow her judgment too. */
+  function adjustScore(q, d){
+    if(!d) return;
+    const add = (obj, key) => { const o = obj[key]; if(o) o.sum += d; };
+    (q.tags || []).forEach(t => add(R.tags, t));
+    add(R.kinds, q.cat);
+    add(R.qs, q.id);
+    R.sum = (R.sum || 0) + d;
+    if(P){
+      P.sum += d;
+      if(P.hist.length){
+        const k = P.hist.length - 1;
+        P.hist[k] = Math.max(0, Math.min(1, P.hist[k] + d));
+        const last3 = P.hist.slice(-3);
+        const l3 = last3.reduce((a, b) => a + b, 0) / last3.length;
+        P.band = l3 < 0.4 ? 1 : (l3 > 0.75 ? 3 : 2);
+      }
+    }
+    saveR();
+  }
+
 
   /* =====================================================================
      ADAPTIVE PRACTICE
@@ -9803,7 +10051,7 @@ function sgRegister(courseId, mod){
      right/wrong, so "weak" means a low average rather than a miss.
      ===================================================================== */
   const RKEY = STORAGE_PREFIX + "quiz-trf340-adaptive";
-  const NUDGE_EVERY = 10, COOLDOWN = 15;
+  const NUDGE_EVERY = 5, COOLDOWN = 15;
   const KIND_D = {};
   KIND_D[GCH] = 1; KIND_D[GNB] = 2; KIND_D[GNN] = 3; KIND_D[GBB] = 3; KIND_D[GTH] = 3; KIND_D[GNS] = 2;
   KIND_D[A] = 1; KIND_D[NT] = 1; KIND_D["Notes: each one"] = 1;
@@ -10092,6 +10340,27 @@ function sgRegister(courseId, mod){
     const ck = (P.n % NUDGE_EVERY === 0) ? ckptBox(readiness(), g, false) : "";
     fb.innerHTML = peekNote + ck
       + '<div class="qz-row"><button type="button" class="sg-btn pri" id="tpNext">Next question</button><span class="sg-note">or press Enter</span></div>';
+    /* The slider owns the score from here on. Each commit applies only
+       the difference, so dragging it repeatedly cannot double-count. */
+    const sl = fb.querySelector("#tpScore");
+    if(sl){
+      const vEl = fb.querySelector("#tpScoreVal");
+      const nEl = fb.querySelector("#tpScoreNote");
+      const guess = Math.round(g.pct * 100);
+      let cur = g.pct;
+      sl.oninput = () => { if(vEl) vEl.textContent = sl.value + "%"; };
+      sl.onchange = () => {
+        const nv = Math.max(0, Math.min(1, (+sl.value) / 100));
+        adjustScore(q, nv - cur);
+        cur = nv;
+        if(nEl) nEl.textContent = Math.round(nv * 100) === guess
+          ? "The grader read it as " + guess + "%."
+          : "Yours: " + Math.round(nv * 100) + "%. The grader read it as " + guess + "%.";
+        const t2 = root.querySelector(".qz-top");
+        if(t2) t2.innerHTML = tpTop();
+      };
+    }
+
     const nb = fb.querySelector("#tpNext");
     nb.onclick = () => ask(root, pick());
     if(nb.focus) nb.focus();
@@ -10109,8 +10378,9 @@ function sgRegister(courseId, mod){
     const prev = P ? P.hist.slice(-2 * NUDGE_EVERY, -NUDGE_EVERY) : [];
     const prevA = prev.length >= NUDGE_EVERY ? prev.reduce((a, b) => a + b, 0) / prev.length : null;
     const trend = (lastA !== null && prevA !== null)
-      ? (lastA - prevA >= 0.08 ? " The last ten are up on the ten before them."
-        : (prevA - lastA >= 0.08 ? " The last ten slipped against the ten before them." : " Steady against the previous ten."))
+      ? (lastA - prevA >= 0.08 ? " The last " + NUDGE_EVERY + " are up on the " + NUDGE_EVERY + " before them."
+        : (prevA - lastA >= 0.08 ? " The last " + NUDGE_EVERY + " slipped against the " + NUDGE_EVERY + " before them."
+          : " Steady against the previous " + NUDGE_EVERY + "."))
       : "";
     const secPer = (P && P.n) ? elapsed() / 1000 / P.n : 0;
     const paceTxt = (!isHome && secPer >= 10)
