@@ -20502,15 +20502,12 @@ function sgRegister(courseId, mod){
 
   /* Moving the slider re-points every running average this answer fed,
      so the coverage and readiness numbers follow her judgment too. */
-  function adjustScore(q, d){
+  function adjustScore(q, d, nv, prevR, prevP){
     if(!d) return;
-    const add = (obj, key) => { const o = obj[key]; if(o) o.sum += d; };
-    (q.tags || []).forEach(t => add(R.tags, t));
-    add(R.kinds, q.cat);
-    add(R.qs, q.id);
-    R.sum = (R.sum || 0) + d;
+    const o = R.qs[q.id]; if(o) o.sum += d;
+    applyCounted(q, R.cur[q.id], counted(nv, prevR));
     if(P){
-      P.sum += d;
+      sessCounted(q, P.cur[q.id], counted(nv, prevP));
       if(P.hist.length){
         const k = P.hist.length - 1;
         P.hist[k] = Math.max(0, Math.min(1, P.hist[k] + d));
@@ -20543,12 +20540,48 @@ function sgRegister(courseId, mod){
   const SECS = [];
   NOTES.forEach(n => { if(SECS.indexOf(n.sec) === -1) SECS.push(n.sec); });
 
-  function blankR(){ return {tags:{}, kinds:{}, qs:{}, chaps:{}, secs:{}, answered:0, sum:0, sessions:0}; }
+  function blankR(){ return {tags:{}, kinds:{}, qs:{}, chaps:{}, secs:{}, answered:0, sum:0, sessions:0, cur:{}}; }
   let R = blankR(), P = null, tick = null;
   function loadR(){
     return window.storage.get(RKEY, false)
       .then(res => { if(res) R = Object.assign(blankR(), JSON.parse(res.value)); })
-      .catch(() => {});
+      .catch(() => {})
+      .then(() => { if(!R.v2) rebuildCounted(); });
+  }
+
+  /* One score per question. A retry that does better replaces the old
+     score everywhere it counts: the theme and kind averages, the all-time
+     average and this sitting's average. A retry that does worse leaves the
+     better score standing. R.qs still logs every attempt, because the draw
+     needs to know what has been missed. */
+  const counted = (nv, prev) => prev === undefined ? nv : Math.max(prev, nv);
+  function applyCounted(q, oldC, newC){
+    const isNew = oldC === undefined, d = newC - (oldC || 0);
+    const bump = (obj, key) => { const o = obj[key] = obj[key] || {n:0, sum:0}; if(isNew) o.n++; o.sum += d; };
+    q.tags.forEach(t => bump(R.tags, t));
+    bump(R.kinds, q.cat);
+    if(isNew) R.answered = (R.answered || 0) + 1;
+    R.sum = (R.sum || 0) + d;
+    R.cur[q.id] = newC;
+  }
+  function sessCounted(q, oldC, newC){
+    if(oldC === undefined) P.qn++;
+    P.sum += newC - (oldC || 0);
+    P.cur[q.id] = newC;
+  }
+  /* Records saved before this rule summed every attempt. Rebuild the
+     counted numbers from the per-question log so each question counts
+     once; the old log only kept averages, so that is the starting score. */
+  function rebuildCounted(){
+    const byId = {};
+    ALLQ.forEach(q => { byId[q.id] = q; });
+    R.tags = {}; R.kinds = {}; R.answered = 0; R.sum = 0; R.cur = {};
+    Object.keys(R.qs || {}).forEach(id => {
+      const q = byId[id], h = R.qs[id];
+      if(q && h && h.n) applyCounted(q, undefined, Math.max(0, Math.min(1, h.sum / h.n)));
+    });
+    R.v2 = 1;
+    saveR();
   }
   function saveR(){
     try{ window.storage.set(RKEY, JSON.stringify(R), false); }
@@ -20682,11 +20715,11 @@ function sgRegister(courseId, mod){
 
   /* ---- views ---------------------------------------------------------- */
   function tpTop(){
-    const avg = P.n ? P.sum / P.n : 0;
-    const cls = P.n < 2 ? "" : cellCls(avg);
+    const avg = P.qn ? P.sum / P.qn : 0;
+    const cls = P.qn < 2 ? "" : cellCls(avg);
     const toCk = NUDGE_EVERY - (P.n % NUDGE_EVERY);
     return '<span class="qz-chip"><b>' + P.n + '</b>&nbsp;answered</span>'
-      + '<span class="qz-chip ' + cls + '"><i class="qz-dot"></i><b>' + (P.n ? Math.round(avg * 100) + "%" : "&mdash;") + '</b>&nbsp;avg</span>'
+      + '<span class="qz-chip ' + cls + '"><i class="qz-dot"></i><b>' + (P.qn ? Math.round(avg * 100) + "%" : "&mdash;") + '</b>&nbsp;avg</span>'
       + '<span class="qz-chip clock"><i class="qz-dot"></i><b id="tpClock">' + fmtT(elapsed()) + '</b></span>'
       + '<span class="qz-bar"><i class="' + cls + '" style="width:' + Math.round(avg * 100) + '%"></i></span>'
       + '<span class="qz-chip">checkpoint in&nbsp;<b>' + toCk + '</b></span>';
@@ -20746,7 +20779,7 @@ function sgRegister(courseId, mod){
   }
 
   function start(root, only){
-    P = {n:0, sum:0, band:2, seen:{}, recent:[], recentT:[], queue:[], requeued:{},
+    P = {n:0, qn:0, sum:0, cur:{}, band:2, seen:{}, recent:[], recentT:[], queue:[], requeued:{},
          hist:[], missed:[], t0:Date.now(), only:only || null};
     R.sessions = (R.sessions || 0) + 1;
     startClock(root);
@@ -20783,7 +20816,9 @@ function sgRegister(courseId, mod){
       ? {res:q.keys.map(k => ({label:k.label, hint:k.hint || "", v:0, ok:false, near:false})),
          pct:0, wc:0, flags:["peek"], isConnect:false}
       : grade(q, txt);
-    P.n++; P.sum += g.pct; P.hist.push(g.pct);
+    const prevR = R.cur[q.id], prevP = P.cur[q.id];
+    P.n++; P.hist.push(g.pct);
+    sessCounted(q, prevP, counted(g.pct, prevP));
     P.seen[q.id] = (P.seen[q.id] || 0) + 1;
     P.recent.push(q.id); while(P.recent.length > COOLDOWN) P.recent.shift();
     q.tags.forEach(t => P.recentT.push(t));
@@ -20798,14 +20833,11 @@ function sgRegister(courseId, mod){
     const l3 = last3.reduce((a, b) => a + b, 0) / last3.length;
     P.band = l3 < 0.4 ? 1 : (l3 > 0.75 ? 3 : 2);
 
-    const bump = (obj, key) => { const o = obj[key] = obj[key] || {n:0, sum:0}; o.n++; o.sum += g.pct; };
-    q.tags.forEach(t => bump(R.tags, t));
-    bump(R.kinds, q.cat);
-    bump(R.qs, q.id);
+    const h = R.qs[q.id] = R.qs[q.id] || {n:0, sum:0};
+    h.n++; h.sum += g.pct;
+    applyCounted(q, prevR, counted(g.pct, prevR));
     if(q.chap) R.chaps[q.chap] = (R.chaps[q.chap] || 0) + 1;
     if(q.sec) R.secs[q.sec] = (R.secs[q.sec] || 0) + 1;
-    R.answered = (R.answered || 0) + 1;
-    R.sum = (R.sum || 0) + g.pct;
     saveR();
 
     const ta = root.querySelector("#tpTa");
@@ -20831,7 +20863,7 @@ function sgRegister(courseId, mod){
       sl.oninput = () => { if(vEl) vEl.textContent = sl.value + "%"; };
       sl.onchange = () => {
         const nv = Math.max(0, Math.min(1, (+sl.value) / 100));
-        adjustScore(q, nv - cur);
+        adjustScore(q, nv - cur, nv, prevR, prevP);
         cur = nv;
         if(nEl) nEl.textContent = Math.round(nv * 100) === guess
           ? "The grader read it as " + guess + "%."
@@ -20852,7 +20884,7 @@ function sgRegister(courseId, mod){
   function ckptBox(Rd, g, isHome){
     const days = daysToExam();
     const cov = Rd.cov;
-    const sess = P && P.n ? P.sum / P.n : null;
+    const sess = P && P.qn ? P.sum / P.qn : null;
     const last = P ? P.hist.slice(-NUDGE_EVERY) : [];
     const lastA = last.length ? last.reduce((a, b) => a + b, 0) / last.length : null;
     const prev = P ? P.hist.slice(-2 * NUDGE_EVERY, -NUDGE_EVERY) : [];
@@ -20897,14 +20929,14 @@ function sgRegister(courseId, mod){
   function summary(root){
     stopClock();
     const took = elapsed();
-    const avg = P.n ? P.sum / P.n : 0;
+    const avg = P.qn ? P.sum / P.qn : 0;
     saveR();
     const Rd = readiness();
     const rows = Object.keys(THEMES).map(k => ({k, p:avgOf(R.tags[k]), n:(R.tags[k] || {}).n || 0}))
       .filter(x => x.n).sort((a, b) => a.p - b.p);
     root.innerHTML =
       '<div class="qz-card"><div class="qz-tag"><span>Session ended</span><span>' + R.answered + ' answered all-time</span></div>'
-      + '<div class="qz-q" style="margin-bottom:6px">' + Math.round(avg * 100) + '% average across ' + P.n + ' answers</div>'
+      + '<div class="qz-q" style="margin-bottom:6px">' + Math.round(avg * 100) + '% average across ' + P.qn + (P.qn === 1 ? ' question' : ' questions') + ', best try counted</div>'
       + '<div class="sg-note" style="margin-bottom:8px">' + fmtT(took) + ' on the clock'
       + (P.n ? ", about " + Math.round(took / 1000 / P.n) + "s a question" : "") + '</div>'
       + '<span class="qz-bar" style="display:block"><i class="' + cellCls(avg) + '" style="width:' + Math.round(avg * 100) + '%"></i></span></div>'
