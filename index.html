@@ -3024,7 +3024,7 @@ const QUIZ_BANKS = {
        the expansion tier only up to "standard" (d <= 2). The multi-step
        expansion problems sit behind the "Harder set" button. ptShare is
        lowered from the engine default so more of the course gets covered. */
-    finalStyle: { extMaxD: 2, maxBand: 2, ptShare: 0.3 },
+    finalStyle: { extMaxD: 2, maxBand: 2, ptShare: 0.2, newOnly: true },
     /* The long version, one per topic: the rule the question is really
        testing, the formulas, how to recognise it, and where the marks get
        lost. Shown on demand after an answer, not before. */
@@ -17389,7 +17389,7 @@ function sgRegister(courseId, mod){
       const life = rec.answered ? Math.round(rec.right / rec.answered * 100) : 0;
       root.innerHTML = `
         <p class="sg-meta">${bank.qs.length} questions across ${Object.keys(bank.topics).length} topics, served without a limit. Keep going as long as you want and stop whenever; what you miss comes back, what you know gets out of the way.</p>
-        ${bank.finalStyle ? `<div class="sg-box"><b>Set to the level of the final.</b> The final looks like the practice test, just longer and covering more, so this serves questions at practice-test difficulty from every topic: about a third are shaped on a specific practice-test item, and the rest are written in the same style to cover every formula and definition in the M:1, M:2 and M:4 slides. The long multi-step problems are left out. If you want them anyway, use <b>Harder set</b>.</div>` : `<div class="sg-box"><b>About two thirds of what you get is shaped like the practice test</b>, one question or more for every item on it, since that is what the final is said to resemble. None of them is a copy: same concept and same trap, different company, numbers and wording. The other third pushes past the practice test into the rest of M:1, M:2 and M:4, because 28 practice items cannot cover a 45-question final.</div>`}
+        ${bank.finalStyle ? `<div class="sg-box"><b>Set to the level of the final.</b> The final looks like the practice test, just longer and covering more, so this serves questions at practice-test difficulty from every topic: about one in five is a practice-test item you have worked before, and the other four are new questions in the same style that cover every formula and definition in the M:1, M:2 and M:4 slides. Questions you have not seen come first. The older extra questions and the long multi-step problems are in <b>Harder set</b>.</div>` : `<div class="sg-box"><b>About two thirds of what you get is shaped like the practice test</b>, one question or more for every item on it, since that is what the final is said to resemble. None of them is a copy: same concept and same trap, different company, numbers and wording. The other third pushes past the practice test into the rest of M:1, M:2 and M:4, because 28 practice items cannot cover a 45-question final.</div>`}
         <div class="qz-card">
           <div class="qz-tag"><span>Your record</span><span>${rec.answered ? rec.answered + " answered all-time &middot; " + life + "% right" : "nothing answered yet"}</span></div>
           <div style="margin-top:12px">${rows}</div>
@@ -17453,7 +17453,8 @@ function sgRegister(courseId, mod){
     function scope(){
       const fs = (!S.hard && bank.finalStyle) || null;
       return bank.qs.filter(q => (!S.only || S.only.indexOf(q.t) > -1)
-        && (!fs || (q.tier || "ext") === "pt" || (q.d || 2) <= fs.extMaxD));
+        && (!fs || (q.tier || "ext") === "pt"
+            || ((q.d || 2) <= fs.extMaxD && (!fs.newOnly || q.id.slice(0, 2) === "s_"))));
     }
     function ptShare(){ return (!S.hard && bank.finalStyle && bank.finalStyle.ptShare) || PT_SHARE; }
     function maxBand(){ return (!S.hard && bank.finalStyle && bank.finalStyle.maxBand) || 3; }
@@ -17470,7 +17471,7 @@ function sgRegister(courseId, mod){
       // target, draw from that tier; if it is above, draw from the
       // expansion tier. Either way fall back to the other if one is empty,
       // so the stream never stalls.
-      const want = (S.n && (S.ptN / S.n) >= ptShare()) ? "ext" : "pt";
+      const want = ((S.n ? S.ptN / S.n : 1) >= ptShare()) ? "ext" : "pt";
       let all = everything.filter(q => (q.tier || "ext") === want);
       if(!all.length) all = everything;
       // Coverage first: while anything in scope has not come up this
