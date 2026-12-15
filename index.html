@@ -17462,11 +17462,17 @@ function sgRegister(courseId, mod){
     /* Weighted draw. Topic weakness dominates; question history, session
        recency and the difficulty band are modifiers on top of it. */
     function pick(){
-      // A missed question that has come due outranks a fresh draw.
-      const due = S.queue.findIndex(x => x.due <= S.n);
+      const everything = scope();
+      // Exam-eve coverage rule: while anything in scope has never been
+      // answered in any sitting, draw only those and hold the re-asks, so
+      // the whole bank gets walked before anything repeats.
+      const never = q => !rec.qs[q.id] && !S.seen[q.id];
+      const anyFresh = everything.some(never);
+      // A missed question that has come due outranks a fresh draw, once
+      // the coverage pass is done.
+      const due = anyFresh ? -1 : S.queue.findIndex(x => x.due <= S.n);
       if(due > -1) return S.queue.splice(due, 1)[0].q;
 
-      const everything = scope();
       // Hold the practice-exam share. If the sitting has drifted below the
       // target, draw from that tier; if it is above, draw from the
       // expansion tier. Either way fall back to the other if one is empty,
@@ -17478,7 +17484,8 @@ function sgRegister(courseId, mod){
       // sitting, draw only from those. Weighting then decides WHICH of the
       // unseen ones, so the weak topics still come early, but the bank gets
       // walked instead of one seam being mined.
-      let pool = all.filter(q => !S.seen[q.id]);
+      let pool = all.filter(never);
+      if(!pool.length) pool = all.filter(q => !S.seen[q.id]);
       if(!pool.length){
         // Everything in this tier has been seen once this sitting. Repeat
         // WITHIN the tier rather than borrowing from the other one: the
@@ -20679,10 +20686,45 @@ function sgRegister(courseId, mod){
     return l.length ? l : ALLQ;
   }
 
+  /* Exam-eve coverage rule: get through all the content at least once
+     before anything repeats. While any question in scope has never been
+     answered (in any sitting), only those are drawn, there are no re-asks,
+     and the draw goes to the chapter or notes section that has had the
+     fewest questions so far, so every unit gets one before any gets two. */
+  function unitOf(q){
+    if(q.chap) return "c" + q.chap;
+    const src = String(q.src || "");
+    const c = src.match(/Ch\. ?(\d+)/); if(c) return "c" + c[1];
+    const n = src.match(/\u00a7 ?(\d+)/); if(n) return "n" + n[1];
+    return "t" + ((q.tags && q.tags[0]) || q.cat);
+  }
+  function coverPick(all){
+    const fresh = all.filter(q => !R.qs[q.id] && !P.seen[q.id]);
+    if(!fresh.length) return null;
+    const done = {};
+    all.forEach(q => { if(R.qs[q.id] || P.seen[q.id]){ const u = unitOf(q); done[u] = (done[u] || 0) + 1; } });
+    let min = Infinity;
+    fresh.forEach(q => { const d = done[unitOf(q)] || 0; if(d < min) min = d; });
+    const units = {};
+    fresh.forEach(q => { if((done[unitOf(q)] || 0) === min) (units[unitOf(q)] = units[unitOf(q)] || []).push(q); });
+    let keys = Object.keys(units);
+    const recentU = P.recentU || [];
+    const cool = keys.filter(k => recentU.indexOf(k) === -1);
+    if(cool.length) keys = cool;
+    const u = keys[Math.floor(Math.random() * keys.length)];
+    const l = units[u];
+    const q = l[Math.floor(Math.random() * l.length)];
+    P.recentU = recentU.concat([u]).slice(-4);
+    return q;
+  }
+  function coverLeft(){ return scopeQs().filter(q => !R.qs[q.id]).length; }
+
   function pick(){
+    const all = scopeQs();
+    const fresh = coverPick(all);
+    if(fresh) return fresh;
     const due = P.queue.findIndex(x => x.due <= P.n);
     if(due > -1) return P.queue.splice(due, 1)[0].q;
-    const all = scopeQs();
     let pool = all.filter(q => !P.seen[q.id]);
     if(!pool.length){
       pool = all.filter(q => P.recent.indexOf(q.id) === -1);
@@ -20722,7 +20764,8 @@ function sgRegister(courseId, mod){
       + '<span class="qz-chip ' + cls + '"><i class="qz-dot"></i><b>' + (P.qn ? Math.round(avg * 100) + "%" : "&mdash;") + '</b>&nbsp;avg</span>'
       + '<span class="qz-chip clock"><i class="qz-dot"></i><b id="tpClock">' + fmtT(elapsed()) + '</b></span>'
       + '<span class="qz-bar"><i class="' + cls + '" style="width:' + Math.round(avg * 100) + '%"></i></span>'
-      + '<span class="qz-chip">checkpoint in&nbsp;<b>' + toCk + '</b></span>';
+      + '<span class="qz-chip">checkpoint in&nbsp;<b>' + toCk + '</b></span>'
+      + (function(){ const left = coverLeft(); return left ? '<span class="qz-chip"><b>' + left + '</b>&nbsp;not seen yet</span>' : ''; })();
   }
 
   function vPractice(root){
@@ -20744,7 +20787,7 @@ function sgRegister(courseId, mod){
     root.innerHTML =
       '<p class="sg-meta">' + ALLQ.length + ' short-answer questions: ' + Q.length + ' written against the study guide and '
       + G.length + ' built from pairs of things that share a theme, so the connecting questions are never the same two items twice. No limit, stop whenever.</p>'
-      + '<div class="sg-box"><b>Everything here is short answer and everything is marked for reasoning.</b> You get a closeness score, which points you did and did not make, and the sentence you should have written for each one you missed. The engine serves what you have not covered first, then leans on the themes you score lowest on.</div>'
+      + '<div class="sg-box"><b>Everything here is short answer and everything is marked for reasoning.</b> You get a closeness score, which points you did and did not make, and the sentence you should have written for each one you missed. Until every question has come up once, nothing repeats: each one is new, and every chapter and notes section gets a question before any gets a second. After that it leans on the themes you score lowest on and brings back the ones you missed.</div>'
       + (R.answered >= 8 ? ckptBox(Rd, null, true) : "")
       + '<div class="qz-card"><div class="qz-tag"><span>Coverage</span><span>'
       + (R.answered ? R.answered + ' answered all-time &middot; ' + Math.round((R.sum / R.answered) * 100) + '% average' : 'nothing answered yet')
