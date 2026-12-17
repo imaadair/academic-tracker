@@ -1674,25 +1674,19 @@
   .posting-where{ color:var(--ink-faint); }
   .posting-where.is-nyc{ color:var(--yellow); }
   .postings-hidden{ color:var(--ink-faint); }
-  /* Roles Ima has applied to or started: blue box, one badge per role. */
-  .postings.postings-mine{ background:#5B92C414; border-color:#5B92C455; }
-  .postings.postings-mine .postings-label{ color:var(--blue); }
-  .role-row{ padding:7px 0 7px 10px; border-left:2px solid var(--blue); margin:0 0 4px; }
-  .role-row.is-draft{ border-left-color:var(--yellow); }
-  .role-row .posting-link{ border-bottom-color:var(--blue); }
-  .role-row.is-draft .posting-link{ border-bottom-color:var(--yellow); }
-  .role-badge{
-    display:inline-block; margin:0 0 4px; padding:2px 8px; border-radius:999px;
-    font-family:'Oswald',sans-serif; font-size:10px; font-weight:600;
-    letter-spacing:0.09em; text-transform:uppercase; white-space:nowrap;
-  }
-  .role-badge.role-applied{ background:var(--blue); color:#F1F6F9; }
-  .role-badge.role-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
-  .role-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 5px; }
-  .role-head .role-badge{ margin:0; }
-  .role-date{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.04em; color:var(--blue); white-space:nowrap; }
-  .role-row.is-draft .role-date{ color:var(--yellow); }
-  .role-row + .role-row{ border-top:1px solid #ffffff10; padding-top:9px; }
+  /* Roles Ima has applied to or started: a plain list, status on each role. */
+  .roles-mine{ margin:12px 0 6px; padding:10px 14px 4px; background:#5B92C40F; border-radius:4px; }
+  .roles-mine-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:4px; }
+  .role-row{ padding:9px 0; border-top:1px solid #ffffff12; }
+  .role-row:first-of-type{ border-top:none; }
+  .roles-mine-label + .role-row{ border-top:none; }
+  .role-title{ display:block; font-size:13px; font-weight:600; line-height:1.35; color:var(--ink) !important; text-decoration:none; }
+  .role-title:hover{ color:var(--blue) !important; }
+  .role-sub{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:5px; }
+  .role-loc{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-dim); }
+  .role-status{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:0.03em; white-space:nowrap; padding:2px 7px; border-radius:3px; }
+  .role-status.is-applied{ color:#9CC3E6; background:#5B92C42E; }
+  .role-status.is-draft{ color:var(--yellow); background:#F2B1341F; }
   .status-pill.pill-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
   .postings.postings-empty{ background:transparent; border-style:dashed; }
 
@@ -15276,23 +15270,23 @@ async function render(){
     const appliedPs = postings.filter(p => p.applied);
     const draftPs = postings.filter(p => p.draft && !p.applied);
     const openPs = postings.filter(p => !p.applied && !p.draft);
+    const shortDate = iso => { const d = parseLocalDate(iso); return d ? d.toLocaleDateString("en-US", {month:"short", day:"numeric"}) : ""; };
     const mineRow = (p, kind) => {
       const where = p.loc ? (p.loc.remote ? "Remote" : (p.loc.label || "")) : "";
       const when = kind === "applied" ? (p.appliedDate || c.appliedDate) : "";
-      const badge = kind === "applied"
-        ? `<div class="role-head"><span class="role-badge role-applied">\u2713 Applied</span>${when ? `<span class="role-date">${fmtDate(when)}</span>` : ``}</div>`
-        : `<div class="role-head"><span class="role-badge role-draft">Draft \u00b7 not sent</span>${p.draftNote ? `<span class="role-date">${escHtml(p.draftNote)}</span>` : ``}</div>`;
+      const status = kind === "applied"
+        ? `<span class="role-status is-applied">\u2713 Applied${when ? " " + shortDate(when) : ""}</span>`
+        : `<span class="role-status is-draft">Draft${p.draftNote ? " \u00b7 " + escHtml(p.draftNote) : ""}</span>`;
       return `
-          <div class="posting-item role-row is-${kind}">
-            ${badge}
-            <a href="${p.url}" target="_blank" rel="noopener" class="posting-link">${escHtml(cleanTitle(p.title))} \u2192</a>
-            ${where ? `<div class="posting-meta"><span class="posting-where${p.loc && (p.loc.nyc||p.loc.remote) ? " is-nyc" : ""}">${escHtml(where)}</span></div>` : ``}
+          <div class="role-row">
+            <a href="${p.url}" target="_blank" rel="noopener" class="role-title">${escHtml(cleanTitle(p.title))}</a>
+            <div class="role-sub"><span class="role-loc">${escHtml(where)}</span>${status}</div>
           </div>`;
     };
     const mineCount = appliedPs.length + draftPs.length;
     const appliedHtml = !mineCount ? `` : `
-      <div class="postings postings-mine">
-        <div class="postings-label">Your applications \u00b7 ${appliedPs.length} sent${draftPs.length ? ` \u00b7 ${draftPs.length} draft${draftPs.length===1?"":"s"}` : ``}</div>
+      <div class="roles-mine">
+        <div class="roles-mine-label">Your applications</div>
         ${appliedPs.map(p => mineRow(p, "applied")).join("")}
         ${draftPs.map(p => mineRow(p, "draft")).join("")}
       </div>`;
