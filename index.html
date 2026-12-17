@@ -17118,7 +17118,7 @@ function renderTodayPanel(){
     const status = st ? st.status : c.status;
     if(status === "open") open++;
 
-    roles += groupPostings(visiblePostings(c.postings)).length;
+    roles += groupPostings(visiblePostings((c.postings || []).filter(p => !p.applied))).length;
   });
 
   const classDaysLeft = remainingClassDays(today);
