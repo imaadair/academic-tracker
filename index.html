@@ -1677,7 +1677,7 @@
   /* Roles Ima has applied to or started: blue box, one badge per role. */
   .postings.postings-mine{ background:#5B92C414; border-color:#5B92C455; }
   .postings.postings-mine .postings-label{ color:var(--blue); }
-  .role-row{ padding:6px 0 6px 10px; border-left:2px solid var(--blue); margin:0 0 6px; }
+  .role-row{ padding:7px 0 7px 10px; border-left:2px solid var(--blue); margin:0 0 4px; }
   .role-row.is-draft{ border-left-color:var(--yellow); }
   .role-row .posting-link{ border-bottom-color:var(--blue); }
   .role-row.is-draft .posting-link{ border-bottom-color:var(--yellow); }
@@ -1688,7 +1688,11 @@
   }
   .role-badge.role-applied{ background:var(--blue); color:#F1F6F9; }
   .role-badge.role-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
-  .role-row .role-badge{ display:table; }
+  .role-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 5px; }
+  .role-head .role-badge{ margin:0; }
+  .role-date{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.04em; color:var(--blue); white-space:nowrap; }
+  .role-row.is-draft .role-date{ color:var(--yellow); }
+  .role-row + .role-row{ border-top:1px solid #ffffff10; padding-top:9px; }
   .status-pill.pill-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
   .postings.postings-empty{ background:transparent; border-style:dashed; }
 
@@ -15276,8 +15280,8 @@ async function render(){
       const where = p.loc ? (p.loc.remote ? "Remote" : (p.loc.label || "")) : "";
       const when = kind === "applied" ? (p.appliedDate || c.appliedDate) : "";
       const badge = kind === "applied"
-        ? `<span class="role-badge role-applied">\u2713 Applied${when ? " \u00b7 " + fmtDate(when) : ""}</span>`
-        : `<span class="role-badge role-draft">Draft \u00b7 not sent${p.draftNote ? " \u00b7 " + escHtml(p.draftNote) : ""}</span>`;
+        ? `<div class="role-head"><span class="role-badge role-applied">\u2713 Applied</span>${when ? `<span class="role-date">${fmtDate(when)}</span>` : ``}</div>`
+        : `<div class="role-head"><span class="role-badge role-draft">Draft \u00b7 not sent</span>${p.draftNote ? `<span class="role-date">${escHtml(p.draftNote)}</span>` : ``}</div>`;
       return `
           <div class="posting-item role-row is-${kind}">
             ${badge}
