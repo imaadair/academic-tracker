@@ -1674,7 +1674,22 @@
   .posting-where{ color:var(--ink-faint); }
   .posting-where.is-nyc{ color:var(--yellow); }
   .postings-hidden{ color:var(--ink-faint); }
-  .postings.postings-applied{ border-left:3px solid var(--blue); }
+  /* Roles Ima has applied to or started: blue box, one badge per role. */
+  .postings.postings-mine{ background:#5B92C414; border-color:#5B92C455; }
+  .postings.postings-mine .postings-label{ color:var(--blue); }
+  .role-row{ padding:6px 0 6px 10px; border-left:2px solid var(--blue); margin:0 0 6px; }
+  .role-row.is-draft{ border-left-color:var(--yellow); }
+  .role-row .posting-link{ border-bottom-color:var(--blue); }
+  .role-row.is-draft .posting-link{ border-bottom-color:var(--yellow); }
+  .role-badge{
+    display:inline-block; margin:0 0 4px; padding:2px 8px; border-radius:999px;
+    font-family:'Oswald',sans-serif; font-size:10px; font-weight:600;
+    letter-spacing:0.09em; text-transform:uppercase; white-space:nowrap;
+  }
+  .role-badge.role-applied{ background:var(--blue); color:#F1F6F9; }
+  .role-badge.role-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
+  .role-row .role-badge{ display:table; }
+  .status-pill.pill-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
   .postings.postings-empty{ background:transparent; border-style:dashed; }
 
   /* --- scouted roles (found outside the tracked companies) ---------------- */
@@ -2173,7 +2188,7 @@ const COMPANIES = [
        R50034270  Red Seat Ventures, New York        NOT SUBMITTED, started Dec 7 2026
      The Oct 7 confirmations from FOX_Workday_Notification@fox.com do not name the role,
      so Workday is the only source that distinguishes them. Everything closes Jan 11 2027. */
-  {id:"fox", company:"FOX Corporation", position:"Summer 2027 Internship Program \u2014 all FOX companies", expected:"2026-11-18", note:"Applied through Workday; all three show Application Received. Two drafts are still unsent (Red Seat Ventures and Sports Production NY, both close Jan 11). Confirmations are no-reply, so follow up through Workday Candidate Home.", url:"https://fox.wd1.myworkdayjobs.com/en-US/Domestic/userHome", status:"applied", appliedDate:"2026-10-07", deadline:"2027-01-11", lastChecked:"2026-12-15", resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", postings:[{applied:true, title:"FOX Corporation Internship Program - New York, NY (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Corporation-Internship-Program---New-York--NY_R50034005", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {applied:true, title:"FOX Entertainment Internship Program - New York (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Entertainment-Internship-Program---New-York_R50033974-1", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {applied:true, title:"FOX Entertainment Internship Program - Los Angeles, CA (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Entertainment-Internship-Program---Los-Angeles--CA_R50033967", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}, {title:"Red Seat Ventures - New York (STARTED, NOT SUBMITTED \u2014 closes Jan 11)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Red-Seat-Ventures---New-York_R50034270", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"Sports Production, New York (STARTED, NOT SUBMITTED \u2014 closes Jan 11)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Sports-Production--New-York_R50033975", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"FOX Corporation Internship Program - Studio ID - Los Angeles, CA (not applied)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Corporation-Internship-Program---Studio-ID---Los-Angeles--CA_R50033972", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}]},
+  {id:"fox", company:"FOX Corporation", position:"Summer 2027 Internship Program \u2014 all FOX companies", expected:"2026-11-18", note:"Applied through Workday; all three show Application Received. Two drafts are still unsent (Red Seat Ventures and Sports Production NY, both close Jan 11). Confirmations are no-reply, so follow up through Workday Candidate Home.", url:"https://fox.wd1.myworkdayjobs.com/en-US/Domestic/userHome", status:"applied", appliedDate:"2026-10-07", deadline:"2027-01-11", lastChecked:"2026-12-15", resumeFile:"files/Ima_Kennerly_Resume_FOX_RedSeat.docx", coverFile:"files/Ima_Kennerly_CoverLetter_FOX_RedSeatVentures_NY.docx", postings:[{applied:true, title:"FOX Corporation Internship Program - New York, NY (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Corporation-Internship-Program---New-York--NY_R50034005", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {applied:true, title:"FOX Entertainment Internship Program - New York (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Entertainment-Internship-Program---New-York_R50033974-1", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {applied:true, title:"FOX Entertainment Internship Program - Los Angeles, CA (applied Oct 7)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Entertainment-Internship-Program---Los-Angeles--CA_R50033967", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}, {draft:true, draftNote:"closes Jan 11", title:"Red Seat Ventures - New York", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Red-Seat-Ventures---New-York_R50034270", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {draft:true, draftNote:"closes Jan 11", title:"Sports Production, New York", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Summer-2027-FOX-Internship-Program---Sports-Production--New-York_R50033975", found:"2026-11-18", loc:{"label":"New York, NY","nyc":true,"remote":false}}, {title:"FOX Corporation Internship Program - Studio ID - Los Angeles, CA (not applied)", url:"https://fox.wd1.myworkdayjobs.com/Domestic/job/Los-Angeles-California-USA/Summer-2027-FOX-Corporation-Internship-Program---Studio-ID---Los-Angeles--CA_R50033972", found:"2026-11-18", loc:{"label":"Los Angeles, CA","nyc":false,"remote":false}}]},
   /* MSG and AMC were promoted out of the Scouted list on 2026-12-08: once she has
      applied somewhere, it is a company she is tracking, not a lead to go find, so it
      earns a full card like Netflix or Disney. Their scouted entries were moved into
@@ -15250,23 +15265,32 @@ async function render(){
     // card grew taller than every other card combined and wrecked the grid.
     // Identical titles are therefore folded into a single row carrying all of
     // that role's location links, and the fold is capped until expanded.
-    // Roles she has applied to are listed on their own, first, in the same
-    // row format as open roles. They never count as "open" and are never
-    // hidden by the NYC filter.
+    // Status lives on each ROLE, not on the company: every role she has
+    // applied to (applied:true) or started (draft:true) gets its own badge.
+    // These rows are never hidden by the NYC filter and never count as open.
+    const cleanTitle = t => (t || "").replace(/\s*\((?:applied|started)[^)]*\)\s*$/i, "");
     const appliedPs = postings.filter(p => p.applied);
-    const openPs = postings.filter(p => !p.applied);
-    const appliedGrouped = groupPostings(appliedPs.map(p => ({...p, title:(p.title||"").replace(/\s*\(applied[^)]*\)\s*$/i, "")})));
-    const appliedHtml = !appliedGrouped.length ? `` : `
-      <div class="postings postings-applied">
-        <div class="postings-label">${appliedGrouped.length} role${appliedGrouped.length===1?"":"s"} applied</div>
-        ${appliedGrouped.map(g => {
-          const src = appliedPs.find(p => g.urls.indexOf(p.url) >= 0) || {};
-          const when = src.appliedDate || c.appliedDate;
-          return `
-          <div class="posting-item">
-            <a href="${g.urls[0]}" target="_blank" rel="noopener" class="posting-link">${g.title} →</a>
-            <div class="posting-meta">${when ? `applied ${fmtDate(when)}` : `applied`}${g.where ? ` · <span class="posting-where${g.anyNyc?" is-nyc":""}">${g.where}</span>` : ``}</div>
-          </div>`; }).join("")}
+    const draftPs = postings.filter(p => p.draft && !p.applied);
+    const openPs = postings.filter(p => !p.applied && !p.draft);
+    const mineRow = (p, kind) => {
+      const where = p.loc ? (p.loc.remote ? "Remote" : (p.loc.label || "")) : "";
+      const when = kind === "applied" ? (p.appliedDate || c.appliedDate) : "";
+      const badge = kind === "applied"
+        ? `<span class="role-badge role-applied">\u2713 Applied${when ? " \u00b7 " + fmtDate(when) : ""}</span>`
+        : `<span class="role-badge role-draft">Draft \u00b7 not sent${p.draftNote ? " \u00b7 " + escHtml(p.draftNote) : ""}</span>`;
+      return `
+          <div class="posting-item role-row is-${kind}">
+            ${badge}
+            <a href="${p.url}" target="_blank" rel="noopener" class="posting-link">${escHtml(cleanTitle(p.title))} \u2192</a>
+            ${where ? `<div class="posting-meta"><span class="posting-where${p.loc && (p.loc.nyc||p.loc.remote) ? " is-nyc" : ""}">${escHtml(where)}</span></div>` : ``}
+          </div>`;
+    };
+    const mineCount = appliedPs.length + draftPs.length;
+    const appliedHtml = !mineCount ? `` : `
+      <div class="postings postings-mine">
+        <div class="postings-label">Your applications \u00b7 ${appliedPs.length} sent${draftPs.length ? ` \u00b7 ${draftPs.length} draft${draftPs.length===1?"":"s"}` : ``}</div>
+        ${appliedPs.map(p => mineRow(p, "applied")).join("")}
+        ${draftPs.map(p => mineRow(p, "draft")).join("")}
       </div>`;
     const visible = visiblePostings(openPs);
     const hiddenByLocation = openPs.length - visible.length;
@@ -15300,7 +15324,9 @@ async function render(){
       </div>
       <div class="card-position">${c.position}</div>
       <div class="card-row" style="margin-bottom:8px;">
-        <span class="status-pill ${pillClass}">${statusPillLabel(state.status)}</span>
+        ${(appliedPs.length || draftPs.length) && state.status !== "interviewing" && state.status !== "closed"
+          ? `${appliedPs.length ? `<span class="status-pill pill-applied">${appliedPs.length} applied</span>` : ``}${draftPs.length ? ` <span class="status-pill pill-draft">${draftPs.length} draft${draftPs.length===1?"":"s"}</span>` : ``}${visible.length ? ` <span class="status-pill pill-open">${groupPostings(visible).length} open</span>` : ``}`
+          : `<span class="status-pill ${pillClass}">${statusPillLabel(state.status)}</span>`}
       </div>
       ${appliedHtml}
       ${postingsHtml}
