@@ -1675,7 +1675,7 @@
   .posting-where.is-nyc{ color:var(--yellow); }
   .postings-hidden{ color:var(--ink-faint); }
   /* Role lists. Every role on a card uses the same row; the tag colour says
-     where it stands: green open, blue applied, mauve interviewing, yellow draft. */
+     where it stands: green open, blue applied, violet interviewing, yellow draft. */
   .roles-box{ margin:12px 0 6px; padding:10px 14px 4px; border-radius:4px; }
   .roles-box.is-mine{ background:#5B92C40F; }
   .roles-box.is-open{ background:#5FA9780D; }
@@ -1694,9 +1694,10 @@
   .role-status{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:0.03em; white-space:nowrap; padding:2px 7px; border-radius:3px; }
   .role-status.is-open{ color:#93CFA5; background:#5FA9782B; }
   .role-status.is-applied{ color:#9CC3E6; background:#5B92C42E; }
-  .role-status.is-interviewing{ color:#E8A6C8; background:#B85C8A38; }
+  .role-status.is-interviewing{ color:#C9B6FF; background:#9B7BEA33; }
   .role-status.is-draft{ color:var(--yellow); background:#F2B1341F; }
-  .status-pill.pill-interviewing{ background:var(--mauve); color:#FBEFF5; }
+  .status-pill.pill-interviewing{ background:#9B7BEA; color:#F6F2FF; }
+  .card.status-interviewing{ border-left-color:#9B7BEA; }
   .status-pill.pill-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
   .postings.postings-empty{ background:transparent; border-style:dashed; }
 
@@ -15124,7 +15125,8 @@ function statusPillLabel(status){
 
 function statusClass(status){
   if(status==="open") return "status-open";
-  if(status==="applied"||status==="interviewing") return "status-applied";
+  if(status==="applied") return "status-applied";
+  if(status==="interviewing") return "status-interviewing";
   if(status==="closed") return "status-closed";
   return "status-notopen";
 }
@@ -15262,7 +15264,8 @@ async function render(){
 
     const postings = c.postings || [];
     const pillClass = state.status === "open" ? "pill-open"
-      : (state.status === "applied" || state.status === "interviewing") ? "pill-applied"
+      : state.status === "applied" ? "pill-applied"
+      : state.status === "interviewing" ? "pill-interviewing"
       : state.status === "closed" ? "pill-closed" : "";
 
     // Live Summer 2027 postings from the daily scan. Each title links straight
