@@ -1674,19 +1674,29 @@
   .posting-where{ color:var(--ink-faint); }
   .posting-where.is-nyc{ color:var(--yellow); }
   .postings-hidden{ color:var(--ink-faint); }
-  /* Roles Ima has applied to or started: a plain list, status on each role. */
-  .roles-mine{ margin:12px 0 6px; padding:10px 14px 4px; background:#5B92C40F; border-radius:4px; }
-  .roles-mine-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:4px; }
+  /* Role lists. Every role on a card uses the same row; the tag colour says
+     where it stands: green open, blue applied, mauve interviewing, yellow draft. */
+  .roles-box{ margin:12px 0 6px; padding:10px 14px 4px; border-radius:4px; }
+  .roles-box.is-mine{ background:#5B92C40F; }
+  .roles-box.is-open{ background:#5FA9780D; }
+  .roles-box.is-empty{ background:transparent; border:1px dashed #ffffff1f; padding-bottom:10px; }
+  .roles-box-label{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:4px; }
+  .roles-box.is-mine .roles-box-label{ color:var(--blue); }
+  .roles-box.is-open .roles-box-label{ color:var(--green); }
+  .roles-box.is-empty .roles-box-label{ color:var(--ink-faint); margin:0; }
+  .roles-box .posting-more{ margin:4px 0 8px; }
   .role-row{ padding:9px 0; border-top:1px solid #ffffff12; }
-  .role-row:first-of-type{ border-top:none; }
-  .roles-mine-label + .role-row{ border-top:none; }
+  .roles-box-label + .role-row{ border-top:none; }
   .role-title{ display:block; font-size:13px; font-weight:600; line-height:1.35; color:var(--ink) !important; text-decoration:none; }
-  .role-title:hover{ color:var(--blue) !important; }
+  .role-title:hover{ text-decoration:underline; }
   .role-sub{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:5px; }
   .role-loc{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-dim); }
   .role-status{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:600; letter-spacing:0.03em; white-space:nowrap; padding:2px 7px; border-radius:3px; }
+  .role-status.is-open{ color:#93CFA5; background:#5FA9782B; }
   .role-status.is-applied{ color:#9CC3E6; background:#5B92C42E; }
+  .role-status.is-interviewing{ color:#E8A6C8; background:#B85C8A38; }
   .role-status.is-draft{ color:var(--yellow); background:#F2B1341F; }
+  .status-pill.pill-interviewing{ background:var(--mauve); color:#FBEFF5; }
   .status-pill.pill-draft{ background:transparent; color:var(--yellow); border:1px solid var(--yellow); }
   .postings.postings-empty{ background:transparent; border-style:dashed; }
 
@@ -15267,26 +15277,34 @@ async function render(){
     // applied to (applied:true) or started (draft:true) gets its own badge.
     // These rows are never hidden by the NYC filter and never count as open.
     const cleanTitle = t => (t || "").replace(/\s*\((?:applied|started)[^)]*\)\s*$/i, "");
-    const appliedPs = postings.filter(p => p.applied);
-    const draftPs = postings.filter(p => p.draft && !p.applied);
-    const openPs = postings.filter(p => !p.applied && !p.draft);
+    const interviewPs = postings.filter(p => p.interviewing);
+    const appliedPs = postings.filter(p => p.applied && !p.interviewing);
+    const draftPs = postings.filter(p => p.draft && !p.applied && !p.interviewing);
+    const openPs = postings.filter(p => !p.applied && !p.draft && !p.interviewing);
     const shortDate = iso => { const d = parseLocalDate(iso); return d ? d.toLocaleDateString("en-US", {month:"short", day:"numeric"}) : ""; };
-    const mineRow = (p, kind) => {
-      const where = p.loc ? (p.loc.remote ? "Remote" : (p.loc.label || "")) : "";
-      const when = kind === "applied" ? (p.appliedDate || c.appliedDate) : "";
-      const status = kind === "applied"
-        ? `<span class="role-status is-applied">\u2713 Applied${when ? " " + shortDate(when) : ""}</span>`
-        : `<span class="role-status is-draft">Draft${p.draftNote ? " \u00b7 " + escHtml(p.draftNote) : ""}</span>`;
-      return `
+    // One row format for every role; only the tag colour and wording change.
+    const roleRow = (title, url, where, tagClass, tagText, extra) => `
           <div class="role-row">
-            <a href="${p.url}" target="_blank" rel="noopener" class="role-title">${escHtml(cleanTitle(p.title))}</a>
-            <div class="role-sub"><span class="role-loc">${escHtml(where)}</span>${status}</div>
+            <a href="${url}" target="_blank" rel="noopener" class="role-title">${escHtml(title)}</a>
+            <div class="role-sub"><span class="role-loc">${escHtml(where || "")}</span><span class="role-status ${tagClass}">${tagText}</span></div>${extra || ""}
           </div>`;
+    const locOf = p => p.loc ? (p.loc.remote ? "Remote" : (p.loc.label || "")) : "";
+    const mineRow = (p, kind) => {
+      if(kind === "interviewing"){
+        const d = p.interviewDate;
+        return roleRow(cleanTitle(p.title), p.url, locOf(p), "is-interviewing", `Interviewing${d ? " " + shortDate(d) : ""}`);
+      }
+      if(kind === "applied"){
+        const d = p.appliedDate || c.appliedDate;
+        return roleRow(cleanTitle(p.title), p.url, locOf(p), "is-applied", `\u2713 Applied${d ? " " + shortDate(d) : ""}`);
+      }
+      return roleRow(cleanTitle(p.title), p.url, locOf(p), "is-draft", `Draft${p.draftNote ? " \u00b7 " + escHtml(p.draftNote) : ""}`);
     };
-    const mineCount = appliedPs.length + draftPs.length;
+    const mineCount = interviewPs.length + appliedPs.length + draftPs.length;
     const appliedHtml = !mineCount ? `` : `
-      <div class="roles-mine">
-        <div class="roles-mine-label">Your applications</div>
+      <div class="roles-box is-mine">
+        <div class="roles-box-label">Your applications</div>
+        ${interviewPs.map(p => mineRow(p, "interviewing")).join("")}
         ${appliedPs.map(p => mineRow(p, "applied")).join("")}
         ${draftPs.map(p => mineRow(p, "draft")).join("")}
       </div>`;
@@ -15300,17 +15318,15 @@ async function render(){
     const locNote = hiddenByLocation > 0
       ? ` · <span class="postings-hidden">${hiddenByLocation} elsewhere</span>` : ``;
     const postingsHtml = !openPs.length ? `` : !grouped.length ? `
-      <div class="postings postings-empty">
-        <div class="postings-label">No New York roles open · ${openPs.length} listed elsewhere</div>
+      <div class="roles-box is-empty">
+        <div class="roles-box-label">No New York roles open \u00b7 ${openPs.length} listed elsewhere</div>
       </div>` : `
-      <div class="postings">
-        <div class="postings-label">${grouped.length} role${grouped.length===1?"":"s"} open${visible.length !== grouped.length ? ` · ${visible.length} listings` : ``}${locNote}</div>
-        ${shown.map(g => `
-          <div class="posting-item">
-            <a href="${g.urls[0]}" target="_blank" rel="noopener" class="posting-link">${g.title} →</a>
-            ${g.urls.length > 1 ? `<div class="posting-alts">${g.urls.map((u,i) => `<a href="${u}" target="_blank" rel="noopener">#${i+1}</a>`).join("")}<span class="posting-alts-note">${g.urls.length} locations</span></div>` : ``}
-            <div class="posting-meta">${g.where ? `<span class="posting-where${g.anyNyc?" is-nyc":""}">${g.where}</span>` : ``}${g.found ? `${g.where?" · ":""}found ${fmtDate(g.found)}` : ``}</div>
-          </div>`).join("")}
+      <div class="roles-box is-open">
+        <div class="roles-box-label">Open roles \u00b7 ${grouped.length}${locNote}</div>
+        ${shown.map(g => roleRow(g.title, g.urls[0],
+            g.where || "",
+            "is-open", `Open${g.found ? " \u00b7 found " + shortDate(g.found) : ""}`,
+            g.urls.length > 1 ? `<div class="posting-alts">${g.urls.map((u,i) => `<a href="${u}" target="_blank" rel="noopener">#${i+1}</a>`).join("")}<span class="posting-alts-note">${g.urls.length} locations</span></div>` : ``)).join("")}
         ${hidden > 0 ? `<button type="button" class="posting-more" data-company="${c.id}">Show ${hidden} more role${hidden===1?"":"s"}</button>` : ``}
         ${expanded && grouped.length > CAP ? `<button type="button" class="posting-more" data-company="${c.id}">Show fewer</button>` : ``}
       </div>`;
@@ -15322,8 +15338,8 @@ async function render(){
       </div>
       <div class="card-position">${c.position}</div>
       <div class="card-row" style="margin-bottom:8px;">
-        ${(appliedPs.length || draftPs.length) && state.status !== "interviewing" && state.status !== "closed"
-          ? `${appliedPs.length ? `<span class="status-pill pill-applied">${appliedPs.length} applied</span>` : ``}${draftPs.length ? ` <span class="status-pill pill-draft">${draftPs.length} draft${draftPs.length===1?"":"s"}</span>` : ``}${visible.length ? ` <span class="status-pill pill-open">${groupPostings(visible).length} open</span>` : ``}`
+        ${(interviewPs.length || appliedPs.length || draftPs.length) && state.status !== "closed"
+          ? `${interviewPs.length ? `<span class="status-pill pill-interviewing">${interviewPs.length} interviewing</span> ` : ``}${appliedPs.length ? `<span class="status-pill pill-applied">${appliedPs.length} applied</span>` : ``}${draftPs.length ? ` <span class="status-pill pill-draft">${draftPs.length} draft${draftPs.length===1?"":"s"}</span>` : ``}${visible.length ? ` <span class="status-pill pill-open">${groupPostings(visible).length} open</span>` : ``}`
           : `<span class="status-pill ${pillClass}">${statusPillLabel(state.status)}</span>`}
       </div>
       ${appliedHtml}
