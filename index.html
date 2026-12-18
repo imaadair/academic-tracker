@@ -17272,6 +17272,9 @@ function renderTodayPanel(){
     roles += groupPostings(visiblePostings((c.postings || []).filter(p => !p.applied))).length;
   });
 
+  // Once a term's last exam day has passed, the exam column looks ahead to
+  // the next term instead of repeating finals that are already over.
+  const XT = (today > TERM.semesterEnd && TERM.nextLabel && TERMS_BY_LABEL[TERM.nextLabel]) || TERM;
   const classDaysLeft = remainingClassDays(today);
   const termLine = today > TERM.semesterEnd
     ? TERM.label + " is over" + (TERM.nextTermFirstDay ? " \u2014 " + TERM.nextLabel + " begins " + fmtDate(TERM.nextTermFirstDay) : "")
@@ -17324,7 +17327,7 @@ function renderTodayPanel(){
       <div class="today-col">
         <h4>Exam period</h4>
         ${finalsAhead.length ? row(finalsAhead, "") : '<div class="today-empty">No seated finals scheduled.</div>'}
-        <div class="today-note">${TERM.finalsDays.length ? `Finals run ${fmtDate(TERM.finalsDays[0])}\u2013${fmtDate(TERM.finalsDays[TERM.finalsDays.length-1])}. Reading days: ${TERM.readingDays.map(fmtDate).join(", ")}.` : (TERM.examNote || "")}</div>
+        <div class="today-note">${XT.finalsDays.length ? `Finals run ${fmtDate(XT.finalsDays[0])}\u2013${fmtDate(XT.finalsDays[XT.finalsDays.length-1])}. Reading days: ${XT.readingDays.map(fmtDate).join(", ")}.` : (XT.examNote ? (XT === TERM ? "" : XT.label + ": ") + XT.examNote : "")}</div>
       </div>
       <div class="today-col">
         <h4>Pipeline</h4>
