@@ -2023,6 +2023,91 @@
     html.festive .festive-lights i, html.festive .slate-title::after{ animation:none; }
   }
   @media print{ .festive-snow, .festive-banner, .festive-lights{ display:none !important; } }
+
+  /* ---- Thesis tab (redesigned 2026-12-18) ---- */
+  .th-wrap{ max-width:var(--maxw); margin:22px auto 0; padding:0 var(--gutter); display:flex; flex-direction:column; gap:18px; }
+  .th-card{ background:var(--slate-card); border:1px solid var(--hairline); border-radius:var(--radius); padding:18px 20px; }
+  .th-h{ font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+  .th-h-count{ font-family:'IBM Plex Mono',monospace; letter-spacing:.02em; text-transform:none; color:var(--ink-faint); font-size:12px; }
+  .th-empty{ color:var(--ink-faint); font-size:13px; padding:6px 0; }
+
+  .th-hero{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:22px; background:linear-gradient(120deg,#1A2421 0%,var(--slate-card) 60%); border:1px solid var(--hairline); border-left:4px solid var(--green); border-radius:var(--radius); padding:22px 24px; }
+  .th-kicker{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+  .th-hero-title{ font-family:'Oswald',sans-serif; font-weight:600; font-size:clamp(22px,2.4vw,30px); letter-spacing:.01em; margin:6px 0 8px; }
+  .th-hero-text p{ margin:0 0 14px; color:var(--ink-dim); font-size:14px; line-height:1.55; max-width:60ch; }
+  .th-team{ display:flex; flex-wrap:wrap; gap:8px; }
+  .th-chip{ font-size:12px; padding:5px 10px; border-radius:999px; border:1px solid var(--hairline); color:var(--ink-dim); background:#0D0E1066; }
+  .th-chip.is-set{ border-color:#2F5A40; color:#BFE3CB; }
+  .th-chip.is-open{ border-color:var(--yellow-dim); color:var(--yellow); }
+  .th-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
+  .th-stat{ background:#0D0E1080; border:1px solid var(--hairline-soft); border-radius:var(--radius); padding:12px 14px; display:flex; flex-direction:column; gap:3px; }
+  .th-stat-k{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .th-stat b{ font-family:'Oswald',sans-serif; font-weight:600; font-size:17px; letter-spacing:.01em; }
+  .th-stat-s{ font-size:12px; color:var(--ink-dim); }
+
+  .th-next{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .th-next-item{ border:1px solid var(--hairline); border-top:3px solid var(--blue); border-radius:var(--radius); padding:12px 14px; background:#0D0E1055; }
+  .th-next-item.is-deadline{ border-top-color:var(--red-bright); }
+  .th-next-days{ font-family:'Oswald',sans-serif; font-size:13px; color:var(--ink-dim); letter-spacing:.04em; text-transform:uppercase; }
+  .th-next-days b{ font-size:26px; color:var(--ink); margin-right:3px; }
+  .th-next-title{ font-weight:600; font-size:14px; margin:4px 0; line-height:1.35; }
+  .th-next-date{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-faint); }
+  .th-next-item.is-deadline .th-next-date{ color:var(--red-bright); }
+
+  .th-timeline{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .th-phase{ min-width:0; }
+  .th-phase-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; padding-bottom:8px; margin-bottom:6px; border-bottom:2px solid var(--hairline); }
+  .th-phase-name{ font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; letter-spacing:.03em; }
+  .th-phase-sub{ font-size:12px; color:var(--ink-faint); }
+  .th-phase-done{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--green); }
+
+  .th-row{ display:grid; grid-template-columns:12px minmax(0,1fr); grid-template-areas:"dot main" ". ctrl" ". notes"; column-gap:10px; padding:10px 4px; border-bottom:1px solid var(--hairline-soft); }
+  .th-row:last-child{ border-bottom:none; }
+  .th-dot{ grid-area:dot; width:10px; height:10px; border-radius:50%; margin-top:4px; border:2px solid var(--gray); }
+  .th-row.is-inprogress .th-dot{ border-color:var(--yellow); background:var(--yellow); }
+  .th-row.is-submitted .th-dot{ border-color:var(--blue); background:var(--blue); }
+  .th-row.is-done .th-dot{ border-color:var(--green); background:var(--green); }
+  .th-main{ grid-area:main; min-width:0; }
+  .th-title{ font-size:13.5px; font-weight:600; line-height:1.35; }
+  .th-row.is-done .th-title{ color:var(--ink-dim); text-decoration:line-through; text-decoration-color:var(--ink-faint); }
+  .th-meta{ display:flex; gap:8px; align-items:center; margin-top:3px; }
+  .th-date{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-faint); }
+  .th-date.is-deadline{ color:var(--red-bright); }
+  .th-when{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); }
+  .th-when.is-soon{ color:var(--yellow); }
+  .th-when.is-overdue{ color:var(--red-bright); }
+  .th-status, .th-notes-btn{ grid-area:ctrl; }
+  .th-row > .th-status{ justify-self:start; margin-top:7px; font-size:11.5px; padding:3px 6px; background:transparent; color:var(--ink-dim); border:1px solid var(--hairline); border-radius:var(--radius); font-family:'IBM Plex Mono',monospace; }
+  .th-row > .th-notes-btn{ justify-self:start; margin:7px 0 0 118px; font-size:11.5px; background:none; border:none; color:var(--yellow); cursor:pointer; padding:3px 0; font-family:'IBM Plex Mono',monospace; }
+  .th-notes{ grid-area:notes; margin-top:8px; }
+  .th-notes textarea{ width:100%; min-height:70px; background:#0D0E10; color:var(--ink); border:1px solid var(--hairline); border-radius:var(--radius); padding:8px; font:13px/1.5 'Inter',sans-serif; resize:vertical; }
+
+  .th-done{ margin-top:14px; border-top:1px dashed var(--hairline); padding-top:10px; }
+  .th-done > summary{ cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--green); list-style:none; }
+  .th-done > summary::-webkit-details-marker{ display:none; }
+  .th-done[open] > summary{ margin-bottom:6px; }
+
+  .th-progress{ height:6px; background:var(--hairline-soft); border-radius:999px; overflow:hidden; margin-bottom:16px; }
+  .th-progress span{ display:block; height:100%; background:var(--green); }
+  .th-req-group + .th-req-group{ margin-top:16px; }
+  .th-req-title{ font-size:12px; color:var(--ink-faint); margin-bottom:8px; }
+  .th-req-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
+  .th-req{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--hairline-soft); border-radius:var(--radius); cursor:pointer; background:#0D0E1040; }
+  .th-req input{ margin-top:2px; accent-color:var(--green); }
+  .th-req b{ display:block; font-size:13px; font-weight:600; }
+  .th-req small{ display:block; font-size:12px; color:var(--ink-dim); margin-top:2px; line-height:1.4; }
+  .th-req.is-done{ border-color:#2F5A40; }
+  .th-req.is-done b{ color:var(--ink-dim); }
+  .th-foot{ margin-top:12px; font-size:12px; color:var(--ink-faint); }
+  .th-ref-card .thesis-ref{ margin:0; border-left:none; border-right:none; }
+
+  @media (max-width: 1100px){
+    .th-timeline{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .th-hero{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 680px){
+    .th-timeline, .th-next, .th-stats{ grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -2189,12 +2274,14 @@
 <div class="section-divider" id="thesis">
   <div class="scene-tag">Scene 6</div>
   <h2>Honors Thesis</h2>
-  <div class="section-sub">Honors Thesis + Newhouse Capstone master plan — one documentary satisfying both offices. Dr. Murphy confirmed as second reader; Newhouse thesis director still open (critical path).</div>
+  <div class="section-sub">St. Lucia documentary · one film for both the Crown Honors thesis and the TRF capstone</div>
 </div>
-<div class="grid" id="thesisGrid"></div>
-<div class="docs-panel" id="thesisStrategy"></div>
-<div class="docs-panel" id="thesisRequirements"></div>
-<div id="thesisReference"></div>
+<div class="th-wrap">
+  <div id="thesisStrategy"></div>
+  <div id="thesisGrid"></div>
+  <div id="thesisRequirements"></div>
+  <div class="th-card th-ref-card"><div class="th-h">Reference</div><div id="thesisReference"></div></div>
+</div>
 
 </section>
 <div class="footer-note">
@@ -2503,43 +2590,42 @@ const CAREER_TASKS_SEED = [
    already typed into those cards survive.
    ====================================================================== */
 const HONORS_THESIS = [
-  // ---- Fall 2026: critical path is finding the Newhouse director ----
-  {id:"advisor", title:"Recruit Newhouse faculty thesis director / capstone advisor", date:"2026-10-15", kind:"target", status:"notstarted", note:"TOP OPEN TASK / critical path. Must be Newhouse faculty since this doubles as the department capstone. Look for someone who has advised documentary or archival/historical media work. Leads: ask Dr. Murphy who at Newhouse does archival-adjacent work; check advisors on the SURFACE capstone archive; ask the undergrad coordinator who advises nonfiction capstones; whoever teaches TRF 462 Documentary."},
-  {id:"reader", title:"Second reader confirmed — Dr. Murphy", date:null, kind:"done", status:"done", note:"Confirmed. Brings the historical/archival rigor and keeps the project honest to the source material. Newhouse x History pairing is what satisfies Crown's interdisciplinarity requirement — lean into it in the proposal."},
-  {id:"outline", title:"Full project outline and St. Lucia fieldwork plan finished with Dr. Murphy", date:"2026-12-08", kind:"done", status:"done", note:"St. Lucia Thesis Fieldwork Plan (August 2027), dated Dec 8, 2026: dates, budget, driver, day-by-day shoot schedule, research sites, contacts and risks."},
-  {id:"alexandra-zoom", title:"Zoom with Alexandra Siambekos (SU alum who filmed her Honors short abroad)", date:"2027-01-04", kind:"target", status:"notstarted", note:"Introduced by Prof. Goenka and Prof. Leahy. She filmed in Greece in Summer 2022 and finished in TRF 464 in Spring 2023. She agreed to meet in the new year and asked for availability; aim for Jan 4 to 11. Bring the fieldwork plan. Ask: camera rental abroad through Newhouse, filming permissions at archives and estates, crew vs solo, how she structured editing across the advisor semester and TRF 464, what she would do differently."},
-  {id:"capstone-consent", title:"Written consent to use capstone as the thesis (Capstone Plus)", date:"2026-11-13", kind:"target", status:"notstarted", note:"Crown requires the Newhouse advisor to explicitly consent to the capstone doubling as the Honors thesis. An email is fine. Also: the thesis cannot be a 1:1 copy of the capstone — name your specific individual contribution in the proposal (e.g. director + sole author of the written thesis)."},
-  {id:"capstone-course", title:"Capstone course settled: TRF 464 Production Capstone, Fall 2027 (edit the film after filming)", date:"2026-12-16", kind:"done", status:"done", note:"Prof. Leahy (Dec 16) thinks Production Capstone is a great fit; Prof. Goenka confirmed TRF 464 runs both semesters. Model: Alexandra Siambekos filmed her Honors short in Greece in Summer 2022, edited with Goenka as advisor in Fall 2022, then finished editing, sound design and color in TRF 464 in Spring 2023. Still confirm with the coordinator whether TRF 499 Honors credit is needed on top."},
-  {id:"la-confirm", title:"Get Newhouse LA + dept. sign-off in writing (do now)", date:"2026-10-02", kind:"target", status:"notstarted", note:"Email newhousela@syr.edu and the department coordinator: (a) can capstone requirements finish before departure, (b) will Crown allow remote submission if anything slips into spring 2028. Plan says get this in writing early — do not assume."},
-  {id:"honors-audit", title:"Pull personal Honors requirements audit", date:"2026-10-09", kind:"target", status:"notstarted", note:"From the Honors advisor. Establishes what is actually done vs outstanding for breadth credits, civic engagement hours, and collaborative capacity."},
-  {id:"story-shortlist", title:"Narrow archive to 3-5 candidate stories + story bible", date:"2026-12-08", kind:"target", status:"notstarted", note:"Target Oct-Dec 2026. Filters from the plan: traceability of one named person across multiple entries; a present-day filmable anchor in St. Lucia; honesty about what the record can verify vs only suggest; ethical weight — centre agency and specificity, not only suffering."},
-  {id:"historiography", title:"Read 2-3 secondary sources on Protector of Slaves / Caribbean slavery archives", date:"2026-11-20", kind:"target", status:"notstarted", note:"So the proposal shows command of the historiography, not just awareness that an archive exists. Murphy can point to the key scholarship."},
+  // phase drives the timeline grouping on the Thesis tab. Ids are reused from
+  // the earlier list wherever the meaning matches, so saved status and notes
+  // carry over. Reworked 2026-12-18 around the St. Lucia fieldwork plan.
 
-  // ---- Spring 2027: the two proposals ----
-  {id:"funding", title:"Crown Thesis Funding application (up to $7,500)", date:"2027-03-01", kind:"deadline", status:"notstarted", note:"Hard Crown deadline March 1. Important: the funding application can ALSO serve as the Junior Thesis Proposal — tell Honors you want it to count as both, and you avoid writing two documents. Also ask about the Academic Enhancement Award (up to $2,000) for summer travel."},
-  {id:"proposal", title:"Junior Thesis Proposal due to Crown", date:"2027-04-15", kind:"deadline", status:"notstarted", note:"Five sections: I Working title; II Introduction (name both fields — documentary production and Caribbean/Atlantic history — plus existing scholarship and the gap a documentary fills); III Study design (archival method + documentary method side by side; IRB question settled BEFORE submitting, not after); IV References (CO 258, secondary scholarship, St. Lucian archival bodies, people); V Timeline that explicitly accounts for the Newhouse LA semester."},
-  {id:"dept-proposal", title:"Department capstone proposal", date:"2027-04-01", kind:"target", status:"notstarted", note:"Separate from Crown's. Confirm the internal deadline — plan around whichever is earlier. TRF's tends to land in spring of junior year."},
-  {id:"capstone-credit", title:"Register for TRF 464 Production Capstone (Fall 2027)", date:"2027-04-15", kind:"target", status:"notstarted", note:"Register during Fall 2027 registration this spring (check the registration date). TRF 464 is where the St. Lucia footage gets edited, sound designed and color corrected after the summer shoot."},
-  {id:"irb", title:"IRB / human-subjects approval", date:"2027-03-01", kind:"target", status:"notstarted", note:"Start spring 2027, NOT summer — it takes weeks. Required if interviewing living people, including descendants, historians, or St. Lucian community members. Settle the IRB question with the director before submitting the Crown proposal."},
-  {id:"story-lock", title:"Lock ONE story + shooting outline; line up crew", date:"2027-04-15", kind:"target", status:"notstarted", note:"Keep 2 backup story candidates through spring 2027 in case the chosen one proves undocumentable beyond a thin record. If using a crew (cinematographer/sound/editor), get it pre-approved by Honors as the collaborative-capacity project BEFORE starting."},
-  {id:"travel-logistics", title:"Book St. Lucia flights and lodging (at least 90 days out)", date:"2027-05-01", kind:"target", status:"notstarted", note:"Fieldwork plan: book SYR to UVF by about May 1, 2027; set fare alerts now. Driver instead of a rental car (ask Dr. Murphy for a recommendation). Trip-interruption insurance that covers named storms. Confirm archive access and filming permissions before booking."},
+  // ---- Done ----
+  {id:"reader", phase:"done", title:"Dr. Murphy confirmed as second reader", date:null, kind:"done", status:"done", note:"Brings the historical and archival rigor. Newhouse x History is what satisfies Crown's interdisciplinarity requirement."},
+  {id:"outline", phase:"done", title:"Full outline and St. Lucia fieldwork plan", date:"2026-12-08", kind:"done", status:"done", note:"St. Lucia Thesis Fieldwork Plan (August 2027), dated Dec 8, 2026."},
+  {id:"capstone-course", phase:"done", title:"Capstone course settled: TRF 464 Production Capstone, Fall 2027", date:"2026-12-16", kind:"done", status:"done", note:"Prof. Leahy recommended it; Prof. Goenka confirmed it runs both semesters."},
 
-  // ---- Summer 2027: production ----
-  {id:"production", title:"Field production in St. Lucia, Jul 30 to Aug 13, 2027", date:"2027-07-30", kind:"target", status:"notstarted", note:"Per the St. Lucia Thesis Fieldwork Plan (Dec 8, 2026): 14 nights based in Castries/Vigie; Emancipation Day Aug 1; six archive and interview weekdays; south coast estates Aug 7 to 8; Pigeon Island Aug 11; buffer day Aug 12. Budget $5,000 core, $6,927 stretch if the Honors stipend comes through. Back up footage to two drives every night."},
+  // ---- Spring 2027 ----
+  {id:"alexandra-zoom", phase:"spring27", title:"Zoom with Alexandra Siambekos", date:"2027-01-04", kind:"target", status:"notstarted", note:"Alum who filmed her Honors short in Greece and finished it in TRF 464. Aim for Jan 4 to 11. Ask: camera rental abroad, filming permissions, solo vs crew, how she split editing between the advisor semester and TRF 464, what she'd do differently."},
+  {id:"camera-rental", phase:"spring27", title:"Ask Newhouse about renting a camera for filming abroad", date:"2027-01-29", kind:"target", status:"notstarted", note:"From the fieldwork plan's to-do list. Ask Alexandra how she handled it first."},
+  {id:"advisor", phase:"spring27", title:"Confirm a Newhouse thesis director", date:"2027-02-01", kind:"target", status:"notstarted", note:"Must be Newhouse faculty since the film doubles as the capstone. Get their written OK for the capstone to count as the Honors thesis. Leads: Prof. Goenka (advised Alexandra's abroad short), Prof. Leahy, whoever teaches TRF 462 Documentary."},
+  {id:"archives-letter", phase:"spring27", title:"Write to the St. Lucia National Archives", date:"2027-02-01", kind:"target", status:"notstarted", note:"Reading room access, hours, and whether you can photograph or film documents. Ask Dr. Murphy for an introduction and a letter confirming your role on the 1815 register project first."},
+  {id:"folk-trust", phase:"spring27", title:"Email the Folk Research Centre and the National Trust", date:"2027-02-15", kind:"target", status:"notstarted", note:"Interviews and filming access at heritage sites."},
+  {id:"irb", phase:"spring27", title:"IRB / human-subjects approval", date:"2027-03-01", kind:"target", status:"notstarted", note:"Needed for on-camera interviews. Start early; it takes weeks."},
+  {id:"funding", phase:"spring27", title:"Crown Thesis Funding application", date:"2027-03-01", kind:"deadline", status:"notstarted", note:"Up to $7,500. Can double as the Junior Thesis Proposal if Honors agrees. Also find out when the stipend decision comes, since it decides the $5,000 vs $6,927 budget."},
+  {id:"dept-proposal", phase:"spring27", title:"Department capstone proposal", date:"2027-04-01", kind:"target", status:"notstarted", note:"Confirm TRF's internal deadline."},
+  {id:"proposal", phase:"spring27", title:"Junior Thesis Proposal due to Crown", date:"2027-04-15", kind:"deadline", status:"notstarted", note:"See 'What the proposal must contain' below."},
+  {id:"capstone-credit", phase:"spring27", title:"Register for TRF 464 (Fall 2027)", date:"2027-04-15", kind:"target", status:"notstarted", note:"During Fall 2027 registration. Check whether TRF 499 Honors credit is also needed."},
+  {id:"travel-logistics", phase:"spring27", title:"Book flights and lodging", date:"2027-05-01", kind:"target", status:"notstarted", note:"At least 90 days out. Set SYR to UVF fare alerts now. Trip-interruption insurance that covers named storms."},
 
-  // ---- Fall 2027: senior fall, front-load everything ----
-  {id:"la-app", title:"Newhouse LA application for spring 2028", date:"2027-09-15", kind:"deadline", status:"notstarted", note:"Hard deadline Sept 15, 2027."},
-  {id:"enroll-senior", title:"Start TRF 464 Production Capstone: edit the St. Lucia film", date:"2027-08-30", kind:"target", status:"notstarted", note:"Fall 2027. Log footage during the shoot so editing can start on day one of the semester."},
-  {id:"rough-cut", title:"Rough assembly cut + advisor feedback", date:"2027-10-29", kind:"target", status:"notstarted", note:"Target ~October 2027. Write the historical-context and methodology chapters in parallel with editing rather than after."},
-  {id:"draft", title:"Written thesis draft complete", date:"2027-12-15", kind:"target", status:"notstarted", note:"Plan's own target: complete before winter break senior year. Roughly 25-45 pages is typical for a production-based Newhouse/Crown thesis. Structure: abstract; intro; historical context/lit review (8-12pp, where Murphy matters most); methodology; the filmmaking process (6-10pp); reflection; conclusion; bibliography + appendices."},
-  {id:"lock-picture", title:"Lock picture (final cut)", date:"2027-12-15", kind:"target", status:"notstarted", note:"Plan's own target: before winter break. Film is typically 10-20 min for a Newhouse capstone documentary. Then sound/colour pass."},
-  {id:"presentation", title:"Thesis defense / department capstone review", date:"2027-12-15", kind:"target", status:"notstarted", note:"Hold this in Dec 2027 or the first week of Jan 2028 — BEFORE leaving for LA. Crown runs a Thesis Presentation Day each semester; confirm the exact date with Honors. This is the single biggest scheduling risk in the plan: spring 2028 is your thesis-due semester AND you will be 2,500 miles from campus, advisors and edit bays."},
+  // ---- Summer 2027 ----
+  {id:"emancipation-program", phase:"summer27", title:"Get the 2027 Emancipation Day program", date:"2027-06-01", kind:"target", status:"notstarted", note:"Ask the Folk Research Centre and the Cultural Development Foundation in May."},
+  {id:"driver", phase:"summer27", title:"Get driver quotes and book", date:"2027-06-15", kind:"target", status:"notstarted", note:"Ask Dr. Murphy who her team used first. Confirm currency, licensing, gear safety and cancellation policy."},
+  {id:"production", phase:"summer27", title:"Film in St. Lucia", date:"2027-07-30", kind:"target", status:"notstarted", note:"Jul 30 to Aug 13. Emancipation Day Aug 1, archive days, south coast estates Aug 7 to 8, Pigeon Island Aug 11. Back up to two drives every night and log footage as you go."},
 
-  // ---- Spring 2028: wrap-up only, from Newhouse LA ----
-  {id:"crown-submit", title:"Final formatting, signatures, official Crown submission", date:"2028-04-14", kind:"target", status:"notstarted", note:"Spring 2028, from LA. Treat this semester as polish and paperwork only — not production."},
-  {id:"surface", title:"Deliver final files to department / SURFACE archive", date:"2028-04-28", kind:"target", status:"notstarted", note:"Spring 2028."},
-  {id:"clearance", title:"Confirm graduation clearance with Honors + Newhouse", date:"2028-05-05", kind:"target", status:"notstarted", note:"Spring 2028."},
+  // ---- Fall 2027 ----
+  {id:"enroll-senior", phase:"fall27", title:"Start editing in TRF 464", date:"2027-08-30", kind:"target", status:"notstarted", note:""},
+  {id:"la-app", phase:"fall27", title:"Newhouse LA application (Spring 2028)", date:"2027-09-15", kind:"deadline", status:"notstarted", note:"Only if you're doing LA. If so, finish picture and the written draft by December so spring is paperwork only."},
+  {id:"rough-cut", phase:"fall27", title:"Rough cut and advisor feedback", date:"2027-10-29", kind:"target", status:"notstarted", note:"Write the historical context and methodology chapters alongside editing."},
+  {id:"draft", phase:"fall27", title:"Lock picture and finish the written thesis draft", date:"2027-12-15", kind:"target", status:"notstarted", note:"Film typically 10 to 20 minutes; written thesis 25 to 45 pages."},
+  {id:"presentation", phase:"fall27", title:"Thesis defense / capstone review", date:"2027-12-15", kind:"target", status:"notstarted", note:"December 2027 or the first week of January."},
 
+  // ---- Spring 2028 ----
+  {id:"crown-submit", phase:"spring28", title:"Final Crown submission", date:"2028-04-14", kind:"target", status:"notstarted", note:"Formatting, signatures, files to the department and SURFACE, graduation clearance with Honors and Newhouse."},
 ];
 
 /* ======================================================================
@@ -2641,20 +2727,20 @@ const COURSE_LAST_MEETING = {
    Tick state persists per item under "thesisreq-<id>" and syncs.
    ====================================================================== */
 const THESIS_REQUIREMENTS = [
-  {group:"Renée Crown University Honors Program — all required by graduation", items:[
-    {id:"breadth", label:"Breadth: 12 Honors credits", note:"2 HNR-prefix courses (6 cr.) + 2 more Honors courses/sections (6 cr.). HNR 350 this term counts — verify against your audit."},
-    {id:"interdisc", label:"Interdisciplinarity", note:"The thesis itself must be clearly interdisciplinary, and this is GRADED. Newhouse (production) × History (archival research) satisfies it well — argue it explicitly in the proposal rather than leaving it implied."},
-    {id:"civic", label:"Civic engagement: 50 documented hours", note:"Independent of the thesis. Check current hours on your Honors audit."},
-    {id:"collab", label:"Collaborative capacity", note:"A substantial team project. A documentary crew (cinematographer, sound, editor) can satisfy this — but only if pre-approved by Honors BEFORE you start."},
-    {id:"global", label:"Global awareness", note:"International/global-context work. Travel to, or deep engagement with, St. Lucia is a natural fit."},
-    {id:"language", label:"Command of language", note:"Check your individual audit — often already satisfied by existing coursework or placement."},
-    {id:"director-reader", label:"Approved thesis director + second reader", note:"Director must be a full faculty member in your field (Newhouse, since this doubles as the capstone). Second reader: Dr. Murphy, confirmed."},
-    {id:"gpa", label:"GPA at the cum laude threshold", note:"3.4 for Newhouse."},
+  {group:"Crown Honors", items:[
+    {id:"breadth", label:"12 Honors credits", note:"2 HNR courses + 2 more Honors courses or sections."},
+    {id:"interdisc", label:"Interdisciplinary thesis", note:"Graded. Production x archival history covers it; say so in the proposal."},
+    {id:"civic", label:"50 civic engagement hours", note:"Check your Honors audit."},
+    {id:"collab", label:"Collaborative capacity", note:"A crew can count, if Honors approves it before you start."},
+    {id:"global", label:"Global awareness", note:"The St. Lucia project fits."},
+    {id:"language", label:"Command of language", note:"Check your audit."},
+    {id:"director-reader", label:"Director + second reader approved", note:"Dr. Murphy confirmed; director still to confirm."},
+    {id:"gpa", label:"GPA 3.4+ for cum laude", note:"Newhouse threshold."},
   ]},
-  {group:"Newhouse capstone — confirm exact numbers with your undergrad coordinator", items:[
-    {id:"capstone-enroll", label:"Enrolled in the department's capstone course", note:"Plan: TRF 464 Production Capstone in Fall 2027 (recommended by Prof. Leahy and Prof. Goenka). Confirm whether TRF 499 Honors Capstone credit is also needed. TRF 499 is the TRF version. Typically taken across 1–3 semesters (SURFACE describes capstones as often four), faculty-supervised."},
-    {id:"capstone-prop", label:"Capstone proposal submitted to the department", note:"Separate from Crown's proposal. Ask your department when their internal deadline is — TRF's tends to land in spring of junior year."},
-    {id:"capstone-deliver", label:"Final deliverable + any department screening/exhibition", note:"Confirm whether your department requires a public screening."},
+  {group:"TRF capstone", items:[
+    {id:"capstone-enroll", label:"Enrolled in TRF 464", note:"Fall 2027."},
+    {id:"capstone-prop", label:"Capstone proposal submitted", note:"Confirm the internal deadline."},
+    {id:"capstone-deliver", label:"Final film delivered", note:"Ask whether a screening is required."},
   ]},
 ];
 
@@ -2664,16 +2750,6 @@ const THESIS_REQUIREMENTS = [
    Rendered as collapsible panels under the milestone cards.
    ====================================================================== */
 const THESIS_REFERENCE = [
-  {id:"ref-risk", title:"⚠ The one real scheduling risk — read before planning anything else", open:true, html:`
-    <p><span class="thesis-flag">Newhouse LA in spring of senior year means your last semester is also your thesis-due semester</span> — while you are 2,500+ miles from campus, your advisors, your edit bays, and Crown's on-campus thesis events (Crown runs a Thesis Presentation Day each semester).</p>
-    <p>That is not a reason to drop the LA plan. It is a reason to sequence everything so spring 2028 is <b>wrap-up only</b>, not core production:</p>
-    <ul>
-      <li>Lock picture and have a complete written draft <b>before winter break senior year</b> (by December 2027).</li>
-      <li>Hold the defense / department capstone review in <b>December 2027 or the first week of January 2028</b>, before leaving.</li>
-      <li>Treat spring 2028 as final polish, Crown paperwork, and the internship — not "still filming."</li>
-      <li>Email <b>newhousela@syr.edu</b> and your department coordinator <b>now</b> to confirm (a) they will let you finish capstone requirements before departure, and (b) whether Crown allows remote submission if anything slips. Get it in writing — do not assume.</li>
-    </ul>`},
-
   {id:"ref-outline", title:"What the thesis actually looks like — deliverable outline", html:`
     <p>Newhouse/Crown documentary theses are not one fixed format; examples range from a traditional research paper to a short reflective essay accompanying a film. This structure fits an archival-history + produced-documentary pairing. A starting outline, not a locked template — your director and Murphy will have opinions.</p>
     <h4>Part A — The film</h4>
@@ -2690,63 +2766,6 @@ const THESIS_REFERENCE = [
       <li><b>Conclusion</b> (2–3 pp.)</li>
       <li><b>Bibliography + appendices</b> — transcripts, shot list, interview list, archival citations.</li>
     </ol>`},
-
-  {id:"ref-pipeline", title:"Documentary pipeline — development to delivery", html:`
-    <ol>
-      <li><b>Development</b> (fall 2026–spring 2027) — archive research → story selection → treatment/outline → subject and interview list → funding application.</li>
-      <li><b>Pre-production</b> (spring–early summer 2027) — shot list, crew, gear, travel and access logistics, releases and consent forms, IRB if needed.</li>
-      <li><b>Production</b> (summer 2027, possibly a supplemental fall shoot) — principal filming, archival photography/scans, interviews.</li>
-      <li><b>Post-production</b> (fall 2027–winter break) — assembly cut → rough cut → advisor feedback → fine cut → locked picture → sound and colour.</li>
-      <li><b>Written component</b> (parallel to post, fall–winter 2027) — historical context, methodology, the argument for why this story matters, reflection on the process. <i>This is what makes it a thesis and not just a film.</i></li>
-      <li><b>Defense / review</b> (Dec 2027–early Jan 2028) — thesis committee and/or department capstone panel.</li>
-      <li><b>Delivery</b> (spring 2028) — final files, formatted written thesis, submission to Crown and the Newhouse archive.</li>
-    </ol>`},
-
-  {id:"ref-story", title:"Choosing your story from the archive", html:`
-    <p>You will have more possible stories than you can tell. Filters to narrow fast:</p>
-    <ul>
-      <li><b>Traceability</b> — can you follow one named person (or a small connected group) across multiple entries: a complaint, a later record, a manumission, a family connection? A traceable thread beats a single isolated entry.</li>
-      <li><b>Visual / present-day anchor</b> — is there a place in St. Lucia today connected to the record (a plantation site, a parish, a family that may still be there) that gives you something to film in the present, not just archival stills?</li>
-      <li><b>Verify vs. speculate</b> — be honest in the treatment about the limits of the record. Good historical documentary work names its evidentiary gaps rather than papering over them.</li>
-      <li><b>Ethical weight</b> — this is source material about real people who suffered under slavery. Centre their agency and specificity rather than only their suffering. If filming in St. Lucia, plan to consult local historians, archivists, or descendant community members rather than treating the island as backdrop.</li>
-    </ul>`},
-
-  {id:"ref-team", title:"Your team — and how to find the Newhouse advisor", html:`
-    <ul>
-      <li><b>Thesis director / capstone advisor — STILL OPEN, critical path.</b> Must be Newhouse faculty, since this is also the department capstone.</li>
-      <li><b>Second reader — CONFIRMED: Dr. Murphy.</b> Brings historical and archival rigour; keeps the project honest to the source material.</li>
-      <li><b>Department capstone advisor</b> — likely the same person as the thesis director, since it is one project. Confirm with the undergrad coordinator that one faculty member can hold both roles.</li>
-      <li><b>Crew</b> (optional, useful for collaborative capacity) — cinematographer, sound recordist, editor. Pre-approve any team arrangement with Honors before beginning.</li>
-    </ul>
-    <h4>Finding the right person</h4>
-    <p>Look for someone who has advised documentary or archival/historical media projects — you want someone who will not blink at "the primary source is a 200-year-old colonial register."</p>
-    <ul>
-      <li>Ask Dr. Murphy directly; she may already know who at Newhouse does historical/archival-adjacent media work.</li>
-      <li>Check who advised the documentary theses in the models panel below — advisor names appear in the SURFACE archive — then check whether they are still on faculty.</li>
-      <li>Ask your department's undergrad coordinator who typically advises documentary or nonfiction capstones.</li>
-      <li>Whoever teaches <b>TRF 462 Documentary</b> and the post-production/capstone courses is worth approaching first.</li>
-    </ul>`},
-
-  {id:"ref-funding", title:"Funding & logistics to sort out early", html:`
-    <ul>
-      <li><b>Crown Thesis Funding</b> — up to <b>$7,500</b> toward research costs, due <b>March 1</b> of junior year (March 1, 2027). <span class="thesis-flag">A funding application can also serve as your Junior Thesis Proposal</span> — tell Honors you want it to count as both and you avoid writing two documents.</li>
-      <li><b>Academic Enhancement Award</b> — up to <b>$2,000</b>, same office, for study abroad / research / professional development.</li>
-      <li><b>IRB / human subjects approval</b> — required if you interview living people. Start spring 2027, not summer; it can take weeks.</li>
-      <li><b>Archive access</b> — if using UK National Archives material (or copies via Dr. Murphy's project), confirm reproduction and citation permissions early.</li>
-      <li><b>Newhouse LA</b> — application due <b>Sept. 15, 2027</b> for spring 2028. Confirm capstone/thesis completion expectations with the LA program office before committing.</li>
-    </ul>`},
-
-  {id:"ref-risklog", title:"Risk log", html:`
-    <table>
-      <tr><th>Risk</th><th>Mitigation</th></tr>
-      <tr><td>Thesis/capstone work bleeds into spring 2028 while you are in LA</td><td>Front-load: lock picture and finish writing by winter break senior year</td></tr>
-      <tr><td>Newhouse advisor takes time to find and confirm</td><td>Start now — this is the critical path item</td></tr>
-      <tr><td>Travel funding falls through</td><td>Apply to multiple sources early; back-up plan using digitized archive material + remote interviews</td></tr>
-      <tr><td>Chosen story proves undocumentable beyond one thin record</td><td>Narrow to a final story only after a real feasibility pass; keep 2 backup candidates through spring 2027</td></tr>
-      <tr><td>IRB delays the interview timeline</td><td>Start the IRB conversation in spring 2027, well before summer production</td></tr>
-      <tr><td>Newhouse LA courses conflict with capstone enrollment</td><td>Email the department and LA program office this semester, before applying</td></tr>
-    </table>`},
-
   {id:"ref-models", title:"Models to study — real Newhouse/Crown capstones", html:`
     <p>Your project sits closest to Group A and Group C combined: a single traceable historical thread told through documentary craft, with a research-driven framing.</p>
     <h4>Group A — archival/historical research through immersive media (closest to yours)</h4>
@@ -2769,7 +2788,6 @@ const THESIS_REFERENCE = [
       <li><b>"Elsie: A Screenplay"</b> — Eileen Spath (TRF). Included to show how wide "creative capstone" stretches at Newhouse, in case anyone questions the project's scope.</li>
     </ul>
     <p><b>What to do with these:</b> pull the full PDFs for <i>Visualizing 81</i> and <i>The Toll We Let it Take</i> from <a href="https://surface.syr.edu/trf_hcapstone/" target="_blank">SURFACE</a>, skim their written components for structure and tone, and bring both to your first real planning meeting once you have a director. Showing up with "here is the model I am building toward" beats showing up with an idea.</p>`},
-
   {id:"ref-proposal", title:"What the Thesis Proposal must contain (due Apr 15, 2027)", html:`
     <p>Crown's form has five sections. What each means for this project:</p>
     <h4>I. Working title</h4>
@@ -2796,7 +2814,6 @@ const THESIS_REFERENCE = [
       <li>The thesis <b>cannot be a 1:1 copy</b> of the capstone requirement. Since documentary capstones are often team-based, name <b>specifically what part is your individual contribution</b> — e.g. you direct and are sole author of the written thesis; the crew shot X but you edited, structured and wrote the analysis. State it explicitly so it is not questioned later.</li>
       <li>Confirm whether your department's internal capstone-proposal deadline differs from Crown's April 15, and plan around whichever is earlier.</li>
     </ul>`},
-
   {id:"ref-sources", title:"Sources", html:`
     <ul>
       <li><a href="https://honors.syr.edu/advising/curriculum-requirements/" target="_blank">Crown Honors — Curriculum &amp; Requirements</a></li>
@@ -15861,49 +15878,89 @@ document.getElementById("addContactBtn").addEventListener("click", async ()=>{
 /* ---- Honors Thesis ---- */
 async function renderThesis(){
   const wrap = document.getElementById("thesisGrid");
-  wrap.innerHTML = "";
+  const today = todayIso();
+  const states = {};
   for(const m of HONORS_THESIS){
-    const state = await getJSON("thesis-" + m.id, {status:m.status, note:m.note});
-    const statusClassMap = {notstarted:"status-notopen", inprogress:"status-open", submitted:"status-applied", done:"status-applied"};
-
-    const card = document.createElement("div");
-    card.className = "card " + (statusClassMap[state.status] || "status-notopen");
-    card.innerHTML = `
-      <div class="card-top">
-        <h3 class="card-company">${m.title}</h3>
-        ${countdownFor(m.date, "passed")}
-      </div>
-      <div class="card-meta">${m.date
-        ? (m.kind === "deadline"
-             ? '<span style="color:var(--red-bright);font-weight:600;">DEADLINE: ' + fmtDate(m.date) + '</span> — fixed by Crown/Newhouse'
-             : "Target: " + fmtDate(m.date) + " — self-set, movable")
-        : "No date set"}</div>
-      <div class="card-row">
-        <select data-id="${m.id}" class="thesis-status">
-          <option value="notstarted">Not started</option>
-          <option value="inprogress">In progress</option>
-          <option value="submitted">Submitted</option>
-          <option value="done">Done</option>
-        </select>
-      </div>
-      <div class="card-row">
-        <textarea data-id="${m.id}" class="thesis-note" placeholder="Notes">${state.note || ""}</textarea>
-      </div>
-    `;
-    const select = card.querySelector(".thesis-status");
-    select.value = state.status;
-    select.addEventListener("change", async (e)=>{
-      state.status = e.target.value;
-      await setJSON("thesis-" + m.id, state);
-      renderThesis();
-    });
-    const note = card.querySelector(".thesis-note");
-    note.addEventListener("blur", async (e)=>{
-      state.note = e.target.value;
-      await setJSON("thesis-" + m.id, state);
-    });
-    wrap.appendChild(card);
+    states[m.id] = await getJSON("thesis-" + m.id, {status:m.status, note:m.note});
   }
+  const isDone = m => states[m.id].status === "done";
+  const PHASES = [
+    {key:"spring27", label:"Spring 2027", sub:"Line everything up"},
+    {key:"summer27", label:"Summer 2027", sub:"Film in St. Lucia"},
+    {key:"fall27",   label:"Fall 2027",   sub:"Edit in TRF 464"},
+    {key:"spring28", label:"Spring 2028", sub:"Submit"},
+  ];
+  const STATUS_LABEL = {notstarted:"Not started", inprogress:"In progress", submitted:"Submitted", done:"Done"};
+  const shortDate = iso => { const d = parseLocalDate(iso); return d ? d.toLocaleDateString("en-US", {month:"short", day:"numeric", year: iso.slice(0,4) === today.slice(0,4) ? undefined : "numeric"}) : ""; };
+
+  function whenText(m){
+    if(!m.date) return "";
+    const d = daysUntil(m.date);
+    const when = d === null ? "" : d < 0 ? (isDone(m) ? "" : "overdue") : d === 0 ? "today" : d + "d";
+    return `<span class="th-date${m.kind === "deadline" ? " is-deadline" : ""}">${m.kind === "deadline" ? "Deadline · " : ""}${shortDate(m.date)}</span>`
+         + (when ? `<span class="th-when${d !== null && d >= 0 && d <= 14 ? " is-soon" : ""}${when === "overdue" ? " is-overdue" : ""}">${when}</span>` : "");
+  }
+  function row(m){
+    const st = states[m.id];
+    return `
+      <div class="th-row is-${st.status}" data-id="${m.id}">
+        <span class="th-dot" aria-hidden="true"></span>
+        <div class="th-main">
+          <div class="th-title">${m.title}</div>
+          <div class="th-meta">${whenText(m)}</div>
+        </div>
+        <select class="th-status" data-id="${m.id}" aria-label="Status">
+          ${Object.keys(STATUS_LABEL).map(k => `<option value="${k}"${k === st.status ? " selected" : ""}>${STATUS_LABEL[k]}</option>`).join("")}
+        </select>
+        <button type="button" class="th-notes-btn" data-id="${m.id}" aria-expanded="false">${st.note ? "Notes" : "+ Note"}</button>
+        <div class="th-notes" hidden><textarea class="th-note" data-id="${m.id}" placeholder="Notes">${st.note || ""}</textarea></div>
+      </div>`;
+  }
+
+  const open = HONORS_THESIS.filter(m => !isDone(m) && m.phase !== "done");
+  const nextUp = open.filter(m => m.date).sort((a,b) => a.date.localeCompare(b.date)).slice(0, 3);
+  const done = HONORS_THESIS.filter(m => isDone(m) || m.phase === "done");
+
+  let html = `<div class="th-card"><div class="th-h">Next up</div>
+    <div class="th-next">${nextUp.map(m => {
+      const d = daysUntil(m.date);
+      return `<div class="th-next-item${m.kind === "deadline" ? " is-deadline" : ""}">
+        <div class="th-next-days">${d < 0 ? "overdue" : d === 0 ? "today" : `<b>${d}</b> days`}</div>
+        <div class="th-next-title">${m.title}</div>
+        <div class="th-next-date">${m.kind === "deadline" ? "Deadline · " : ""}${fmtDate(m.date)}</div>
+      </div>`;}).join("") || '<div class="th-empty">Nothing dated coming up.</div>'}</div></div>`;
+
+  html += `<div class="th-card"><div class="th-h">Timeline</div><div class="th-timeline">`;
+  PHASES.forEach(ph => {
+    const items = HONORS_THESIS.filter(m => m.phase === ph.key && !isDone(m));
+    const doneHere = HONORS_THESIS.filter(m => m.phase === ph.key && isDone(m)).length;
+    html += `<div class="th-phase">
+      <div class="th-phase-head"><span class="th-phase-name">${ph.label}</span><span class="th-phase-sub">${ph.sub}</span>${doneHere ? `<span class="th-phase-done">${doneHere} done</span>` : ""}</div>
+      ${items.map(row).join("") || '<div class="th-empty">All done.</div>'}
+    </div>`;
+  });
+  html += `</div>
+    <details class="th-done"><summary>Done · ${done.length}</summary>${done.map(row).join("")}</details>
+  </div>`;
+  wrap.innerHTML = html;
+
+  wrap.querySelectorAll(".th-status").forEach(sel => sel.addEventListener("change", async e => {
+    const id = e.target.dataset.id;
+    states[id].status = e.target.value;
+    await setJSON("thesis-" + id, states[id]);
+    renderThesis();
+  }));
+  wrap.querySelectorAll(".th-notes-btn").forEach(btn => btn.addEventListener("click", () => {
+    const box = btn.parentElement.querySelector(".th-notes");
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+    if(!box.hidden) box.querySelector("textarea").focus();
+  }));
+  wrap.querySelectorAll(".th-note").forEach(t => t.addEventListener("blur", async e => {
+    const id = e.target.dataset.id;
+    states[id].note = e.target.value;
+    await setJSON("thesis-" + id, states[id]);
+  }));
 }
 
 /* ---- Weekly Class Schedule ----
@@ -16630,59 +16687,52 @@ async function renderSchedule(){
 function renderThesisStrategy(){
   const el = document.getElementById("thesisStrategy");
   if(!el) return;
+  const shootDays = daysUntil("2027-07-30");
   el.innerHTML = `
-    <div class="docs-title">The strategic move — these are not two projects</div>
-    <div style="font-size:13px;line-height:1.6;">
-      <p style="margin:0 0 10px;">Newhouse already has a mechanism for exactly this. Every Newhouse department offers an
-      <b>Honors Capstone Project</b> course (TRF 499 is the TRF version) that exists so an Honors thesis
-      <i>counts as</i> your major capstone. You do not do two final projects — you do one documentary that
-      satisfies both offices.</p>
-      <p style="margin:0 0 6px;">So the real job is:</p>
-      <ol style="margin:0;padding-left:20px;">
-        <li><b>Two approvals on one project</b> — your major department (capstone) and Crown Honors (thesis) —
-        rather than negotiating two different projects.</li>
-        <li><b>Two people who together cover both halves</b> — a Newhouse faculty member as thesis
-        director/capstone advisor (the person you enroll under; the primary supervisor must be Newhouse
-        faculty), and <b>Dr. Murphy as second reader</b> for historical and archival rigour. That pairing is
-        what satisfies Crown's graded <b>interdisciplinarity</b> requirement — lean into it in the proposal
-        rather than treating it as a logistical inconvenience.</li>
-        <li><b>Credits structured so the same footage and research</b> become both the written Crown thesis and
-        the capstone deliverable, instead of two separate write-ups.</li>
-      </ol>
-      <div class="growth-hold-note">Assumptions still unconfirmed — they change course numbers and dates:
-      junior standing now (graduating spring 2028); <b>TRF</b> as the major (if Broadcast &amp; Digital
-      Journalism, Magazine, or Visual Comm, the strategy holds but the capstone course and coordinator differ);
-      and "POS" read as the <b>Protector of Slaves</b> registers, St. Lucia 1824–1834.</div>
+    <div class="th-hero">
+      <div class="th-hero-text">
+        <div class="th-kicker">Honors thesis + TRF capstone</div>
+        <div class="th-hero-title">A short documentary filmed in St. Lucia</div>
+        <p>Built on your archival work with Dr. Murphy. One film counts for both the Crown Honors thesis and the TRF capstone, so there's one project, two approvals.</p>
+        <div class="th-team">
+          <span class="th-chip is-set">Dr. Murphy · second reader</span>
+          <span class="th-chip is-open">Newhouse thesis director · to confirm</span>
+          <span class="th-chip">Prof. Goenka &amp; Prof. Leahy · TRF capstone</span>
+          <span class="th-chip">Alexandra Siambekos · alum mentor</span>
+        </div>
+      </div>
+      <div class="th-stats">
+        <div class="th-stat"><span class="th-stat-k">Shoot</span><b>Jul 30 to Aug 13, 2027</b><span class="th-stat-s">Castries base · ${shootDays} days away</span></div>
+        <div class="th-stat"><span class="th-stat-k">Edit</span><b>TRF 464, Fall 2027</b><span class="th-stat-s">Production Capstone</span></div>
+        <div class="th-stat"><span class="th-stat-k">Budget</span><b>$5,000</b><span class="th-stat-s">$6,927 if the Honors stipend comes through</span></div>
+        <div class="th-stat"><span class="th-stat-k">Plan</span><b>Fieldwork plan</b><span class="th-stat-s">St. Lucia Thesis Fieldwork Plan, Dec 8, 2026</span></div>
+      </div>
     </div>`;
 }
 
 async function renderThesisRequirements(){
   const el = document.getElementById("thesisRequirements");
   if(!el) return;
-  let html = `<div class="docs-title">Graduation requirements checklist</div>`;
+  let total = 0, doneCount = 0, groupsHtml = "";
   for(const group of THESIS_REQUIREMENTS){
-    html += `<div class="req-group-title">${group.group}</div>`;
+    let items = "";
     for(const item of group.items){
       const st = await getJSON("thesisreq-" + item.id, {done:false});
-      html += `
-        <div class="task-row${st.done ? " done" : ""}">
+      total++; if(st.done) doneCount++;
+      items += `<label class="th-req${st.done ? " is-done" : ""}">
           <input type="checkbox" class="thesis-req-check" data-id="${item.id}" ${st.done ? "checked" : ""}>
-          <div class="task-text"><b>${item.label}</b>
-            <span style="display:block;color:var(--ink-dim);font-size:12px;margin-top:3px;">${item.note}</span>
-          </div>
-        </div>`;
+          <span><b>${item.label}</b><small>${item.note}</small></span>
+        </label>`;
     }
+    groupsHtml += `<div class="th-req-group"><div class="th-req-title">${group.group}</div><div class="th-req-grid">${items}</div></div>`;
   }
-  const total = THESIS_REQUIREMENTS.reduce((n,g) => n + g.items.length, 0);
-  let doneCount = 0;
-  for(const g of THESIS_REQUIREMENTS){
-    for(const i of g.items){
-      const st = await getJSON("thesisreq-" + i.id, {done:false});
-      if(st.done) doneCount++;
-    }
-  }
-  html += `<div class="growth-hold-note">${doneCount} of ${total} confirmed complete. Ticks are yours and sync across devices — they are not read from any official audit, so verify against your Honors audit.</div>`;
-  el.innerHTML = html;
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  el.innerHTML = `<div class="th-card">
+    <div class="th-h">Graduation requirements <span class="th-h-count">${doneCount} of ${total}</span></div>
+    <div class="th-progress"><span style="width:${pct}%"></span></div>
+    ${groupsHtml}
+    <div class="th-foot">Ticks are yours and sync across devices. Check them against your Honors audit.</div>
+  </div>`;
   el.querySelectorAll(".thesis-req-check").forEach(cb => {
     cb.addEventListener("change", async (e)=>{
       await setJSON("thesisreq-" + e.target.dataset.id, {done: e.target.checked});
