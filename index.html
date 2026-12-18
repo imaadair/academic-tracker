@@ -2162,13 +2162,6 @@
 
 <div class="docs-panel" id="syncPanel" style="display:none;">
   <div class="docs-title">Cross-device sync (GitHub)</div>
-  <div style="font-size:12.5px;color:var(--ink-dim);margin-bottom:10px;line-height:1.5;">
-    Syncs your checkboxes, notes, custom calendar events, and study-plan changes to a private
-    GitHub repo (<b>imaadair/academic-tracker-data</b>) so they show up on your other devices.
-    If a token is embedded in the file (<b>GH_EMBEDDED_TOKEN</b>, near the top of the script),
-    every device that opens this file syncs automatically with no setup. Otherwise, paste a
-    token once per device below — that copy is saved only in this browser's storage.
-  </div>
   <div class="add-row" style="padding:0;margin:0;">
     <input type="password" id="syncTokenInput" placeholder="Paste GitHub token (github_pat_...)">
     <button class="add-btn" id="syncSaveBtn">Save &amp; Sync</button>
@@ -2193,7 +2186,6 @@
 <div class="section-divider" id="internships">
   <div class="scene-tag">Scene 1</div>
   <h2>Internship Pipeline</h2>
-  <div class="section-sub">Auto-checked career pages — see the action bar above for anything time-sensitive</div>
 </div>
 <div id="discoveredPanel"></div>
 <div class="grid" id="grid"></div>
@@ -2203,9 +2195,7 @@
 <div class="section-divider" id="study">
   <div class="scene-tag">Scene 3</div>
   <h2>Study Center</h2>
-  <div class="section-sub">Fall 2026 courses — attendance policy and exam/quiz/project dates read from each syllabus; Blackboard due dates sync daily</div>
 </div>
-<div class="schedule-note">Weekly schedule — converted from Pacific to Eastern time, always shows the current week when you open this page. Color matches each course's card below. Badges under each date show what's due; grayed-out blocks mark days a class doesn't meet per its syllabus. <span id="bbCheckLabel"></span></div>
 <div class="schedule-wrap" id="scheduleWrap"></div>
 <div class="grid" id="studyGrid"></div>
 
@@ -2217,7 +2207,6 @@
     <h2>Networking &amp; Contacts</h2>
     <button class="add-btn" id="checkNetworkBtn">Check Network</button>
   </div>
-  <div class="section-sub">Imported from your Networking Contact Tracker — add new contacts below as you make them</div>
   <div class="check-network-note" id="checkNetworkNote"></div>
 </div>
 <div class="message-alert-panel" id="messageAlertPanel"></div>
@@ -2258,21 +2247,6 @@
 </div>
 
 </section>
-<div class="footer-note">
-  <b>How to use this page:</b> the call sheet at the top is the standing answer to "what do I actually have to do" — coursework and exams due in the next seven days, university deadlines, the exam period, and where the internship pipeline stands. The tabs below it switch between the sections; only the active one renders, and the page remembers which one you were last on.
-  <br><br>
-  <b>Term calendar (Fall 2026):</b> classes run <b>Mon Aug 24 – Tue Dec 8</b>. Reading days are Dec 9, 12 and 13; final examinations run Dec 10–11 and Dec 14–15; the semester ends Dec 15. These come from Syracuse's official 2026–27 Academic Calendar and the Registrar's Fall 2026 Final Examination Schedule. The weekly viewer stops drawing classes after the last day of classes and after any course's own earlier final meeting — before this was added it drew your schedule forever, straight through winter break.
-  <br><br>
-  <b>Final exams:</b> exam dates and times are fixed by the Registrar from each course's meeting pattern and are "not subject to change, either by student or faculty request." you sit three. <b>HNR 350</b> is first — <b>Monday Dec 14</b>, 12:45–2:45 PM, and it is the final research project presentation rather than a written exam. Then both of <b>ACC 201</b> at 10:15 AM–12:15 PM and <b>TRF 340</b> at 3:00–5:00 PM on <b>Tuesday Dec 15</b>. <b>EEE 370</b>, <b>PHI 311</b> and <b>TRF 444</b> have no seated final — they finish on coursework.
-  <br><br>
-  <b>Folder structure needed:</b> for the Resume/Cover letter links on each card to work, keep this file alongside a <code>files/</code> subfolder containing all your resumes, cover letters, and <code>Ima_Kennerly_References.docx</code>.
-  <br><br>
-  <b>How the pipeline updates:</b> a <b>Claude Code scheduled task</b> ("Weekly careers check") runs every <b>Monday at 8am</b>, checks all 15 careers pages for live Summer 2027 postings and edits the data block at the top of this file's script. Large employers post the same role once per city, so identical titles are folded into a single row carrying every location link, and the list stays capped until you expand it. It only runs while the Claude app is open — if the app was closed at 8am Monday, it runs on next launch.
-  <br><br>
-  <b>Blackboard sync:</b> a daily task ("Daily Blackboard sync", <b>7am</b>) reads the Calendar's Due Dates view for all six courses through your already-signed-in Chrome and updates <code>BLACKBOARD_ASSIGNMENTS</code>, tagged "(auto)". If a course shows nothing, its professor hasn't posted due dates. The sync needs a live Syracuse SSO session: if it is asked for a password it stops and reports rather than editing anything.
-  <br><br>
-  <b>Attendance policy &amp; syllabus dates:</b> read directly from each course's syllabus on Blackboard, not from the daily sync — syllabi don't change weekly. Two cautions from the last read: EEE 370's posted syllabus is headed <b>section M007, TTh 5:00–6:20 PM</b>, while you are in <b>M003, TTh 2:00 PM in WSOM 203</b>, so its meeting times don't describe your section (the grading and absence policy do). ACC 201's syllabus says to use the separately posted <b>course schedule updated 10/14/26</b> rather than the schedule inside the syllabus, and this page follows that newer one. TRF 340 is still listed Closed on Blackboard, so it shows "Contact professor in case of absence" until a syllabus appears.
-</div>
 
 <script>
 /* ======================================================================
@@ -15745,7 +15719,6 @@ function renderMessageAlerts(){
     <ul>
       ${MESSAGE_ALERTS.map(m => `<li><b>${m.name}</b> (${m.employer}) — "${m.preview}" <span class="alert-date">— ${fmtDate(m.date)}. Needs: ${m.needsFromYou}.</span></li>`).join("")}
     </ul>
-    <div class="alert-checked">Checked automatically via the weekly network scan. Reply on LinkedIn directly — nothing here gets sent for you.</div>
   `;
 }
 
@@ -16920,7 +16893,7 @@ async function renderStudy(){
   renderSchedule(); // refresh due-date badges now that each course's assignments/done-state are synced
 }
 
-document.getElementById("bbCheckLabel").textContent = "Blackboard due dates last synced: " + fmtDate(LAST_BLACKBOARD_CHECK) + ".";
+{ const bbl = document.getElementById("bbCheckLabel"); if(bbl) bbl.textContent = "Blackboard due dates last synced: " + fmtDate(LAST_BLACKBOARD_CHECK) + "."; }
 
 /* ======================================================================
    VIEW SWITCHING
