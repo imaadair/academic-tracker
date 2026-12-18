@@ -2552,6 +2552,13 @@ const COURSES = [
   {id:"trf444", code:"TRF 444", title:"Production Management", term:"Fall 2026", credits:3, color:"#8B6BC7"},
   {id:"trf340", code:"TRF 340", title:"Topics in CritHist Perspectvs (Television in the Network Age: 1947-1981)", term:"Fall 2026", credits:3, color:"#5E78C9"},
   {id:"phi311", code:"PHI 311", title:"The Rationalists", term:"Fall 2026", credits:3, color:"#4F9E6E"},
+  // ---- Spring 2027 (codes from Blackboard's course list, 2026-12-18; colors match Ima's Google Calendar) ----
+  {id:"mgt462", code:"MGT 462", title:"Leadership and Organizational Change", term:"Spring 2027", credits:3, color:"#E8A33A"},
+  {id:"phi305", code:"PHI 305", title:"Classical Political Philosophy", term:"Spring 2027", credits:3, color:"#4F9E6E"},
+  {id:"mgt247", code:"MGT 247", title:"Intro to Strategic Management", term:"Spring 2027", credits:3, color:"#E0663F"},
+  {id:"chickflicks", code:"Chick Flicks", title:"Chick Flicks: Female Comedy (course code not on Blackboard yet)", term:"Spring 2027", credits:3, color:"#A97BC9"},
+  {id:"hst330", code:"HST 330", title:"Slavery and Freedom in the Americas (Dr. Tessa Murphy)", term:"Spring 2027", credits:3, color:"#4A97D9"},
+  {id:"phi293", code:"PHI 293", title:"Ethics and Media Professions (asynchronous, online)", term:"Spring 2027", credits:3, color:"#8A9BA8"},
 ];
 
 /* ======================================================================
@@ -2565,8 +2572,9 @@ const COURSES = [
    clamped to firstDay..lastDay (and to a course's own last meeting), and
    the exam period is drawn from FINAL_EXAMS instead of being invented.
    ====================================================================== */
-const TERM = {
+const FALL_TERM = {
   label: "Fall 2026",
+  nextLabel: "Spring 2027",
   firstDay: "2026-08-24",   // Monday, Aug. 24 — first day of classes
   lastDay:  "2026-12-08",   // Tuesday, Dec. 8 — LAST DAY OF CLASSES
   readingDays: ["2026-12-09", "2026-12-12", "2026-12-13"],
@@ -2574,6 +2582,27 @@ const TERM = {
   semesterEnd: "2026-12-15",
   nextTermFirstDay: "2027-01-11",   // Spring 2027 first day of classes
 };
+
+/* Spring 2027, from the same official calendar (SCHOOL_DEADLINES above):
+   classes Jan 11 to Apr 26, finals begin Apr 29. The Registrar's spring exam
+   grid isn't loaded yet, so finalsDays stays empty until it is. */
+const SPRING_TERM = {
+  label: "Spring 2027",
+  nextLabel: "Summer 2027",
+  firstDay: "2027-01-11",
+  lastDay:  "2027-04-26",
+  readingDays: [],
+  finalsDays:  [],
+  finalsStart: "2027-04-29",
+  semesterEnd: "2027-05-07",
+  nextTermFirstDay: null,
+  examNote: "Final exams begin Thu Apr 29. The Registrar's Spring 2027 exam grid isn't loaded yet.",
+};
+const TERMS_BY_LABEL = {"Fall 2026": FALL_TERM, "Spring 2027": SPRING_TERM};
+/* The term the page treats as current: Fall through winter break, Spring from
+   its first day of classes. Each course is still clamped to its OWN term's
+   dates (courseRunsOn), so looking ahead to January shows spring classes. */
+const TERM = todayIso() >= SPRING_TERM.firstDay ? SPRING_TERM : FALL_TERM;
 
 /* Final exam slots. Date and time come from the Registrar's official grid,
    which maps each course's regular meeting pattern to a fixed slot and
@@ -2823,6 +2852,18 @@ const CLASS_SCHEDULE = [
   {courseId:"phi311", day:"Thu", start:"11:00", end:"12:20", room:"Life Science Building 100"},
   {courseId:"eee370", day:"Thu", start:"14:00", end:"15:20", room:"SOM 203"},
   {courseId:"acc201", day:"Thu", start:"15:30", end:"16:50", room:"SOM 304"},
+  // ---- Spring 2027, Eastern time (Ima's Google Calendar showed these in Pacific; +3h) ----
+  // PHI 293 is asynchronous online and has no meeting slot.
+  {courseId:"phi305", day:"Mon", start:"12:45", end:"14:05", room:"Hall of Languages 102"},
+  {courseId:"mgt247", day:"Mon", start:"14:15", end:"15:35", room:"School of Management 013"},
+  {courseId:"mgt462", day:"Tue", start:"09:30", end:"10:50", room:"School of Management 104"},
+  {courseId:"chickflicks", day:"Tue", start:"12:30", end:"13:50", room:"Newhouse 2 345"},
+  {courseId:"hst330", day:"Tue", start:"14:00", end:"15:20", room:"Heroy Geology Building 114"},
+  {courseId:"phi305", day:"Wed", start:"12:45", end:"14:05", room:"Hall of Languages 102"},
+  {courseId:"mgt247", day:"Wed", start:"14:15", end:"15:35", room:"School of Management 013"},
+  {courseId:"mgt462", day:"Thu", start:"09:30", end:"10:50", room:"School of Management 104"},
+  {courseId:"chickflicks", day:"Thu", start:"12:30", end:"13:50", room:"Newhouse 2 345"},
+  {courseId:"hst330", day:"Thu", start:"14:00", end:"15:20", room:"Heroy Geology Building 114"},
 ];
 
 /* ======================================================================
@@ -14725,6 +14766,12 @@ const CLASS_CANCELLATIONS = [
   {date:"2026-11-25", courseId:null, reason:"Thanksgiving Break"},
   {date:"2026-11-26", courseId:null, reason:"Thanksgiving Break"},
   {date:"2026-11-27", courseId:null, reason:"Thanksgiving Break"},
+  {date:"2027-01-18", courseId:null, reason:"Martin Luther King Jr. Day"},
+  {date:"2027-03-08", courseId:null, reason:"Spring Break"},
+  {date:"2027-03-09", courseId:null, reason:"Spring Break"},
+  {date:"2027-03-10", courseId:null, reason:"Spring Break"},
+  {date:"2027-03-11", courseId:null, reason:"Spring Break"},
+  {date:"2027-03-12", courseId:null, reason:"Spring Break"},
 ];
 
 /* ======================================================================
@@ -15927,7 +15974,9 @@ function cancellationReason(dateIso, courseId){
    nothing at all.
    ---------------------------------------------------------------------- */
 function courseRunsOn(dateIso, courseId){
-  if(dateIso < TERM.firstDay || dateIso > TERM.lastDay) return false;
+  const course = COURSES.find(c => c.id === courseId);
+  const t = (course && TERMS_BY_LABEL[course.term]) || TERM;
+  if(dateIso < t.firstDay || dateIso > t.lastDay) return false;
   const last = COURSE_LAST_MEETING[courseId];
   if(last && dateIso > last) return false;
   return true;
@@ -15938,12 +15987,20 @@ function classMeetsOn(dateIso, courseId){
 /* What kind of day this is in the academic calendar. Drives the banner at
    the top of each column in the weekly viewer. */
 function termDayKind(dateIso){
-  if(dateIso < TERM.firstDay)              return "preterm";
-  if(dateIso <= TERM.lastDay)              return "class";
-  if(TERM.readingDays.indexOf(dateIso)>=0) return "reading";
-  if(TERM.finalsDays.indexOf(dateIso)>=0)  return "finals";
-  if(dateIso <= TERM.semesterEnd)          return "finals";
-  if(dateIso < TERM.nextTermFirstDay)      return "break";
+  if(dateIso >= SPRING_TERM.firstDay){
+    const t = SPRING_TERM;
+    if(dateIso <= t.lastDay)               return "class";
+    if(dateIso < t.finalsStart)            return "noclass";
+    if(dateIso <= t.semesterEnd)           return "finals";
+    return "summer";
+  }
+  const T = FALL_TERM;
+  if(dateIso < T.firstDay)                 return "preterm";
+  if(dateIso <= T.lastDay)                 return "class";
+  if(T.readingDays.indexOf(dateIso)>=0)    return "reading";
+  if(T.finalsDays.indexOf(dateIso)>=0)     return "finals";
+  if(dateIso <= T.semesterEnd)             return "finals";
+  if(dateIso < T.nextTermFirstDay)         return "break";
   return "nextterm";
 }
 const TERM_DAY_LABEL = {
@@ -15952,6 +16009,8 @@ const TERM_DAY_LABEL = {
   finals:  "Finals period",
   break:   "Winter break",
   nextterm:"Spring 2027",
+  noclass: "No classes",
+  summer:  "Summer break",
 };
 /* Days from tomorrow through the last day of classes on which at least one
    course actually meets. Calendar days are the wrong unit here: Ima has no
@@ -16209,7 +16268,7 @@ async function renderSchedule(){
   // normal and Study View — classes just won't have anything scheduled on
   // Sat/Sun), and the same 10am–10pm hour range in both views.
   const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const RANGE_START = 10 * 60;   // 10:00am, same in both views
+  const RANGE_START = 9 * 60;    // 9:00am (MGT 462 starts 9:30 in Spring 2027), same in both views
   const RANGE_END = 22 * 60;     // 10:00pm, same in both views
   const PX_PER_MIN = 1.1;        // vertical scale
   const gridHeight = (RANGE_END - RANGE_START) * PX_PER_MIN;
@@ -16650,7 +16709,9 @@ async function renderStudy(){
   // first pull, their automatic re-saves must stay local even if the pull
   // lands partway through this loop.
   const autoSave = autoSaver();
+  const studyTermLabel = todayIso() > FALL_TERM.semesterEnd ? SPRING_TERM.label : FALL_TERM.label;
   for(const course of COURSES){
+    if(course.term && course.term !== studyTermLabel) continue;
     const state = await getJSON("study-" + course.id, {canvas:"", prof:"", officeHours:"", notes:"", assignments:[], allowedAbsences:null, absenceChecks:[]});
     if(!state.assignments) state.assignments = [];
     if(!state.absenceChecks) state.absenceChecks = [];
@@ -17258,7 +17319,7 @@ function renderTodayPanel(){
 
   const classDaysLeft = remainingClassDays(today);
   const termLine = today > TERM.semesterEnd
-    ? TERM.label + " is over \u2014 Spring 2027 begins " + fmtDate(TERM.nextTermFirstDay)
+    ? TERM.label + " is over" + (TERM.nextTermFirstDay ? " \u2014 " + TERM.nextLabel + " begins " + fmtDate(TERM.nextTermFirstDay) : "")
     : today > TERM.lastDay
       ? "Exam period \u2014 last day of the semester " + fmtDate(TERM.semesterEnd)
       : (classDaysLeft === 0
@@ -17308,7 +17369,7 @@ function renderTodayPanel(){
       <div class="today-col">
         <h4>Exam period</h4>
         ${finalsAhead.length ? row(finalsAhead, "") : '<div class="today-empty">No seated finals scheduled.</div>'}
-        <div class="today-note">Finals run ${fmtDate(TERM.finalsDays[0])}\u2013${fmtDate(TERM.finalsDays[TERM.finalsDays.length-1])}. Reading days: ${TERM.readingDays.map(fmtDate).join(", ")}.</div>
+        <div class="today-note">${TERM.finalsDays.length ? `Finals run ${fmtDate(TERM.finalsDays[0])}\u2013${fmtDate(TERM.finalsDays[TERM.finalsDays.length-1])}. Reading days: ${TERM.readingDays.map(fmtDate).join(", ")}.` : (TERM.examNote || "")}</div>
       </div>
       <div class="today-col">
         <h4>Pipeline</h4>
