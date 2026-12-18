@@ -2131,7 +2131,7 @@
   </div>
 </div>
 
-<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="deadlines" type="button">School</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="career" type="button">Tasks</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
+<nav class="view-tabs" id="viewTabs" aria-label="Sections"><button class="view-tab active" data-view="pipeline" type="button">Pipeline</button><button class="view-tab" data-view="study" type="button">Study</button><button class="view-tab" data-view="contacts" type="button">Contacts</button><button class="view-tab" data-view="thesis" type="button">Thesis</button></nav>
 
 <!-- ======================================================================
      TODAY panel + view tabs. The page used to be one 25,000px scroll with
@@ -2198,20 +2198,6 @@
 <div class="grid" id="grid"></div>
 
 </section>
-<section class="view is-hidden" id="view-deadlines" data-view="deadlines">
-<div class="section-divider" id="deadlines">
-  <div class="scene-tag">Scene 2</div>
-  <h2>School Deadlines</h2>
-  <div class="section-sub">Fall 2026 &amp; Spring 2027 — Syracuse University academic calendar</div>
-</div>
-<div class="grid" id="deadlinesGrid"></div>
-<div class="add-row">
-  <input type="text" id="newDeadlineTitle" placeholder="Add a personal deadline (e.g. thesis draft to advisor)">
-  <input type="date" id="newDeadlineDate" style="max-width:170px;">
-  <button class="add-btn" id="addDeadlineBtn">Add</button>
-</div>
-
-</section>
 <section class="view is-hidden" id="view-study" data-view="study">
 <div class="section-divider" id="study">
   <div class="scene-tag">Scene 3</div>
@@ -2221,19 +2207,6 @@
 <div class="schedule-note">Weekly schedule — converted from Pacific to Eastern time, always shows the current week when you open this page. Color matches each course's card below. Badges under each date show what's due; grayed-out blocks mark days a class doesn't meet per its syllabus. <span id="bbCheckLabel"></span></div>
 <div class="schedule-wrap" id="scheduleWrap"></div>
 <div class="grid" id="studyGrid"></div>
-
-</section>
-<section class="view is-hidden" id="view-career" data-view="career">
-<div class="section-divider" id="career">
-  <div class="scene-tag">Scene 4</div>
-  <h2>Career-Building Tasks</h2>
-  <div class="section-sub">Starter checklist — check items off or add your own</div>
-</div>
-<div style="margin:20px auto 0;padding:0 var(--gutter);" id="careerTaskList"></div>
-<div class="add-row">
-  <input type="text" id="newTaskText" placeholder="Add a career task">
-  <button class="add-btn" id="addTaskBtn">Add</button>
-</div>
 
 </section>
 <section class="view is-hidden" id="view-contacts" data-view="contacts">
@@ -2285,7 +2258,7 @@
 
 </section>
 <div class="footer-note">
-  <b>How to use this page:</b> the call sheet at the top is the standing answer to "what do I actually have to do" — coursework and exams due in the next seven days, university deadlines, the exam period, and where the internship pipeline stands. The tabs below it switch between the six sections; only the active one renders, and the page remembers which one you were last on.
+  <b>How to use this page:</b> the call sheet at the top is the standing answer to "what do I actually have to do" — coursework and exams due in the next seven days, university deadlines, the exam period, and where the internship pipeline stands. The tabs below it switch between the sections; only the active one renders, and the page remembers which one you were last on.
   <br><br>
   <b>Term calendar (Fall 2026):</b> classes run <b>Mon Aug 24 – Tue Dec 8</b>. Reading days are Dec 9, 12 and 13; final examinations run Dec 10–11 and Dec 14–15; the semester ends Dec 15. These come from Syracuse's official 2026–27 Academic Calendar and the Registrar's Fall 2026 Final Examination Schedule. The weekly viewer stops drawing classes after the last day of classes and after any course's own earlier final meeting — before this was added it drew your schedule forever, straight through winter break.
   <br><br>
@@ -15662,94 +15635,19 @@ async function addDeadlineFromSyllabus(course, title, date){
 }
 
 /* ---- School Deadlines ---- */
+// The School tab is gone. University deadlines and any personal deadlines
+// still stored in "custom-deadlines" now surface on the call sheet once they
+// are within DEADLINE_HORIZON_DAYS. Syllabus exam copies (they carry a
+// courseCode) are skipped here because coursework has its own home in Study.
+var personalDeadlines = [];
 async function renderDeadlines(){
   let custom = await getJSON("custom-deadlines", []);
-  // Homework due dates don't belong on this page — it's for real deadlines
-  // (drop dates, breaks, exams/quizzes/projects), not routine homework. Strip
-  // out any homework entries that snuck in before this fix, matching against
-  // BLACKBOARD_ASSIGNMENTS by title+date.
-  const beforeCleanup = custom.length;
-  custom = custom.filter(d => !BLACKBOARD_ASSIGNMENTS.some(a => a.title === d.title && a.date === d.date));
-  if(custom.length !== beforeCleanup) await autoSaver()("custom-deadlines", custom);
-
-  const all = [...SCHOOL_DEADLINES, ...custom]
-    .filter(d => { const days = daysUntil(d.date); return days === null || days >= -1; })
-    .sort((a,b) => parseLocalDate(a.date) - parseLocalDate(b.date));
-
-  const wrap = document.getElementById("deadlinesGrid");
-  wrap.innerHTML = all.length ? all.map(d => `
-    <div class="deadline-card category-${d.category || 'academic'}"${d.courseColor ? ` style="border-left-color:${d.courseColor};"` : ""}>
-      <div class="deadline-top">
-        <div class="deadline-title">${d.courseCode ? `<span class="countdown" style="background:${d.courseColor};color:#0E0E0C;">${d.courseCode}</span>` : ""}<span>${d.title}</span></div>
-        ${d.id.startsWith('custom-') ? `<button class="remove-btn" data-id="${d.id}" data-kind="deadline">×</button>` : ""}
-      </div>
-      <div class="deadline-date"><span>${fmtDate(d.date)}</span>${countdownFor(d.date)}</div>
-    </div>
-  `).join("") : `<div class="empty-state">No upcoming deadlines.</div>`;
+  personalDeadlines = custom.filter(d => !d.courseCode && d.date);
+  renderTodayPanel();
 }
 
-document.getElementById("deadlinesGrid").addEventListener("click", async (e)=>{
-  if(e.target.dataset.kind === "deadline"){
-    const custom = await getJSON("custom-deadlines", []);
-    await setJSON("custom-deadlines", custom.filter(d => d.id !== e.target.dataset.id));
-    renderDeadlines();
-  }
-});
-document.getElementById("addDeadlineBtn").addEventListener("click", async ()=>{
-  const titleEl = document.getElementById("newDeadlineTitle");
-  const dateEl = document.getElementById("newDeadlineDate");
-  if(!titleEl.value.trim() || !dateEl.value) return;
-  const custom = await getJSON("custom-deadlines", []);
-  custom.push({id:"custom-"+Date.now(), title:titleEl.value.trim(), date:dateEl.value, category:"milestone"});
-  await setJSON("custom-deadlines", custom);
-  titleEl.value = ""; dateEl.value = "";
-  renderDeadlines();
-});
-
-/* ---- Career-Building Tasks ---- */
-async function renderCareerTasks(){
-  const doneMap = await getJSON("task-done", {});
-  const custom = await getJSON("custom-tasks", []);
-  const all = [...CAREER_TASKS_SEED, ...custom];
-  const wrap = document.getElementById("careerTaskList");
-  wrap.innerHTML = all.map(t => {
-    const isDone = !!doneMap[t.id];
-    const isCustom = t.id.startsWith("custom-");
-    return `<div class="task-row ${isDone ? 'done' : ''}">
-      <input type="checkbox" data-id="${t.id}" class="task-check" ${isDone ? 'checked' : ''}>
-      <div class="task-text">${t.task}${t.date ? `<span class="task-date">${fmtDate(t.date)}</span>` : ""}</div>
-      ${isCustom ? `<button class="remove-btn" data-id="${t.id}" data-kind="task">×</button>` : ""}
-    </div>`;
-  }).join("");
-}
-
-document.getElementById("careerTaskList").addEventListener("change", async (e)=>{
-  if(e.target.classList.contains("task-check")){
-    const doneMap = await getJSON("task-done", {});
-    doneMap[e.target.dataset.id] = e.target.checked;
-    await setJSON("task-done", doneMap);
-    renderCareerTasks();
-  }
-});
-document.getElementById("careerTaskList").addEventListener("click", async (e)=>{
-  if(e.target.dataset.kind === "task"){
-    const custom = await getJSON("custom-tasks", []);
-    await setJSON("custom-tasks", custom.filter(t => t.id !== e.target.dataset.id));
-    const doneMap = await getJSON("task-done", {});
-    delete doneMap[e.target.dataset.id];
-    await setJSON("task-done", doneMap);
-    renderCareerTasks();
-  }
-});
-document.getElementById("addTaskBtn").addEventListener("click", async ()=>{
-  const input = document.getElementById("newTaskText");
-  if(!input.value.trim()) return;
-  const custom = await getJSON("custom-tasks", []);
-  custom.push({id:"custom-"+Date.now(), task:input.value.trim(), date:null});
-  await setJSON("custom-tasks", custom);
-  input.value = "";
-  renderCareerTasks();
-});
+/* ---- Career-Building Tasks: tab removed Dec 2026 ---- */
+function renderCareerTasks(){}
 
 /* ---- Networking & Contacts ---- */
 function levelClass(level){
@@ -17351,8 +17249,10 @@ function renderTodayPanel(){
   const finalsAhead = upcoming.filter(u => u.far && u.date > horizon);
 
   // school deadlines in the next 7 days
-  const deadlines = SCHOOL_DEADLINES
-    .filter(d => d.date >= today && d.date <= horizon)
+  const DEADLINE_HORIZON_DAYS = 14;
+  const dlHorizon = isoDate(new Date(parseLocalDate(today).getTime() + DEADLINE_HORIZON_DAYS*86400000));
+  const deadlines = [...SCHOOL_DEADLINES, ...(typeof personalDeadlines !== "undefined" ? personalDeadlines : [])]
+    .filter(d => d.date >= today && d.date <= dlHorizon)
     .sort((a,b) => a.date.localeCompare(b.date));
 
   // pipeline standing. "applied" counts every application actually sent
@@ -17416,8 +17316,8 @@ function renderTodayPanel(){
         ${todayScheduleHtml(today)}
       </div>
       <div class="today-col">
-        <h4>School deadlines</h4>
-        ${row(deadlines.map(d => ({date:d.date, label:d.title, color:"var(--teal)"})), "No university deadlines this week.")}
+        <h4>Deadlines \u00b7 next 2 weeks</h4>
+        ${row(deadlines.map(d => ({date:d.date, label:d.title, color:d.id && String(d.id).startsWith("custom-") ? "var(--amber, #E8A33A)" : "var(--teal)"})), "Nothing due in the next two weeks.")}
       </div>
       <div class="today-col">
         <h4>Exam period</h4>
